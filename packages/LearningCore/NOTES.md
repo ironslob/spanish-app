@@ -1,0 +1,33 @@
+# LearningCore notes
+Pure Swift (Foundation only): contracts, scheduler v1, queue, allowance, progression, calibration and content validation. No SwiftUI, SwiftData, UIKit, Combine or OSLog; no `Date()`, `Calendar.current` or `TimeZone.current` (enforced by `scripts/check-core-purity.sh`). The system clock lives in the app target.
+
+## Layout
+| File | Contents |
+|---|---|
+| `Time.swift` | `LearningClock`, `IDGenerating`, `LocalCalendar` (day keys) |
+| `Constants.swift` | `SchedulerV1` and `LearningRules` named constants |
+| `Content.swift`, `ContentValidation.swift` | entry and manifest contracts, validator, loader |
+| `State.swift`, `Session.swift` | persisted value types |
+| `Scheduler.swift` | `schedule(entryID:state:rating:context:now:)` |
+| `Allowance.swift`, `Queue.swift`, `Transition.swift` | daily ceiling, session creation, `nextCard`, `proposeRating` |
+| `Progress.swift` | counters, band evidence and promotion, calibration result |
+| `ValidateContentCLI/` | the `validate-content` executable |
+
+## Behaviour worth knowing
+- Retry presentations change no interval, due date, streak or lapse count (ADR 0007). `Already know` is accepted only in the calibration context (ADR 0001).
+- Session completion is decided by `nextCard`, not by `proposeRating`. The app persists the completed session in a second write; a crash between the two is safe because resuming runs `nextCard` again.
+- `evaluateBandProgress` is called at session start. `bandEvidence` exposes the evidence even when promotion doesn't apply.
+- Percent thresholds use integer arithmetic.
+- `LearningSnapshot` carries every event. Fine for personal use; revisit at very large event counts.
+
+## Evidence
+| Date | Command | Environment | Result |
+|---|---|---|---|
+| 26 Nov 2026 | `scripts/test-core.sh` | macOS 27.2, Xcode 27.2 (27B52), Swift 6.4.2 | PASS: 94 tests in 13 suites |
+| 26 Nov 2026 | `scripts/check-core-purity.sh` | same | PASS; also fails on a planted `import SwiftUI` and `Date()` (run by hand) |
+| 26 Nov 2026 | `scripts/validate-content.sh --profile prototype` | same | PASS: 60 entries, 20 per band, 0 of 60 reviews approved |
+| 26 Nov 2026 | Mutation spot check (7 constants changed one at a time) | same | 5 of 7 caught by tests. The 2 survivors (ceiling thresholds 79 and 59) are equivalent mutants: with at most 20 events no ratio lies between 0.59 and 0.60 or 0.79 and 0.80 |
+
+## Not covered
+- Property-based or fuzz tests. Scheduling cases are table-driven and scenario-driven only.
+- Linux execution of the tests was not run; Linux is never evidence for the iOS app.

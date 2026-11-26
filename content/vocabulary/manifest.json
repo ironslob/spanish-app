@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "entryCount": 60,
+  "calibrationIDsByBand": {
+    "1": [
+      "es-0011",
+      "es-0006",
+      "es-0012",
+      "es-0010"
+    ],
+    "2": [
+      "es-0032",
+      "es-0021",
+      "es-0023",
+      "es-0024"
+    ],
+    "3": [
+      "es-0051",
+      "es-0042",
+      "es-0055",
+      "es-0046"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+import LearningCore
+import SwiftData
+import XCTest
+
+@testable import VocabularyApp
+
+final class PersistenceTests: XCTestCase {
+    func testEveryRecordRoundTripsAndSurvivesReopening() async throws {
+        let first = try await makeHarness()
+        try await XCTUnwrapAsync(await first.service.startPractice())
+        try await first.rateCurrent(.knewIt)
+        try await first.rateCurrent(.forgot)
+        _ = try await first.service.currentStep()  // leaves an unanswered card in the stored session
+
+        let before = try await first.snapshot()
+        let sessionBefore = try await first.store.loadActiveSession()
+        XCTAssertEqual(before.events.count, 2)
+        XCTAssertEqual(before.states.count, 2)
+        XCTAssertEqual(before.allowances.count, 1)
+        XCTAssertTrue(before.settings.onboardingComplete)
+        XCTAssertNotNil(sessionBefore?.currentPresentationID)
+
+        let second = try await first.relaunch()
+        let after = try await second.snapshot()
+        XCTAssertEqual(
+            after.events.sorted(by: ReviewEvent.isOrderedBefore),
+            before.events.sorted(by: ReviewEvent.isOrderedBefore))
+        XCTAssertEqual(after.states, before.states)
+        XCTAssertEqual(after.allowances, before.allowances)
+        XCTAssertEqual(after.settings, before.settings)
+        let sessionAfter = try await second.store.loadActiveSession()
+        XCTAssertEqual(sessionAfter, sessionBefore)
+    }
+
+    func testCorruptStoreFileThrowsATypedErrorAndIsLeftUnchanged() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(
+            "corrupt-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("learning.store")
+        let garbage = Data((0..<8192).map { UInt8(truncatingIfNeeded: $0 &* 31 &+ 7) })
+        try garbage.write(to: url)
+
+        XCTAssertThrowsError(try StoreFactory.openContainer(at: url)) { error in
+            guard case PersistenceError.storeOpenFailed = error else {
+                return XCTFail("expected storeOpenFailed, got \(error)")
+            }
+        }
+        XCTAssertEqual(
+            try Data(contentsOf: url), garbage, "the unreadable store must be left byte-for-byte unchanged")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
+    }
+
+    func testFixturesAreRefusedUnlessTheStoreIsTemporary() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(
+            "real-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
+        let store = try await StoreFactory.openStore(
+            at: directory.appendingPathComponent("learning.store"), isTemporary: false)
+        do {
+            try await store.seed(
+                states: [], allowances: [], settings: LearnerSettings(onboardingComplete: true))
+            XCTFail("seeding a non-temporary store must be refused")
+        } catch {
+            XCTAssertEqual(error as? PersistenceError, .fixtureRefused)
+        }
+    }
+
+    func testStoreLocationIsSeparatedByBundleIdentifier() throws {
+        let debug = try StoreFactory.defaultStoreURL(bundleIdentifier: "test.bundle.dev")
+        let release = try StoreFactory.defaultStoreURL(bundleIdentifier: "test.bundle")
+        XCTAssertNotEqual(debug.deletingLastPathComponent(), release.deletingLastPathComponent())
+        try? FileManager.default.removeItem(at: debug.deletingLastPathComponent())
+        try? FileManager.default.removeItem(at: release.deletingLastPathComponent())
+    }
+}
+
+/// Unwraps nothing; asserts an async expression doesn't throw. Keeps test bodies linear.
+func XCTUnwrapAsync<T>(
+    _ expression: @autoclosure () async throws -> T, file: StaticString = #filePath, line: UInt = #line
+) async throws {
+    _ = try await expression()
+}

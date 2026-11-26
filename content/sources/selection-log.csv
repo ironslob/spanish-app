@@ -1,0 +1,61 @@
+entryID,lemma,poolRank,label,band,reason
+es-0001,querer,1557,core,1,Needed in every request ("quiero...")
+es-0002,ir,128,core,1,Needed for directions and plans
+es-0003,tener,169,core,1,"Needed to ask whether a place has something (""¿tiene...?"")"
+es-0004,necesitar,1692,core,1,Asking for what you need
+es-0005,pagar,775,travel,1,Paying in shops and restaurants
+es-0006,comer,488,travel,1,Eating out
+es-0007,beber,1053,travel,1,Ordering drinks
+es-0008,hablar,154,core,1,"Asking whether someone speaks English or Spanish"
+es-0009,entender,1064,core,1,Saying you do not understand
+es-0010,pedir,1146,travel,1,Ordering food and drink
+es-0011,agua,358,core,1,Basic need; a common first request
+es-0012,baño,715,travel,1,Finding a toilet
+es-0013,cuenta,262,travel,1,Asking for the bill (bill sense only)
+es-0014,hotel,764,travel,1,Accommodation
+es-0015,habitación,496,travel,1,Booking and asking about rooms
+es-0016,ayuda,313,core,1,Asking for help
+es-0017,comida,483,travel,1,Food and meals
+es-0018,dinero,164,core,1,Money and cash
+es-0019,mesa,828,travel,1,Booking and asking for a table
+es-0020,billete,3981,travel,1,Travel tickets; below the 1000 most frequent but essential on a trip
+es-0021,llegar,400,travel,2,Arrival times and directions
+es-0022,salir,265,travel,2,Departure times
+es-0023,comprar,818,travel,2,Shopping
+es-0024,reservar,n/a,travel,2,Admitted below the cut: form rank 13900 in the source list; essential for bookings
+es-0025,buscar,635,core,2,Looking for places and things
+es-0026,esperar,522,core,2,Waiting for transport (wait sense only)
+es-0027,volver,301,core,2,Coming back to a place
+es-0028,encontrar,372,core,2,Finding things and places
+es-0029,cambiar,699,travel,2,Changing money and bookings
+es-0030,preguntar,1507,core,2,Asking questions and directions
+es-0031,aeropuerto,2069,travel,2,Transport
+es-0032,tren,951,travel,2,Transport
+es-0033,autobús,1702,travel,2,Transport
+es-0034,calle,607,travel,2,Directions
+es-0035,tienda,817,travel,2,Shopping
+es-0036,restaurante,1488,travel,2,Eating out
+es-0037,precio,1230,travel,2,Asking about prices
+es-0038,maleta,3226,travel,2,Luggage; below the 3000 most frequent but essential on a trip
+es-0039,llave,1131,travel,2,Hotel room keys
+es-0040,mapa,2241,travel,2,Finding your way
+es-0041,perder,653,travel,3,Losing belongings
+es-0042,abrir,1261,travel,3,Opening times
+es-0043,cerrar,1798,travel,3,Closing times
+es-0044,llamar,581,travel,3,Calling a taxi or help
+es-0045,enviar,1942,travel,3,Sending a message or postcard
+es-0046,alquilar,8007,travel,3,Renting a bicycle or car; below the 8000 most frequent but essential on a trip
+es-0047,mostrar,2353,travel,3,Asking to be shown something
+es-0048,seguir,512,travel,3,Directions ("siga recto")
+es-0049,cruzar,3175,travel,3,Directions
+es-0050,recoger,2124,travel,3,Collecting luggage and tickets
+es-0051,pasaporte,4119,travel,3,Border and check-in
+es-0052,equipaje,3930,travel,3,Luggage
+es-0053,estación,1179,travel,3,Transport (station sense only)
+es-0054,puerta,321,travel,3,Doors and airport gates
+es-0055,farmacia,6878,travel,3,Health; below the 6000 most frequent but essential on a trip
+es-0056,médico,704,travel,3,Health and emergencies
+es-0057,propina,7242,travel,3,Tipping; below the 7000 most frequent but useful on a trip
+es-0058,cajero,9530,travel,3,Cash machines ("cajero automático" sense only)
+es-0059,tarjeta,1336,travel,3,Paying by card
+es-0060,entrada,1316,travel,3,Event and museum tickets (ticket sense only)

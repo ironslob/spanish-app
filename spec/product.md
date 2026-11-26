@@ -1,0 +1,87 @@
+# Product specification
+Version 1.1 · 26 November 2026
+Amended from 1.0 by the owner: §1, §2, §7, §8 and §9, to focus the app on conversational Spanish for travel. See [ADR 0003](decisions/0003-content-composition-verbs-nouns.md), [ADR 0004](decisions/0004-product-focus-travel-conversation.md) and [ADR 0005](decisions/0005-frequency-source-and-selection-method.md).
+
+## 1. Purpose
+Help an English-speaking learner build the conversational Spanish vocabulary needed for travel, while maintaining recall of previously introduced words. The app selects what to practise next, combining due reviews with a small number of new items.
+
+The central experience is: see Spanish, attempt recall, reveal English, rate recall, continue. Progress means remembering more vocabulary across time, not simply viewing more cards.
+
+## 2. Target user and principles
+Initial user: Matt, an adult with some A1–A2 Spanish who wants to strengthen the vocabulary he needs for conversation while travelling. Support complete beginners too.
+
+- One primary action: Practise.
+- Native iPhone experience; fully usable offline after installation.
+- Self-assessed recall, not a claim of objectively verified knowledge.
+- Reviews take precedence over expansion.
+- Keep sessions manageable and allow stopping at any point.
+- No punitive streaks, competitive scoring or overdue-work guilt.
+- British English translations; broadly useful Spanish, with regional variants labelled.
+- Content is chosen for travel conversation: common words first, and travel-relevant words ahead of equally common words that matter less on a trip.
+
+## 3. Scope
+MVP includes bundled vocabulary, onboarding, flashcards, per-item spaced review, automatic new-item selection, persisted sessions and simple progress.
+
+Exclude accounts, cloud sync, backend, subscriptions, advertisements, AI generation at runtime, chat, grammar lessons, conjugation exercises, speech recognition, pronunciation audio, typed answers, multiple choice, reverse English-to-Spanish cards, custom decks, imports, notifications, social features and Android/web apps. Do not implement scaffolding for these.
+
+A user may finish all available content; show that accurately and continue due reviews. Never invent additional vocabulary.
+
+## 4. Onboarding
+Ask once: “How much Spanish do you know?” with Beginner and Know some Spanish.
+- Beginner starts with band 1 and no calibration.
+- Know some Spanish receives 12 calibration cards: four from each of the first three difficulty bands, ordered from easier to harder. Use fixed curated calibration IDs in the content manifest.
+- Cards use the normal reveal and rating interaction. “Already know” is also available only during calibration; it has the scheduling effect of Knew it.
+- Calibration establishes a starting selection band: start at band 3 if at least 3/4 cards were Knew it in both bands 1 and 2; otherwise band 2 if at least 3/4 band-1 cards were Knew it; otherwise band 1. Skipped/incomplete bands do not qualify.
+- Every rated calibration item receives a normal schedule; no unsampled items are marked known.
+- Offer “Skip and start simple”, preserving completed ratings and starting at band 1.
+- Calibration samples are not a CEFR assessment. Resume interrupted calibration.
+
+## 5. Screens and interaction
+### Home
+Show Practise, due item count, Introduced count and Established count. Established has the precise operational definition in architecture.md; do not label it “mastered”.
+Use neutral empty-state copy: “Nothing due. Come back later or learn a few new words.”
+Practise is available whenever due items or an allowed new item exist.
+
+### Flashcard
+Front: Spanish term with article where applicable. Add a short Spanish disambiguating context only if needed to identify the intended sense. No English answer in front content or its accessibility labels.
+Tap the card or an explicit Show answer button to reveal.
+Back: primary English meaning, accepted alternative translations where useful, one short Spanish example and its English translation, and a regional note only where necessary.
+Rating buttons become available only after reveal: Forgot, Struggled, Knew it.
+Rating saves and advances. Disable repeat taps while saving.
+Show presentation count, such as “7 of up to 20”. An explicit End session action is always available.
+Do not auto-rate on revealing, waiting, exiting or backgrounding.
+
+### Summary
+Show unique items practised, newly introduced items, rating counts and a neutral completion message. Repeated presentations do not increase the unique-item count. Offer Done and, when eligible work remains, Practise more.
+Normal session target is 20 rated presentations, including repeats. Sessions may end earlier when no eligible card remains.
+
+## 6. Learning behaviour
+- All schedules operate per vocabulary sense, not per spelling.
+- Forgotten items can return later in the session, with at least three other rated presentations between appearances. Never immediately repeat the same card.
+- New words are capped at five per local calendar day, including all sessions; calibration is exempt.
+- Adaptive restrictions can lower that cap. Rules are specified in architecture.md.
+- Reaching a daily cap does not prevent due reviews.
+- A backlog should pause new cards, without forcing a long session.
+- Knowing a word once never removes it from future review.
+- Words introduced at easier levels continue to be reviewed after the selection band increases.
+- Within a band, select by curated usefulness rank, then stable ID.
+- Difficulty bands are vocabulary progression groupings, not claims about the learner's CEFR level.
+
+## 7. Content
+Prototype: 60 reviewed entries, at least 20 per band across three bands.
+MVP release: 600 reviewed entries, 200 per band. These are sensible initial scope limits; extending the content is a later content release.
+Content is the most common verbs and nouns of conversational Spanish, ranked towards travel. Every entry is a verb or a noun. Adjectives, adverbs, interjections and fixed expressions are not part of the MVP content. Travel-relevant areas include getting around, accommodation, eating and drinking, shopping and money, directions, time and schedules, health and asking for help. General high-frequency verbs and nouns that any conversation needs (for example ser, estar, tener, ir) are included and rank highly. Avoid filling the collection with trivial inflections or obscure words.
+
+Word selection starts from a documented, openly licensed frequency list of spoken Spanish ([ADR 0005](decisions/0005-frequency-source-and-selection-method.md)). Example sentences are set in travel situations where the sense allows.
+
+Every entry includes a stable sense ID, lemma (the infinitive for verbs), display form, part of speech (verb or noun), primary meaning, example pair, difficulty band, usefulness rank and provenance/licence metadata. Nouns normally include their article. Separate meanings need distinct examples and, where necessary, a disambiguating front cue.
+A Spanish-competent reviewer must approve the release vocabulary, including its travel relevance. AI assistance in preparation does not replace review. Do not copy commercial decks without rights.
+
+## 8. Acceptance and product success
+An installed app supports a full session in airplane mode, remembers progress after relaunch, reintroduces a forgotten item, schedules known items further away, introduces controlled new vocabulary and moves to harder vocabulary after the defined evidence threshold.
+
+Product evaluation: can Matt practise for roughly five minutes without choosing a deck or planning a lesson, and does the chosen mix feel useful for travel? Five minutes is an experience goal, not a timer or promised duration.
+
+## 9. Deliberate limitations
+Self-report may overstate recall. Recognition in Spanish does not establish ability to produce Spanish. Verb and noun vocabulary does not teach whole phrases such as greetings or polite requests, so it supports a phrasebook rather than replacing one. Frequency in subtitles is a proxy for spoken Spanish, not a measure of what a traveller needs. The initial scheduler is transparent and rule-based; it is not a trained personal memory model. Uninstalling without a usable device backup may lose progress. These limits do not justify expanding MVP scope.
+

@@ -1,0 +1,41 @@
+# iOS notes
+App target `VocabularyApp` (SwiftUI, SwiftData, iOS 17.0 minimum), integration tests `VocabularyAppTests` (XCTest, hosted), UI smoke suite `VocabularyAppUITests` (XCUITest). The project is generated from `project.yml` (ADR 0006).
+
+## Layout
+| Path | Role |
+|---|---|
+| `VocabularyApp/App/` | entry point, composition root (`AppComposition`), DEBUG-only `TestHooks` |
+| `VocabularyApp/Services/` | `LearningService` (session lifecycle, onboarding, rating transaction), `ContentService`, clocks |
+| `VocabularyApp/Persistence/` | SwiftData `SchemaV1`, `LearningStore` protocol, `SwiftDataLearningStore` actor, `StoreFactory` |
+| `VocabularyApp/UI/` | `FlowModel`, `CardViewModel`, views, button styles |
+| `VocabularyApp/Resources/` | `PrivacyInfo.xcprivacy` (no tracking, no collected data, no required-reason APIs declared) |
+
+Vocabulary JSON is bundled from `../content/vocabulary` unchanged.
+
+## Decisions
+ADRs 0006 (XcodeGen), 0009 (persistence), 0010 (test hooks), 0011 (Home states, calibration), 0012 (simulator pin).
+
+## Behaviour worth knowing
+- `LearningService` is an actor and so is the store; duplicate submissions for one presentation produce one event.
+- Rating before reveal is rejected by LearningCore (`answerNotRevealed`) and the buttons don't exist before reveal.
+- The English answer is rendered only after reveal (the view is conditional, not hidden) and the front exposes no English.
+- Colour: custom button styles keep contrast in the accessibility audit; text uses primary colour only.
+- The app has no network code (`rg` for `URLSession|NWConnection|URLRequest|CFNetwork|WKWebView|import Network` finds nothing).
+- No app icon or launch artwork has been made. The bundle identifier and display name are placeholders.
+
+## Evidence
+Environment for all rows: macOS 27.2, Xcode 27.2 (27B52), Swift 6.4.2, simulator iPhone 17 on **iOS 26.5**, unsigned build (ADR 0012), 26 Nov 2026.
+| Command | Result |
+|---|---|
+| `scripts/bootstrap.sh` | PASS (toolchain matches pins; project generated; hook installed) |
+| `xcodebuild … -configuration Release build` (generic simulator) | PASS; the Release binary contains no `uiTest` strings, the Debug binary does |
+| `scripts/test-ios.sh` (integration) | PASS: 22 tests |
+| `scripts/test-ios.sh --ui` (UI smoke) | PASS: 12 tests, including `performAccessibilityAudit` on Home, the card front and the card back |
+| `scripts/run-sim.sh` plus screenshots | App launches to Home; card front and back screenshots viewed |
+| `scripts/check.sh --ui` | see the status table in `spec/build-plan.md` |
+
+## Not run
+- iOS 27.0 simulator (runtime not mounted on this Mac) and any iOS 17 runtime (not installed).
+- Physical device, TestFlight, signing, CI (Milestone 4).
+- Manual VoiceOver, Reduce Motion, landscape, iPad and dark-mode passes. Only the automated audit and the default light appearance on iPhone were exercised. Dynamic Type above the default size was checked only by the audit.
+- Migration tests: SchemaV1 is the only schema, so there is nothing to migrate yet.
