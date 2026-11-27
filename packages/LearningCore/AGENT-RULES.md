@@ -57,7 +57,7 @@ Scope: everything under `/packages/LearningCore/`, which covers the pure learnin
 Validate the following, with the same code in the app loader and in the `validate-content` CLI:
 - unique IDs and all required fields present
 - non-empty translations and examples
-- `partOfSpeech` is `verb` or `noun` only; a `lemma` and `partOfSpeech` pair may repeat among active entries only when each has a distinct `frontContext` (ADR 0003)
+- `partOfSpeech` is `verb`, `noun` or `phrase` (ADR 0013); a `lemma` and `partOfSpeech` pair may repeat among active verb and noun entries only when each has a distinct `frontContext` (ADR 0003). Phrases are exempt from that rule but must have unique normalised text, IDs prefixed `ph-`, and must not be calibration cards. In the release profile, phrases must not exceed one third of each band's active entries
 - bands 1–3, and positive ranks that are unique within each band
 - 4 calibration IDs per band for bands 1–3, each existing, active and in the right band
 - `entryCount` matching the file (retired entries included)

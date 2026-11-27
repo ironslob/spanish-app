@@ -59,3 +59,663 @@ es-0057,propina,7242,travel,3,Tipping; below the 7000 most frequent but useful o
 es-0058,cajero,9530,travel,3,Cash machines ("cajero automático" sense only)
 es-0059,tarjeta,1336,travel,3,Paying by card
 es-0060,entrada,1316,travel,3,Event and museum tickets (ticket sense only)
+es-0061,ser,63,core,1,Everyday verb for band 1; candidate pool rank 63
+es-0062,estar,131,core,1,Everyday verb for band 1; candidate pool rank 131
+es-0063,hacer,68,core,1,Everyday verb for band 1; candidate pool rank 68
+es-0064,poder,362,core,1,Everyday verb for band 1; candidate pool rank 362
+es-0065,día,134,core,1,Everyday noun for band 1; candidate pool rank 134
+es-0066,hora,245,core,1,Everyday noun for band 1; candidate pool rank 245
+es-0067,tiempo,95,core,1,Everyday noun for band 1; candidate pool rank 95
+es-0068,persona,310,core,1,Everyday noun for band 1; candidate pool rank 310
+es-0069,decir,111,core,1,Everyday verb for band 1; candidate pool rank 111
+es-0070,nombre,216,core,1,Everyday noun for band 1; candidate pool rank 216
+es-0071,ver,120,core,1,Everyday verb for band 1; candidate pool rank 120
+es-0072,casa,91,core,1,Everyday noun for band 1; candidate pool rank 91
+es-0073,dar,453,core,1,Everyday verb for band 1; candidate pool rank 453
+es-0074,café,617,travel,1,Travel noun for band 1; candidate pool rank 617
+es-0075,saber,236,core,1,Everyday verb for band 1; candidate pool rank 236
+es-0076,vino,489,travel,1,Travel noun for band 1; candidate pool rank 489
+es-0077,venir,339,core,1,Everyday verb for band 1; candidate pool rank 339
+es-0078,cerveza,1075,travel,1,Travel noun for band 1; candidate pool rank 1075
+es-0079,poner,606,core,1,Everyday verb for band 1; candidate pool rank 606
+es-0080,té,1127,travel,1,Travel noun for band 1; candidate pool rank 1127
+es-0081,llevar,602,core,1,Everyday verb for band 1; candidate pool rank 602
+es-0082,pan,1549,travel,1,Travel noun for band 1; candidate pool rank 1549
+es-0083,tomar,387,core,1,Everyday verb for band 1; candidate pool rank 387
+es-0084,leche,1495,travel,1,Travel noun for band 1; candidate pool rank 1495
+es-0085,dejar,347,core,1,Everyday verb for band 1; candidate pool rank 347
+es-0086,zumo,8190,travel,1,Travel noun for band 1; candidate pool rank 8190
+es-0087,pensar,423,core,1,Everyday verb for band 1; candidate pool rank 423
+es-0088,carne,1032,travel,1,Travel noun for band 1; candidate pool rank 1032
+es-0089,creer,497,core,1,Everyday verb for band 1; candidate pool rank 497
+es-0090,pescado,2464,travel,1,Travel noun for band 1; candidate pool rank 2464
+es-0091,sentir,798,core,1,Everyday verb for band 1; candidate pool rank 798
+es-0092,pollo,1858,travel,1,Travel noun for band 1; candidate pool rank 1858
+es-0093,parecer,1211,core,1,Everyday verb for band 1; candidate pool rank 1211
+es-0094,fruta,4693,travel,1,Travel noun for band 1; candidate pool rank 4693
+es-0095,mirar,1065,core,1,Everyday verb for band 1; candidate pool rank 1065
+es-0096,sopa,2648,travel,1,Travel noun for band 1; candidate pool rank 2648
+es-0097,escuchar,888,travel,1,Travel verb for band 1; candidate pool rank 888
+es-0098,desayuno,1953,travel,1,Travel noun for band 1; candidate pool rank 1953
+es-0099,leer,1171,core,1,Everyday verb for band 1; candidate pool rank 1171
+es-0100,cena,797,travel,1,Travel noun for band 1; candidate pool rank 797
+es-0101,escribir,1178,core,1,Everyday verb for band 1; candidate pool rank 1178
+es-0102,almuerzo,1898,travel,1,Travel noun for band 1; candidate pool rank 1898
+es-0103,ayudar,559,core,1,Everyday verb for band 1; candidate pool rank 559
+es-0104,menú,5786,travel,1,Travel noun for band 1; candidate pool rank 5786
+es-0105,usar,666,travel,1,Travel verb for band 1; candidate pool rank 666
+es-0106,plato,2257,travel,1,Travel noun for band 1; candidate pool rank 2257
+es-0107,vivir,454,core,1,Everyday verb for band 1; candidate pool rank 454
+es-0108,vaso,2522,travel,1,Travel noun for band 1; candidate pool rank 2522
+es-0109,trabajar,431,core,1,Everyday verb for band 1; candidate pool rank 431
+es-0110,mañana,173,travel,1,Travel noun for band 1; candidate pool rank 173
+es-0111,jugar,639,travel,1,Travel verb for band 1; candidate pool rank 639
+es-0112,tarde,243,travel,1,Travel noun for band 1; candidate pool rank 243
+es-0113,empezar,619,travel,1,Travel verb for band 1; candidate pool rank 619
+es-0114,noche,136,travel,1,Travel noun for band 1; candidate pool rank 136
+es-0115,terminar,909,travel,1,Travel verb for band 1; candidate pool rank 909
+es-0116,semana,326,travel,1,Travel noun for band 1; candidate pool rank 326
+es-0117,cenar,1100,travel,1,Travel verb for band 1; candidate pool rank 1100
+es-0118,mes,822,travel,1,Travel noun for band 1; candidate pool rank 822
+es-0119,desayunar,4742,travel,1,Travel verb for band 1; candidate pool rank 4742
+es-0120,año,331,travel,1,Travel noun for band 1; candidate pool rank 331
+es-0121,probar,1295,travel,1,Travel verb for band 1; candidate pool rank 1295
+es-0122,lunes,2202,travel,1,Travel noun for band 1; candidate pool rank 2202
+es-0123,costar,8133,travel,1,Travel verb for band 1; candidate pool rank 8133
+es-0124,viernes,1726,travel,1,Travel noun for band 1; candidate pool rank 1726
+es-0125,gustar,4220,core,1,Everyday verb for band 1; candidate pool rank 4220
+es-0126,sábado,2039,travel,1,Travel noun for band 1; candidate pool rank 2039
+es-0127,pasar,323,core,1,Everyday verb for band 1; candidate pool rank 323
+es-0128,domingo,2006,travel,1,Travel noun for band 1; candidate pool rank 2006
+es-0129,subir,1484,travel,1,Travel verb for band 1; candidate pool rank 1484
+es-0130,coche,408,travel,1,Travel noun for band 1; candidate pool rank 408
+es-0131,bajar,1612,travel,1,Travel verb for band 1; candidate pool rank 1612
+es-0132,taxi,1504,travel,1,Travel noun for band 1; candidate pool rank 1504
+es-0133,caminar,1560,travel,1,Travel verb for band 1; candidate pool rank 1560
+es-0134,metro,3230,travel,1,Travel noun for band 1; candidate pool rank 3230
+es-0135,dormir,557,travel,1,Travel verb for band 1; candidate pool rank 557
+es-0136,avión,929,travel,1,Travel noun for band 1; candidate pool rank 929
+es-0137,cocinar,3131,travel,1,Travel verb for band 1; candidate pool rank 3131
+es-0138,vuelo,1303,travel,1,Travel noun for band 1; candidate pool rank 1303
+es-0139,servir,2751,travel,1,Travel verb for band 1; candidate pool rank 2751
+es-0140,parada,2567,travel,1,Travel noun for band 1; candidate pool rank 2567
+es-0141,traer,1297,travel,1,Travel verb for band 1; candidate pool rank 1297
+es-0142,barco,849,travel,1,Travel noun for band 1; candidate pool rank 849
+es-0143,recomendar,not in pool,travel,1,"Travel verb for band 1; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0144,bicicleta,3371,travel,1,Travel noun for band 1; candidate pool rank 3371
+es-0145,sacar,1066,travel,1,Travel verb for band 1; candidate pool rank 1066
+es-0146,dirección,843,travel,1,Travel noun for band 1; candidate pool rank 843
+es-0147,preferir,not in pool,travel,1,"Travel verb for band 1; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0148,camino,305,travel,1,Travel noun for band 1; candidate pool rank 305
+es-0149,deber,1969,travel,1,Travel verb for band 1; candidate pool rank 1969
+es-0150,carretera,1951,travel,1,Travel noun for band 1; candidate pool rank 1951
+es-0151,llover,7867,travel,1,Travel verb for band 1; candidate pool rank 7867
+es-0152,ciudad,336,travel,1,Travel noun for band 1; candidate pool rank 336
+es-0153,conocer,1039,core,1,Everyday verb for band 1; candidate pool rank 1039
+es-0154,país,583,travel,1,Travel noun for band 1; candidate pool rank 583
+es-0155,aprender,1229,travel,1,Travel verb for band 1; candidate pool rank 1229
+es-0156,centro,820,travel,1,Travel noun for band 1; candidate pool rank 820
+es-0157,recordar,1383,travel,1,Travel verb for band 1; candidate pool rank 1383
+es-0158,mar,1036,travel,1,Travel noun for band 1; candidate pool rank 1036
+es-0159,olvidar,2071,travel,1,Travel verb for band 1; candidate pool rank 2071
+es-0160,playa,1619,travel,1,Travel noun for band 1; candidate pool rank 1619
+es-0161,repetir,5481,travel,1,Travel verb for band 1; candidate pool rank 5481
+es-0162,río,1259,travel,1,Travel noun for band 1; candidate pool rank 1259
+es-0163,explicar,1982,travel,1,Travel verb for band 1; candidate pool rank 1982
+es-0164,montaña,2026,travel,1,Travel noun for band 1; candidate pool rank 2026
+es-0165,invitar,5617,travel,1,Travel verb for band 1; candidate pool rank 5617
+es-0166,parque,1646,travel,1,Travel noun for band 1; candidate pool rank 1646
+es-0167,bailar,1222,travel,1,Travel verb for band 1; candidate pool rank 1222
+es-0168,museo,3190,travel,1,Travel noun for band 1; candidate pool rank 3190
+es-0169,cargar,4486,travel,1,Travel verb for band 1; candidate pool rank 4486
+es-0170,iglesia,1000,travel,1,Travel noun for band 1; candidate pool rank 1000
+es-0171,conectar,7442,travel,1,Travel verb for band 1; candidate pool rank 7442
+es-0172,mercado,1767,travel,1,Travel noun for band 1; candidate pool rank 1767
+es-0173,funcionar,1989,travel,1,Travel verb for band 1; candidate pool rank 1989
+es-0174,móvil,2244,travel,1,Travel noun for band 1; candidate pool rank 2244
+es-0175,doler,7661,travel,1,Travel verb for band 1; candidate pool rank 7661
+es-0176,contraseña,6125,travel,1,Travel noun for band 1; candidate pool rank 6125
+es-0177,avisar,5689,travel,1,Travel verb for band 1; candidate pool rank 5689
+es-0178,correo,1876,travel,1,Travel noun for band 1; candidate pool rank 1876
+es-0179,enseñar,3178,travel,1,Travel verb for band 1; candidate pool rank 3178
+es-0180,mensaje,691,travel,1,Travel noun for band 1; candidate pool rank 691
+es-0181,visitar,2994,travel,1,Travel verb for band 1; candidate pool rank 2994
+es-0182,llamada,644,travel,1,Travel noun for band 1; candidate pool rank 644
+es-0183,viajar,2530,travel,1,Travel verb for band 1; candidate pool rank 2530
+es-0184,problema,244,core,1,Everyday noun for band 1; candidate pool rank 244
+es-0185,elegir,1895,travel,1,Travel verb for band 1; candidate pool rank 1895
+es-0186,cosa,187,core,1,Everyday noun for band 1; candidate pool rank 187
+es-0187,conseguir,560,travel,1,Travel verb for band 1; candidate pool rank 560
+es-0188,hombre,121,core,1,Everyday noun for band 1; candidate pool rank 121
+es-0189,tardar,7015,travel,1,Travel verb for band 1; candidate pool rank 7015
+es-0190,mujer,195,core,1,Everyday noun for band 1; candidate pool rank 195
+es-0191,vender,1522,travel,1,Travel verb for band 1; candidate pool rank 1522
+es-0192,niño,375,core,1,Everyday noun for band 1; candidate pool rank 375
+es-0193,encender,5129,travel,1,Travel verb for band 1; candidate pool rank 5129
+es-0194,niña,592,core,1,Everyday noun for band 1; candidate pool rank 592
+es-0195,apagar,4917,travel,1,Travel verb for band 1; candidate pool rank 4917
+es-0196,amigo,192,core,1,Everyday noun for band 1; candidate pool rank 192
+es-0197,ofrecer,4238,travel,1,Travel verb for band 1; candidate pool rank 4238
+es-0198,amiga,687,core,1,Everyday noun for band 1; candidate pool rank 687
+es-0199,estudiar,2477,travel,1,Travel verb for band 1; candidate pool rank 2477
+es-0200,familia,254,core,1,Everyday noun for band 1; candidate pool rank 254
+es-0201,madre,175,core,1,Everyday noun for band 1; candidate pool rank 175
+es-0202,padre,147,core,1,Everyday noun for band 1; candidate pool rank 147
+es-0203,hijo,188,core,1,Everyday noun for band 1; candidate pool rank 188
+es-0204,hija,340,core,1,Everyday noun for band 1; candidate pool rank 340
+es-0205,lugar,177,core,1,Everyday noun for band 1; candidate pool rank 177
+es-0206,idea,241,core,1,Everyday noun for band 1; candidate pool rank 241
+es-0207,vez,71,travel,1,Travel noun for band 1; candidate pool rank 71
+es-0208,gente,145,core,1,Everyday noun for band 1; candidate pool rank 145
+es-0209,número,458,travel,1,Travel noun for band 1; candidate pool rank 458
+es-0210,izquierda,1051,travel,1,Travel noun for band 1; candidate pool rank 1051
+es-0211,derecha,972,travel,1,Travel noun for band 1; candidate pool rank 972
+es-0212,cama,540,travel,1,Travel noun for band 1; candidate pool rank 540
+es-0213,música,577,travel,1,Travel noun for band 1; candidate pool rank 577
+es-0214,película,641,travel,1,Travel noun for band 1; candidate pool rank 641
+es-0215,foto,767,travel,1,Travel noun for band 1; candidate pool rank 767
+es-0216,teléfono,443,travel,1,Travel noun for band 1; candidate pool rank 443
+es-0217,aire,742,travel,1,Travel noun for band 1; candidate pool rank 742
+es-0218,sol,824,travel,1,Travel noun for band 1; candidate pool rank 824
+es-0219,pueblo,570,travel,1,Travel noun for band 1; candidate pool rank 570
+es-0220,vida,122,core,1,Everyday noun for band 1; candidate pool rank 122
+es-0221,trabajo,142,travel,1,Travel noun for band 1; candidate pool rank 142
+es-0222,escuela,463,travel,1,Travel noun for band 1; candidate pool rank 463
+es-0223,señora,300,travel,1,Travel noun for band 1; candidate pool rank 300
+es-0224,señor,107,travel,1,Travel noun for band 1; candidate pool rank 107
+es-0225,chico,293,travel,1,Travel noun for band 1; candidate pool rank 293
+es-0226,chica,259,travel,1,Travel noun for band 1; candidate pool rank 259
+es-0227,bar,1024,travel,1,Travel noun for band 1; candidate pool rank 1024
+es-0228,fútbol,2035,travel,1,Travel noun for band 1; candidate pool rank 2035
+es-0229,español,3233,core,1,Everyday noun for band 1; candidate pool rank 3233
+es-0230,inglés,1432,core,1,Everyday noun for band 1; candidate pool rank 1432
+es-0231,favor,102,core,1,Everyday noun for band 1; candidate pool rank 102
+es-0232,perro,622,travel,1,Travel noun for band 1; candidate pool rank 622
+es-0233,lado,285,travel,1,Travel noun for band 1; candidate pool rank 285
+es-0234,noticia,1443,travel,1,Travel noun for band 1; candidate pool rank 1443
+es-0235,momento,167,core,1,Everyday noun for band 1; candidate pool rank 167
+es-0236,hambre,826,core,1,Everyday noun for band 1; candidate pool rank 826
+es-0237,sed,3476,core,1,Everyday noun for band 1; candidate pool rank 3476
+es-0238,sueño,722,core,1,Everyday noun for band 1; candidate pool rank 722
+es-0239,frío,1044,core,1,Everyday noun for band 1; candidate pool rank 1044
+es-0240,color,1207,travel,1,Travel noun for band 1; candidate pool rank 1207
+es-0241,facturar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0242,ascensor,3548,travel,2,Travel noun for band 2; candidate pool rank 3548
+es-0243,embarcar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0244,ducha,2822,travel,2,Travel noun for band 2; candidate pool rank 2822
+es-0245,despegar,8689,travel,2,Travel verb for band 2; candidate pool rank 8689
+es-0246,hospital,596,travel,2,Travel noun for band 2; candidate pool rank 596
+es-0247,aterrizar,5708,travel,2,Travel verb for band 2; candidate pool rank 5708
+es-0248,cine,1406,travel,2,Travel noun for band 2; candidate pool rank 1406
+es-0249,retrasar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0250,teatro,1880,travel,2,Travel noun for band 2; candidate pool rank 1880
+es-0251,firmar,2816,travel,2,Travel verb for band 2; candidate pool rank 2816
+es-0252,cabeza,274,travel,2,Travel noun for band 2; candidate pool rank 274
+es-0253,coger,1564,travel,2,Travel verb for band 2; candidate pool rank 1564
+es-0254,cambio,640,travel,2,Travel noun for band 2; candidate pool rank 640
+es-0255,doblar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0256,euro,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0257,parar,1172,travel,2,Travel verb for band 2; candidate pool rank 1172
+es-0258,banco,1103,travel,2,Travel noun for band 2; candidate pool rank 1103
+es-0259,responder,2246,travel,2,Travel verb for band 2; candidate pool rank 2246
+es-0260,caja,803,travel,2,Travel noun for band 2; candidate pool rank 803
+es-0261,recibir,1753,travel,2,Travel verb for band 2; candidate pool rank 1753
+es-0262,recibo,3634,travel,2,Travel noun for band 2; candidate pool rank 3634
+es-0263,reembolsar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0264,bolsa,1216,travel,2,Travel noun for band 2; candidate pool rank 1216
+es-0265,comprobar,3523,travel,2,Travel verb for band 2; candidate pool rank 3523
+es-0266,fiesta,447,travel,2,Travel noun for band 2; candidate pool rank 447
+es-0267,revisar,2639,travel,2,Travel verb for band 2; candidate pool rank 2639
+es-0268,concierto,2800,travel,2,Travel noun for band 2; candidate pool rank 2800
+es-0269,señalar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0270,reserva,3405,travel,2,Travel noun for band 2; candidate pool rank 3405
+es-0271,indicar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0272,llegada,3887,travel,2,Travel noun for band 2; candidate pool rank 3887
+es-0273,rellenar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0274,salida,1200,travel,2,Travel noun for band 2; candidate pool rank 1200
+es-0275,atender,4537,travel,2,Travel verb for band 2; candidate pool rank 4537
+es-0276,horario,4448,travel,2,Travel noun for band 2; candidate pool rank 4448
+es-0277,cuidar,1703,travel,2,Travel verb for band 2; candidate pool rank 1703
+es-0278,retraso,4878,travel,2,Travel noun for band 2; candidate pool rank 4878
+es-0279,guardar,3092,travel,2,Travel verb for band 2; candidate pool rank 3092
+es-0280,asiento,1568,travel,2,Travel noun for band 2; candidate pool rank 1568
+es-0281,agradecer,6880,travel,2,Travel verb for band 2; candidate pool rank 6880
+es-0282,mochila,5422,travel,2,Travel noun for band 2; candidate pool rank 5422
+es-0283,molestar,4398,travel,2,Travel verb for band 2; candidate pool rank 4398
+es-0284,cartera,3517,travel,2,Travel noun for band 2; candidate pool rank 3517
+es-0285,entrar,438,travel,2,Travel verb for band 2; candidate pool rank 438
+es-0286,lluvia,2173,travel,2,Travel noun for band 2; candidate pool rank 2173
+es-0287,durar,5598,travel,2,Travel verb for band 2; candidate pool rank 5598
+es-0288,calor,1369,travel,2,Travel noun for band 2; candidate pool rank 1369
+es-0289,pesar,1399,travel,2,Travel verb for band 2; candidate pool rank 1399
+es-0290,esquina,2147,travel,2,Travel noun for band 2; candidate pool rank 2147
+es-0291,mejorar,3379,travel,2,Travel verb for band 2; candidate pool rank 3379
+es-0292,semáforo,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0293,enfermar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0294,plaza,3505,travel,2,Travel noun for band 2; candidate pool rank 3505
+es-0295,recetar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0296,recepción,4156,travel,2,Travel noun for band 2; candidate pool rank 4156
+es-0297,presentar,2941,travel,2,Travel verb for band 2; candidate pool rank 2941
+es-0298,mostrador,8575,travel,2,Travel noun for band 2; candidate pool rank 8575
+es-0299,gastar,4902,travel,2,Travel verb for band 2; candidate pool rank 4902
+es-0300,ventana,1140,travel,2,Travel noun for band 2; candidate pool rank 1140
+es-0301,ahorrar,7278,travel,2,Travel verb for band 2; candidate pool rank 7278
+es-0302,piscina,2680,travel,2,Travel noun for band 2; candidate pool rank 2680
+es-0303,cancelar,5543,travel,2,Travel verb for band 2; candidate pool rank 5543
+es-0304,arroz,3493,travel,2,Travel noun for band 2; candidate pool rank 3493
+es-0305,confirmar,5269,travel,2,Travel verb for band 2; candidate pool rank 5269
+es-0306,ensalada,4192,travel,2,Travel noun for band 2; candidate pool rank 4192
+es-0307,cobrar,5511,travel,2,Travel verb for band 2; candidate pool rank 5511
+es-0308,cocina,1017,travel,2,Travel noun for band 2; candidate pool rank 1017
+es-0309,quedar,1290,travel,2,Travel verb for band 2; candidate pool rank 1290
+es-0310,toalla,5272,travel,2,Travel noun for band 2; candidate pool rank 5272
+es-0311,volar,1533,travel,2,Travel verb for band 2; candidate pool rank 1533
+es-0312,ropa,652,travel,2,Travel noun for band 2; candidate pool rank 652
+es-0313,nadar,3141,travel,2,Travel verb for band 2; candidate pool rank 3141
+es-0314,camisa,2116,travel,2,Travel noun for band 2; candidate pool rank 2116
+es-0315,lavar,4562,travel,2,Travel verb for band 2; candidate pool rank 4562
+es-0316,supermercado,6786,travel,2,Travel noun for band 2; candidate pool rank 6786
+es-0317,importar,3518,travel,2,Travel verb for band 2; candidate pool rank 3518
+es-0318,hostal,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0319,tocar,1262,travel,2,Travel verb for band 2; candidate pool rank 1262
+es-0320,aduana,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0321,romper,1826,travel,2,Travel verb for band 2; candidate pool rank 1826
+es-0322,control,678,travel,2,Travel noun for band 2; candidate pool rank 678
+es-0323,contar,1264,travel,2,Travel verb for band 2; candidate pool rank 1264
+es-0324,cargador,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0325,prometer,9276,travel,2,Travel verb for band 2; candidate pool rank 9276
+es-0326,enchufe,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0327,faltar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0328,adaptador,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0329,sobrar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0330,batería,4069,travel,2,Travel noun for band 2; candidate pool rank 4069
+es-0331,bastar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0332,wifi,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0333,reír,3669,travel,2,Travel verb for band 2; candidate pool rank 3669
+es-0334,clave,2343,travel,2,Travel noun for band 2; candidate pool rank 2343
+es-0335,llorar,1595,travel,2,Travel verb for band 2; candidate pool rank 1595
+es-0336,código,1543,travel,2,Travel noun for band 2; candidate pool rank 1543
+es-0337,soñar,5975,travel,2,Travel verb for band 2; candidate pool rank 5975
+es-0338,dólar,4287,travel,2,Travel noun for band 2; candidate pool rank 4287
+es-0339,extrañar,6723,travel,2,Travel verb for band 2; candidate pool rank 6723
+es-0340,factura,6141,travel,2,Travel noun for band 2; candidate pool rank 6141
+es-0341,odiar,8277,travel,2,Travel verb for band 2; candidate pool rank 8277
+es-0342,comedor,5226,travel,2,Travel noun for band 2; candidate pool rank 5226
+es-0343,amar,2849,travel,2,Travel verb for band 2; candidate pool rank 2849
+es-0344,servilleta,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0345,temer,5420,travel,2,Travel verb for band 2; candidate pool rank 5420
+es-0346,cuchillo,1631,travel,2,Travel noun for band 2; candidate pool rank 1631
+es-0347,nacer,5851,travel,2,Travel verb for band 2; candidate pool rank 5851
+es-0348,cuchara,8815,travel,2,Travel noun for band 2; candidate pool rank 8815
+es-0349,morir,484,travel,2,Travel verb for band 2; candidate pool rank 484
+es-0350,tenedor,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0351,abrazar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0352,gato,1531,travel,2,Travel noun for band 2; candidate pool rank 1531
+es-0353,besar,4557,travel,2,Travel verb for band 2; candidate pool rank 4557
+es-0354,turista,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0355,cantar,1620,travel,2,Travel verb for band 2; candidate pool rank 1620
+es-0356,deporte,4299,travel,2,Travel noun for band 2; candidate pool rank 4299
+es-0357,pintar,4949,travel,2,Travel verb for band 2; candidate pool rank 4949
+es-0358,verano,1331,travel,2,Travel noun for band 2; candidate pool rank 1331
+es-0359,fotografiar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0360,invierno,2609,travel,2,Travel noun for band 2; candidate pool rank 2609
+es-0361,grabar,5346,travel,2,Travel verb for band 2; candidate pool rank 5346
+es-0362,temperatura,3569,travel,2,Travel noun for band 2; candidate pool rank 3569
+es-0363,navegar,7997,travel,2,Travel verb for band 2; candidate pool rank 7997
+es-0364,fecha,2274,travel,2,Travel noun for band 2; candidate pool rank 2274
+es-0365,esquiar,not in pool,travel,2,"Travel verb for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0366,viaje,626,travel,2,Travel noun for band 2; candidate pool rank 626
+es-0367,pescar,4388,travel,2,Travel verb for band 2; candidate pool rank 4388
+es-0368,piso,1007,travel,2,Travel noun for band 2; candidate pool rank 1007
+es-0369,montar,3270,travel,2,Travel verb for band 2; candidate pool rank 3270
+es-0370,hermano,271,travel,2,Travel noun for band 2; candidate pool rank 271
+es-0371,escalar,9564,travel,2,Travel verb for band 2; candidate pool rank 9564
+es-0372,hermana,457,travel,2,Travel noun for band 2; candidate pool rank 457
+es-0373,ocupar,7595,travel,2,Travel verb for band 2; candidate pool rank 7595
+es-0374,abuelo,980,travel,2,Travel noun for band 2; candidate pool rank 980
+es-0375,llenar,4666,travel,2,Travel verb for band 2; candidate pool rank 4666
+es-0376,abuela,889,travel,2,Travel noun for band 2; candidate pool rank 889
+es-0377,dibujar,8640,travel,2,Travel verb for band 2; candidate pool rank 8640
+es-0378,pregunta,470,travel,2,Travel noun for band 2; candidate pool rank 470
+es-0379,celebrar,2943,travel,2,Travel verb for band 2; candidate pool rank 2943
+es-0380,respuesta,829,travel,2,Travel noun for band 2; candidate pool rank 829
+es-0381,razón,233,travel,2,Travel noun for band 2; candidate pool rank 233
+es-0382,verdad,90,travel,2,Travel noun for band 2; candidate pool rank 90
+es-0383,suerte,335,travel,2,Travel noun for band 2; candidate pool rank 335
+es-0384,tema,1086,travel,2,Travel noun for band 2; candidate pool rank 1086
+es-0385,gusto,755,travel,2,Travel noun for band 2; candidate pool rank 755
+es-0386,ambulancia,2580,travel,2,Travel noun for band 2; candidate pool rank 2580
+es-0387,avenida,5519,travel,2,Travel noun for band 2; candidate pool rank 5519
+es-0388,tranvía,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0389,cola,2440,travel,2,Travel noun for band 2; candidate pool rank 2440
+es-0390,bolso,2358,travel,2,Travel noun for band 2; candidate pool rank 2358
+es-0391,luz,551,travel,2,Travel noun for band 2; candidate pool rank 551
+es-0392,aire acondicionado,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0393,almohada,5647,travel,2,Travel noun for band 2; candidate pool rank 5647
+es-0394,edificio,1038,travel,2,Travel noun for band 2; candidate pool rank 1038
+es-0395,jardín,1829,travel,2,Travel noun for band 2; candidate pool rank 1829
+es-0396,terraza,8752,travel,2,Travel noun for band 2; candidate pool rank 8752
+es-0397,huevo,3193,travel,2,Travel noun for band 2; candidate pool rank 3193
+es-0398,mantequilla,4136,travel,2,Travel noun for band 2; candidate pool rank 4136
+es-0399,queso,2030,travel,2,Travel noun for band 2; candidate pool rank 2030
+es-0400,jamón,6731,travel,2,Travel noun for band 2; candidate pool rank 6731
+es-0401,helado,2231,travel,2,Travel noun for band 2; candidate pool rank 2231
+es-0402,chocolate,2154,travel,2,Travel noun for band 2; candidate pool rank 2154
+es-0403,ordenador,3218,travel,2,Travel noun for band 2; candidate pool rank 3218
+es-0404,dormitorio,3445,travel,2,Travel noun for band 2; candidate pool rank 3445
+es-0405,sala,875,travel,2,Travel noun for band 2; candidate pool rank 875
+es-0406,aceite,3412,travel,2,Travel noun for band 2; candidate pool rank 3412
+es-0407,limón,6729,travel,2,Travel noun for band 2; candidate pool rank 6729
+es-0408,naranja,4068,travel,2,Travel noun for band 2; candidate pool rank 4068
+es-0409,manzana,3475,travel,2,Travel noun for band 2; candidate pool rank 3475
+es-0410,plátano,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0411,tomate,6660,travel,2,Travel noun for band 2; candidate pool rank 6660
+es-0412,patata,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0413,hamburguesa,5209,travel,2,Travel noun for band 2; candidate pool rank 5209
+es-0414,pizza,2552,travel,2,Travel noun for band 2; candidate pool rank 2552
+es-0415,bocadillo,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0416,refresco,8490,travel,2,Travel noun for band 2; candidate pool rank 8490
+es-0417,sofá,2809,travel,2,Travel noun for band 2; candidate pool rank 2809
+es-0418,galleta,6804,travel,2,Travel noun for band 2; candidate pool rank 6804
+es-0419,pastel,1905,travel,2,Travel noun for band 2; candidate pool rank 1905
+es-0420,tortilla,not in pool,travel,2,"Travel noun for band 2; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0421,reclamar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0422,policía,256,travel,3,Travel noun for band 3; candidate pool rank 256
+es-0423,robar,1755,travel,3,Travel verb for band 3; candidate pool rank 1755
+es-0424,dolor,733,travel,3,Travel noun for band 3; candidate pool rank 733
+es-0425,denunciar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0426,estómago,2317,travel,3,Travel noun for band 3; candidate pool rank 2317
+es-0427,toser,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0428,fiebre,3120,travel,3,Travel noun for band 3; candidate pool rank 3120
+es-0429,alcanzar,3993,travel,3,Travel verb for band 3; candidate pool rank 3993
+es-0430,receta,4600,travel,3,Travel noun for band 3; candidate pool rank 4600
+es-0431,instalar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0432,emergencia,1637,travel,3,Travel noun for band 3; candidate pool rank 1637
+es-0433,descargar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0434,seguro,180,travel,3,Travel noun for band 3; candidate pool rank 180
+es-0435,imprimir,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0436,medicina,1838,travel,3,Travel noun for band 3; candidate pool rank 1838
+es-0437,escanear,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0438,pastilla,8796,travel,3,Travel noun for band 3; candidate pool rank 8796
+es-0439,reiniciar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0440,alergia,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0441,prestar,7894,travel,3,Travel verb for band 3; candidate pool rank 7894
+es-0442,herida,1759,travel,3,Travel noun for band 3; candidate pool rank 1759
+es-0443,devolver,3949,travel,3,Travel verb for band 3; candidate pool rank 3949
+es-0444,tos,9618,travel,3,Travel noun for band 3; candidate pool rank 9618
+es-0445,posponer,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0446,resfriado,8322,travel,3,Travel noun for band 3; candidate pool rank 8322
+es-0447,obtener,1588,travel,3,Travel verb for band 3; candidate pool rank 1588
+es-0448,garganta,2887,travel,3,Travel noun for band 3; candidate pool rank 2887
+es-0449,aceptar,1720,travel,3,Travel verb for band 3; candidate pool rank 1720
+es-0450,espalda,1136,travel,3,Travel noun for band 3; candidate pool rank 1136
+es-0451,incluir,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0452,brazo,1378,travel,3,Travel noun for band 3; candidate pool rank 1378
+es-0453,sugerir,9557,travel,3,Travel verb for band 3; candidate pool rank 9557
+es-0454,pierna,1676,travel,3,Travel noun for band 3; candidate pool rank 1676
+es-0455,aconsejar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0456,pie,738,travel,3,Travel noun for band 3; candidate pool rank 738
+es-0457,disfrutar,3258,travel,3,Travel verb for band 3; candidate pool rank 3258
+es-0458,mano,373,travel,3,Travel noun for band 3; candidate pool rank 373
+es-0459,descansar,1937,travel,3,Travel verb for band 3; candidate pool rank 1937
+es-0460,ojo,1240,travel,3,Travel noun for band 3; candidate pool rank 1240
+es-0461,pasear,5019,travel,3,Travel verb for band 3; candidate pool rank 5019
+es-0462,diente,5809,travel,3,Travel noun for band 3; candidate pool rank 5809
+es-0463,regatear,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0464,sangre,427,travel,3,Travel noun for band 3; candidate pool rank 427
+es-0465,averiguar,1532,travel,3,Travel verb for band 3; candidate pool rank 1532
+es-0466,accidente,800,travel,3,Travel noun for band 3; candidate pool rank 800
+es-0467,informar,4913,travel,3,Travel verb for band 3; candidate pool rank 4913
+es-0468,robo,1644,travel,3,Travel noun for band 3; candidate pool rank 1644
+es-0469,comentar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0470,denuncia,6533,travel,3,Travel noun for band 3; candidate pool rank 6533
+es-0471,aclarar,5227,travel,3,Travel verb for band 3; candidate pool rank 5227
+es-0472,ladrón,2023,travel,3,Travel noun for band 3; candidate pool rank 2023
+es-0473,interesar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0474,visado,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0475,preocupar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0476,frontera,2677,travel,3,Travel noun for band 3; candidate pool rank 2677
+es-0477,opinar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0478,impuesto,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0479,imaginar,2296,travel,3,Travel verb for band 3; candidate pool rank 2296
+es-0480,moneda,3717,travel,3,Travel noun for band 3; candidate pool rank 3717
+es-0481,acompañar,9981,travel,3,Travel verb for band 3; candidate pool rank 9981
+es-0482,descuento,7102,travel,3,Travel noun for band 3; candidate pool rank 7102
+es-0483,oler,5564,travel,3,Travel verb for band 3; candidate pool rank 5564
+es-0484,oferta,1746,travel,3,Travel noun for band 3; candidate pool rank 1746
+es-0485,reparar,6343,travel,3,Travel verb for band 3; candidate pool rank 6343
+es-0486,talla,5623,travel,3,Travel noun for band 3; candidate pool rank 5623
+es-0487,limpiar,1980,travel,3,Travel verb for band 3; candidate pool rank 1980
+es-0488,probador,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0489,secar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0490,regalo,918,travel,3,Travel noun for band 3; candidate pool rank 918
+es-0491,entregar,3558,travel,3,Travel verb for band 3; candidate pool rank 3558
+es-0492,recuerdo,547,travel,3,Travel noun for band 3; candidate pool rank 547
+es-0493,tirar,2408,travel,3,Travel verb for band 3; candidate pool rank 2408
+es-0494,centro comercial,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0495,traducir,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0496,andén,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0497,significar,7183,travel,3,Travel verb for band 3; candidate pool rank 7183
+es-0498,pasillo,2730,travel,3,Travel noun for band 3; candidate pool rank 2730
+es-0499,deletrear,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0500,escalera,3053,travel,3,Travel noun for band 3; candidate pool rank 3053
+es-0501,pronunciar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0502,ruido,1527,travel,3,Travel noun for band 3; candidate pool rank 1527
+es-0503,contestar,3777,travel,3,Travel verb for band 3; candidate pool rank 3777
+es-0504,gimnasio,3596,travel,3,Travel noun for band 3; candidate pool rank 3596
+es-0505,marcar,7070,travel,3,Travel verb for band 3; candidate pool rank 7070
+es-0506,sitio,558,travel,3,Travel noun for band 3; candidate pool rank 558
+es-0507,saludar,5604,travel,3,Travel verb for band 3; candidate pool rank 5604
+es-0508,vista,810,travel,3,Travel noun for band 3; candidate pool rank 810
+es-0509,anotar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0510,barrio,2329,travel,3,Travel noun for band 3; candidate pool rank 2329
+es-0511,activar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0512,puerto,2953,travel,3,Travel noun for band 3; candidate pool rank 2953
+es-0513,recargar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0514,paraguas,8708,travel,3,Travel noun for band 3; candidate pool rank 8708
+es-0515,retirar,6543,travel,3,Travel verb for band 3; candidate pool rank 6543
+es-0516,viento,1658,travel,3,Travel noun for band 3; candidate pool rank 1658
+es-0517,transferir,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0518,cielo,623,travel,3,Travel noun for band 3; candidate pool rank 623
+es-0519,sellar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0520,guía,3177,travel,3,Travel noun for band 3; candidate pool rank 3177
+es-0521,acampar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0522,excursión,8555,travel,3,Travel noun for band 3; candidate pool rank 8555
+es-0523,resolver,1984,travel,3,Travel verb for band 3; candidate pool rank 1984
+es-0524,visita,1390,travel,3,Travel noun for band 3; candidate pool rank 1390
+es-0525,empeorar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0526,botella,1657,travel,3,Travel noun for band 3; candidate pool rank 1657
+es-0527,quemar,4998,travel,3,Travel verb for band 3; candidate pool rank 4998
+es-0528,paquete,2390,travel,3,Travel noun for band 3; candidate pool rank 2390
+es-0529,decidir,2560,travel,3,Travel verb for band 3; candidate pool rank 2560
+es-0530,reunión,855,travel,3,Travel noun for band 3; candidate pool rank 855
+es-0531,aparecer,3551,travel,3,Travel verb for band 3; candidate pool rank 3551
+es-0532,cita,751,travel,3,Travel noun for band 3; candidate pool rank 751
+es-0533,desaparecer,2959,travel,3,Travel verb for band 3; candidate pool rank 2959
+es-0534,oficina,537,travel,3,Travel noun for band 3; candidate pool rank 537
+es-0535,ocurrir,3389,travel,3,Travel verb for band 3; candidate pool rank 3389
+es-0536,empresa,1458,travel,3,Travel noun for band 3; candidate pool rank 1458
+es-0537,encargar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0538,compañero,1101,travel,3,Travel noun for band 3; candidate pool rank 1101
+es-0539,envolver,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0540,vecino,3260,travel,3,Travel noun for band 3; candidate pool rank 3260
+es-0541,dudar,8230,travel,3,Travel verb for band 3; candidate pool rank 8230
+es-0542,marido,562,travel,3,Travel noun for band 3; candidate pool rank 562
+es-0543,nevar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0544,esposa,364,travel,3,Travel noun for band 3; candidate pool rank 364
+es-0545,helar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0546,tía,995,travel,3,Travel noun for band 3; candidate pool rank 995
+es-0547,consultar,not in pool,travel,3,"Travel verb for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0548,tío,334,travel,3,Travel noun for band 3; candidate pool rank 334
+es-0549,localizar,5979,travel,3,Travel verb for band 3; candidate pool rank 5979
+es-0550,novia,720,travel,3,Travel noun for band 3; candidate pool rank 720
+es-0551,añadir,6066,travel,3,Travel verb for band 3; candidate pool rank 6066
+es-0552,novio,836,travel,3,Travel noun for band 3; candidate pool rank 836
+es-0553,quitar,3247,travel,3,Travel verb for band 3; candidate pool rank 3247
+es-0554,opinión,1070,travel,3,Travel noun for band 3; candidate pool rank 1070
+es-0555,cortar,2291,travel,3,Travel verb for band 3; candidate pool rank 2291
+es-0556,consejo,998,travel,3,Travel noun for band 3; candidate pool rank 998
+es-0557,sonar,3641,travel,3,Travel verb for band 3; candidate pool rank 3641
+es-0558,duda,1037,travel,3,Travel noun for band 3; candidate pool rank 1037
+es-0559,conservar,6772,travel,3,Travel verb for band 3; candidate pool rank 6772
+es-0560,mentira,1335,travel,3,Travel noun for band 3; candidate pool rank 1335
+es-0561,miedo,356,travel,3,Travel noun for band 3; candidate pool rank 356
+es-0562,prisa,883,travel,3,Travel noun for band 3; candidate pool rank 883
+es-0563,paciencia,2692,travel,3,Travel noun for band 3; candidate pool rank 2692
+es-0564,sorpresa,984,travel,3,Travel noun for band 3; candidate pool rank 984
+es-0565,cumpleaños,863,travel,3,Travel noun for band 3; candidate pool rank 863
+es-0566,Navidad,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0567,boda,869,travel,3,Travel noun for band 3; candidate pool rank 869
+es-0568,marisco,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0569,postre,4492,travel,3,Travel noun for band 3; candidate pool rank 4492
+es-0570,sal,881,travel,3,Travel noun for band 3; candidate pool rank 881
+es-0571,azúcar,2630,travel,3,Travel noun for band 3; candidate pool rank 2630
+es-0572,hielo,1553,travel,3,Travel noun for band 3; candidate pool rank 1553
+es-0573,nevera,6862,travel,3,Travel noun for band 3; candidate pool rank 6862
+es-0574,lavadora,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0575,horno,4770,travel,3,Travel noun for band 3; candidate pool rank 4770
+es-0576,carné,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0577,tráfico,2600,travel,3,Travel noun for band 3; candidate pool rank 2600
+es-0578,atasco,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0579,autopista,5254,travel,3,Travel noun for band 3; candidate pool rank 5254
+es-0580,gasolinera,9383,travel,3,Travel noun for band 3; candidate pool rank 9383
+es-0581,gasolina,3160,travel,3,Travel noun for band 3; candidate pool rank 3160
+es-0582,alquiler,3217,travel,3,Travel noun for band 3; candidate pool rank 3217
+es-0583,permiso,966,travel,3,Travel noun for band 3; candidate pool rank 966
+es-0584,dueño,1845,travel,3,Travel noun for band 3; candidate pool rank 1845
+es-0585,lista,490,travel,3,Travel noun for band 3; candidate pool rank 490
+es-0586,carta,832,travel,3,Travel noun for band 3; candidate pool rank 832
+es-0587,chiste,3419,travel,3,Travel noun for band 3; candidate pool rank 3419
+es-0588,canción,866,travel,3,Travel noun for band 3; candidate pool rank 866
+es-0589,espectáculo,1683,travel,3,Travel noun for band 3; candidate pool rank 1683
+es-0590,partido,1094,travel,3,Travel noun for band 3; candidate pool rank 1094
+es-0591,cuadro,3364,travel,3,Travel noun for band 3; candidate pool rank 3364
+es-0592,catedral,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0593,castillo,2394,travel,3,Travel noun for band 3; candidate pool rank 2394
+es-0594,isla,1353,travel,3,Travel noun for band 3; candidate pool rank 1353
+es-0595,costa,1911,travel,3,Travel noun for band 3; candidate pool rank 1911
+es-0596,perfume,5345,travel,3,Travel noun for band 3; candidate pool rank 5345
+es-0597,chaqueta,2451,travel,3,Travel noun for band 3; candidate pool rank 2451
+es-0598,abrigo,2475,travel,3,Travel noun for band 3; candidate pool rank 2475
+es-0599,gafas de sol,not in pool,travel,3,"Travel noun for band 3; not in the 10,000-lemma candidate pool; added by hand from conversational and travel use"
+es-0600,sello,5244,travel,3,Travel noun for band 3; candidate pool rank 5244
+ph-0001,hola buenos días,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0002,buenas tardes,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0003,buenas noches,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0004,muchas gracias,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0005,de nada,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0006,perdone,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0007,no entiendo,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0008,no hablo mucho español,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0009,hay alguien que hable inglés,not applicable (scenario-drafted),travel,1,"Travel formula for band 1 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0010,espere un momento por favor,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0011,sí por favor,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0012,no gracias,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0013,cuánto cuesta,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0014,la cuenta por favor,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0015,una mesa para dos por favor,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0016,quiero pedir ahora,not applicable (scenario-drafted),travel,1,"Travel formula for band 1 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0017,quiero una habitación doble,not applicable (scenario-drafted),travel,1,"Travel formula for band 1 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0018,tengo una reserva para esta noche,not applicable (scenario-drafted),travel,1,"Travel formula for band 1 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0019,hay un hotel cerca de aquí,not applicable (scenario-drafted),travel,1,"Travel formula for band 1 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0020,dónde está la parada del tranvía,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0021,cómo llego al centro,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0022,puede ayudarme por favor,not applicable (scenario-drafted),travel,1,"Travel formula for band 1 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0023,me he perdido,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0024,qué es esto,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0025,a qué hora abre el banco,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0026,me gustaría reservar una mesa,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0027,qué tal está,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0028,muy bien gracias,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0029,lo siento mucho,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0030,hasta mañana,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0031,adiós hasta luego,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0032,dos cafés por favor,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0033,para llevar por favor,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0034,tiene wifi,not applicable (scenario-drafted),travel,1,"Travel formula for band 1 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0035,me llamo ana,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0036,vengo de inglaterra,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0037,feliz cumpleaños,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0038,puede escribirlo por favor,not applicable (scenario-drafted),travel,1,"Travel formula for band 1 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0039,dónde están los servicios,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0040,buenos días cómo está,not applicable (scenario-drafted),travel,1,Travel formula for band 1 from the product section 7 scenarios
+ph-0041,tengo una reserva a nombre de lee,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0042,a qué hora es el check-out,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0043,puedo pagar con tarjeta,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0044,aceptan tarjetas de crédito,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0045,tiene una habitación libre,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0046,cuánto cuesta una noche,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0047,dónde puedo coger un taxi,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0048,quiero un billete de ida y vuelta,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0049,dos billetes para sevilla por favor,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0050,este tren va a sevilla,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0051,por favor avíseme cuando lleguemos,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0052,dónde está la oficina de turismo,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0053,siga todo recto y gire a la derecha,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0054,está muy lejos de aquí,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0055,está cerca a cinco minutos a pie,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0056,hay una farmacia abierta por la noche,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0057,tienen algo más barato,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0058,puede hacerme un descuento,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0059,me gustaría probar esto por favor,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0060,quiero pagar por favor,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0061,lo siento no tengo cambio,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0062,necesito un médico,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0063,me duele la garganta,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0064,dónde está la sala de urgencias,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0065,estoy alérgico a la penicilina,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0066,socorro,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0067,cuidado,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0068,hay un aseo cerca,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0069,mi maleta no ha llegado,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0070,tengo que hacer el check-in,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0071,a qué hora empieza el embarque,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0072,estamos de vacaciones,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0073,cuánto tiempo tarda el viaje,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0074,nos vemos en la recepción,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0075,podemos sentarnos junto a la ventana,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0076,me he dejado el móvil en el taxi,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0077,puede llamarme un taxi por favor,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0078,quiero cambiar de habitación,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0079,hay un cajero que acepte tarjetas extranjeras,not applicable (scenario-drafted),travel,2,"Travel formula for band 2 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0080,me gustaría ver la habitación antes,not applicable (scenario-drafted),travel,2,Travel formula for band 2 from the product section 7 scenarios
+ph-0081,quiero hacer una reclamación,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0082,puede hablar más despacio por favor,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0083,cómo se escribe,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0084,no he entendido la última frase,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0085,qué significa esto en inglés,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0086,tengo un problema con la habitación,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0087,hay un problema con la reserva,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0088,puede llamar a la recepción,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0089,quisiera hablar con el gerente,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0090,me han robado el móvil,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0091,he perdido mi pasaporte,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0092,tengo que cancelar mi vuelo,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0093,puede cambiar la fecha de la reserva,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0094,podría explicarme las opciones,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0095,podría traerme otra almohada,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0096,hay mucho ruido en mi habitación,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0097,creo que hay un error en la cuenta,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0098,no estoy de acuerdo,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0099,tengo muchas ganas de ir a sevilla,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0100,qué le parece,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0101,nos vemos en la estación a las cinco,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0102,quedamos mañana por la tarde,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0103,no sé qué hacer,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0104,puedo hacerle una pregunta,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0105,hace mucho frío aquí,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0106,está lloviendo,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0107,qué bonito,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0108,qué lástima,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0109,enhorabuena,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0110,es una pena,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0111,no pasa nada,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0112,tengo ganas de comer algo,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0113,hoy no tengo tiempo,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0114,estoy de acuerdo con usted,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0115,me puede recomendar un vino de la zona,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0116,creo que nos hemos equivocado de calle,not applicable (scenario-drafted),travel,3,"Travel formula for band 3 from the product section 7 scenarios; contains a common verb form, taught as a chunk (ADR 0014)"
+ph-0117,hace un tiempo estupendo,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0118,qué suerte tienes,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0119,me encanta este lugar,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios
+ph-0120,nos vamos mañana por la mañana,not applicable (scenario-drafted),travel,3,Travel formula for band 3 from the product section 7 scenarios

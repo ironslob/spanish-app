@@ -73,8 +73,16 @@ public struct ContentValidationReport: Sendable, Equatable {
 }
 
 public enum ContentValidator {
-    public static let allowedPartsOfSpeech: Set<String> = ["verb", "noun"]
+    public static let allowedPartsOfSpeech: Set<String> = ["verb", "noun", "phrase"]
+    /// Phrases are capped at one third of each band's active entries (ADR 0013); enforced by the release profile.
+    public static let phraseMixDenominator = 3
     private static let articles: [String] = ["el ", "la ", "los ", "las ", "un ", "una ", "unos ", "unas "]
+
+    /// Normalised phrase text for duplicate detection (ADR 0013): lowercased, punctuation removed, whitespace collapsed.
+    public static func normalisedPhrase(_ text: String) -> String {
+        let stripped = text.lowercased().filter { !"¿?¡!.,;:".contains($0) }
+        return stripped.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    }
 
     /// Validates entries and manifest. `knownIDs`, `reviews` and `profile` are optional: the app loader omits
     /// them (structural checks only), while `validate-content` supplies them.
@@ -137,7 +145,14 @@ public enum ContentValidator {
             if !allowedPartsOfSpeech.contains(entry.partOfSpeech) {
                 entryError(
                     entry,
-                    "Part of speech '\(entry.partOfSpeech)' is not allowed; use verb or noun (ADR 0003).")
+                    "Part of speech '\(entry.partOfSpeech)' is not allowed; use verb, noun or phrase (ADR 0003, ADR 0013)."
+                )
+            }
+            if entry.partOfSpeech == "phrase", !entry.id.hasPrefix("ph-") {
+                entryError(entry, "Phrase IDs must start with 'ph-' (ADR 0013).")
+            }
+            if entry.partOfSpeech != "phrase", entry.id.hasPrefix("ph-") {
+                entryError(entry, "Only phrases may use the 'ph-' ID prefix (ADR 0013).")
             }
             if blank(entry.englishPrimary) { entryError(entry, "Missing primary English meaning.") }
             if entry.englishAlternatives.contains(where: blank) {
@@ -188,9 +203,24 @@ public enum ContentValidator {
             }
         }
 
+        // Phrases: normalised text must be unique among active phrases (ADR 0013). The lemma rule below does not apply to them (ADR 0014).
+        var phraseTexts: [String: [String]] = [:]
+        for entry in active where entry.partOfSpeech == "phrase" {
+            phraseTexts[normalisedPhrase(entry.displaySpanish), default: []].append(entry.id)
+        }
+        for (_, ids) in phraseTexts where ids.count > 1 {
+            for id in ids {
+                issues.append(
+                    ContentIssue(
+                        severity: .error, entryID: id,
+                        message: "Phrase text repeats another phrase (ADR 0013)."))
+                invalid.insert(id)
+            }
+        }
+
         // A lemma and part of speech may repeat only with a distinct frontContext.
         var lemmaKeys: [String: [VocabularyEntry]] = [:]
-        for entry in active {
+        for entry in active where entry.partOfSpeech != "phrase" {
             lemmaKeys["\(entry.lemma.lowercased())#\(entry.partOfSpeech)", default: []].append(entry)
         }
         for (_, group) in lemmaKeys where group.count > 1 {
@@ -223,6 +253,10 @@ public enum ContentValidator {
                 if entry.band != band {
                     calibrationProblems.append("\(id) is band \(entry.band), listed under band \(band)")
                 }
+                if entry.partOfSpeech == "phrase" {
+                    calibrationProblems.append(
+                        "\(id) is a phrase; calibration cards are verbs and nouns (ADR 0013)")
+                }
             }
         }
         if Set(allCalibration).count != allCalibration.count {
@@ -253,6 +287,21 @@ public enum ContentValidator {
                 )
             }
             if profile == .release {
+                // Mix limit (ADR 0013): phrases may be at most one third of each band's active entries.
+                var phraseCounts: [Int: Int] = [:]
+                for entry in entries
+                where !entry.isRetired && !invalid.contains(entry.id) && entry.partOfSpeech == "phrase" {
+                    phraseCounts[entry.band, default: 0] += 1
+                }
+                for band in LearningRules.minBand...LearningRules.maxBand {
+                    let phrases = phraseCounts[band] ?? 0
+                    let total = activeCounts[band] ?? 0
+                    if phrases * phraseMixDenominator > total {
+                        collectionError(
+                            "Band \(band) has \(phrases) phrases of \(total) active entries; phrases may be at most one third (ADR 0013)."
+                        )
+                    }
+                }
                 let reviewByID = Dictionary(
                     (reviews ?? []).map { ($0.entryID, $0) }, uniquingKeysWith: { _, last in last })
                 for entry in entries where !entry.isRetired {

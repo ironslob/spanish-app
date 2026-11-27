@@ -19,7 +19,7 @@ Do not add an HTTP API, PostgreSQL, Descope, Docker or hosted services. Those pa
 All IDs are stable strings or UUIDs as appropriate; dates are absolute UTC instants. Never use a displayed Spanish term as an identifier.
 
 VocabularyEntry:
-id, lemma, displaySpanish, partOfSpeech, frontContext?, englishPrimary, englishAlternatives[], exampleSpanish, exampleEnglish, regionalNote?, band (1–3), usefulnessRank, provenance, licence, contentVersion, isRetired.
+id, lemma, displaySpanish, partOfSpeech (`verb`, `noun` or `phrase`), frontContext?, englishPrimary, englishAlternatives[], exampleSpanish, exampleEnglish, regionalNote?, band (1–3), usefulnessRank, provenance, licence, contentVersion, isRetired.
 
 VocabularyManifest:
 schemaVersion, contentVersion, entryCount, calibrationIDsByBand.

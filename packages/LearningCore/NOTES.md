@@ -24,10 +24,19 @@ Pure Swift (Foundation only): contracts, scheduler v1, queue, allowance, progres
 | Date | Command | Environment | Result |
 |---|---|---|---|
 | 26 Nov 2026 | `scripts/test-core.sh` | macOS 27.2, Xcode 27.2 (27B52), Swift 6.4.2 | PASS: 94 tests in 13 suites |
+| 27 Nov 2026 | `scripts/test-core.sh` (run three times, same result) | same | PASS: 96 tests in 13 suites (adds the 14-day history and promoted-learner scenarios) |
 | 26 Nov 2026 | `scripts/check-core-purity.sh` | same | PASS; also fails on a planted `import SwiftUI` and `Date()` (run by hand) |
 | 26 Nov 2026 | `scripts/validate-content.sh --profile prototype` | same | PASS: 60 entries, 20 per band, 0 of 60 reviews approved |
+| 27 Nov 2026 | `scripts/validate-content.sh --profile prototype` (600 entries) | same | PASS: 600 entries, 200 per band, 0 of 600 reviews approved |
+| 27 Nov 2026 | `scripts/validate-content.sh --profile release` | same | FAIL as expected: 600 errors, every entry not approved by a named reviewer (no reviewer for now) |
 | 26 Nov 2026 | Mutation spot check (7 constants changed one at a time) | same | 5 of 7 caught by tests. The 2 survivors (ceiling thresholds 79 and 59) are equivalent mutants: with at most 20 events no ratio lies between 0.59 and 0.60 or 0.79 and 0.80 |
 
 ## Not covered
 - Property-based or fuzz tests. Scheduling cases are table-driven and scenario-driven only.
 - Linux execution of the tests was not run; Linux is never evidence for the iOS app.
+
+## Evidence: phrase class (27 Nov 2026)
+- `swift test`: 103 tests in 14 suites PASS. New `PhraseClassTests` cover the allowed part-of-speech set, the `ph-` ID prefix, normalised duplicate text, the lemma-rule exemption, calibration exclusion and the one-third mix cap (66 of 200 passes, 67 fails).
+- `scripts/validate-content.sh --profile prototype` PASS on 720 entries (240 active per band).
+- `scripts/validate-content.sh --profile release` FAILS on 720 unapproved entries only; no mix-cap error (40 of 240 per band).
+- `scripts/format.sh --check` OK (40 files).

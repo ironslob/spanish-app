@@ -62,7 +62,7 @@ struct ContentValidationTests {
             $0[0].contentVersion = 9
         },
         Rule(name: "content version zero", message: "contentVersion") { $0[0].contentVersion = 0 },
-        Rule(name: "disallowed part of speech", message: "not allowed") { $0[0].partOfSpeech = "phrase" },
+        Rule(name: "disallowed part of speech", message: "not allowed") { $0[0].partOfSpeech = "adjective" },
         Rule(name: "ID with whitespace", message: "whitespace") { $0[0].id = "bad id" },
         Rule(name: "ID equal to the lemma", message: "ID must not be the displayed") {
             $0[0].id = $0[0].lemma

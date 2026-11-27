@@ -155,4 +155,36 @@ struct ScenarioTests {
         // The new baseline resets the evidence, so band 2 doesn't promote straight away.
         #expect(bandEvidence(snapshot: sim.snapshot).windowCount == 0)
     }
+
+    @Test(
+        "Fourteen days of daily practice: never more than five new words a day, and each introduction is recorded once"
+    )
+    func fourteenDayHistory() {
+        var sim = Sim()
+        var introductions: [String] = []
+        for dayOffset in 0..<14 {
+            let start = t0.addingTimeInterval(TimeInterval(dayOffset) * day)
+            let events = sim.runSession(at: start) { _ in .knewIt }
+            introductions += events.filter { $0.context == .new }.map(\.entryID)
+        }
+        let perDay = Dictionary(
+            grouping: sim.snapshot.events.filter { $0.context == .new }, by: \.localDayKey)
+        #expect(perDay.values.allSatisfy { $0.count <= LearningRules.baseDailyCeiling })
+        #expect(Set(introductions).count == introductions.count, "no word is introduced twice")
+        #expect(sim.snapshot.states.count == introductions.count)
+        // Reviews of earlier words must appear once their first intervals elapse.
+        #expect(sim.snapshot.events.contains { $0.context == .scheduled })
+    }
+
+    @Test("A promoted learner still gets due band-1 reviews")
+    func promotedStillGetsBandOneReviews() {
+        var sim = Sim(activeBand: 2)
+        for index in 1...3 {
+            let id = String(format: "e1-%02d", index)
+            sim.snapshot.states[id] = makeState(id, due: t0.addingTimeInterval(-day))
+        }
+        let events = sim.runSession(at: t0) { _ in .knewIt }
+        let reviewed = Set(events.filter { $0.context == .scheduled }.map(\.entryID))
+        #expect(reviewed == ["e1-01", "e1-02", "e1-03"])
+    }
 }

@@ -4,11 +4,11 @@ import XCTest
 @testable import VocabularyApp
 
 final class ContentServiceTests: XCTestCase {
-    func testBundledContentLoadsSixtyEntries() throws {
+    func testBundledContentLoadsSevenHundredAndTwentyEntries() throws {
         let result = try ContentService.bundled().load()
-        XCTAssertEqual(result.catalog.activeEntries.count, 60)
+        XCTAssertEqual(result.catalog.activeEntries.count, 720)
         XCTAssertTrue(result.excludedEntryIDs.isEmpty)
-        XCTAssertEqual(Set(result.catalog.activeEntries.map(\.partOfSpeech)), ["verb", "noun"])
+        XCTAssertEqual(Set(result.catalog.activeEntries.map(\.partOfSpeech)), ["verb", "noun", "phrase"])
         XCTAssertEqual(result.catalog.manifest.orderedCalibrationIDs.count, 12)
     }
 
@@ -43,7 +43,7 @@ final class ContentServiceTests: XCTestCase {
         let service = ContentService(manifestData: good.manifestData, entriesData: { brokenEntries })
         let result = try service.load()
         XCTAssertEqual(result.excludedEntryIDs, [broken.id])
-        XCTAssertEqual(result.catalog.activeEntries.count, 59)
+        XCTAssertEqual(result.catalog.activeEntries.count, 719)
         XCTAssertNil(result.catalog.entry(broken.id))
     }
 

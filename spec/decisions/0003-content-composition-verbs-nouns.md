@@ -27,3 +27,6 @@ This narrows the content scope. It refines product §7 for content composition; 
 - The source is a proxy for conversation, not a guarantee of it. Spoken-corpus frequency is still a judgement call, and the reviewer's ranking is final for the release.
 - `spec/product.md` was amended to version 1.1 to match. The chosen source and method are in [ADR 0005](0005-frequency-source-and-selection-method.md).
 - The LearningCore validator enforces the part-of-speech rule and the per-lemma sense rule (see [packages/LearningCore/AGENT-RULES.md](../../packages/LearningCore/AGENT-RULES.md)).
+
+## Amendment (27 November 2026): fixed phrases allowed
+Decision 1 and the exclusion of "fixed expressions" are amended by [ADR 0013](0013-phrases-class.md): MVP content is verbs, nouns and a third class, `phrase`, for fixed travel formulae. Phrases are capped at one third of each band's active entries so that verbs and nouns remain the core. Adjectives and adverbs stay out. Conjugated verb forms are taught only as chunks inside phrases ([ADR 0014](0014-conjugated-chunks.md)), never as word entries. The "Common social expressions" limitation above is superseded for the same reason.

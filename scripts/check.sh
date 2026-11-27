@@ -45,7 +45,7 @@ else
 fi
 
 # Gates that need external things this repository can't provide.
-skip "release content profile" "content is 60 entries, all review status pending (needs 600 reviewed entries and a named reviewer)"
+skip "release content profile" "content is 720 entries (600 verbs and nouns, 120 phrases), all review status pending (needs 600 reviewed entries and a named reviewer)"
 skip "CI workflow" "CI is Milestone 4 (build-plan M4-T05)"
 skip "physical device and TestFlight" "needs a signing identity and a device (Milestone 4)"
 

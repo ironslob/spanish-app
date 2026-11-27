@@ -24,13 +24,13 @@ ADRs 0006 (XcodeGen), 0009 (persistence), 0010 (test hooks), 0011 (Home states, 
 - No app icon or launch artwork has been made. The bundle identifier and display name are placeholders.
 
 ## Evidence
-Environment for all rows: macOS 27.2, Xcode 27.2 (27B52), Swift 6.4.2, simulator iPhone 17 on **iOS 26.5**, unsigned build (ADR 0012), 26 Nov 2026.
+Environment for all rows: macOS 27.2, Xcode 27.2 (27B52), Swift 6.4.2, simulator iPhone 17 on **iOS 26.5**, unsigned build (ADR 0012), 26 and 27 Nov 2026.
 | Command | Result |
 |---|---|
 | `scripts/bootstrap.sh` | PASS (toolchain matches pins; project generated; hook installed) |
 | `xcodebuild … -configuration Release build` (generic simulator) | PASS; the Release binary contains no `uiTest` strings, the Debug binary does |
-| `scripts/test-ios.sh` (integration) | PASS: 22 tests |
-| `scripts/test-ios.sh --ui` (UI smoke) | PASS: 12 tests, including `performAccessibilityAudit` on Home, the card front and the card back |
+| `scripts/test-ios.sh` (integration) | PASS: 22 tests on 26 Nov; PASS: 29 tests on 27 Nov (adds `AllowanceAndContentTests`, 7 tests) |
+| `scripts/test-ios.sh --ui` (UI smoke) | PASS: 12 tests, including `performAccessibilityAudit` on Home, the card front and the card back (26 Nov); re-run on 27 Nov with the 600-entry content, still 12 PASS |
 | `scripts/run-sim.sh` plus screenshots | App launches to Home; card front and back screenshots viewed |
 | `scripts/check.sh --ui` | see the status table in `spec/build-plan.md` |
 
@@ -39,3 +39,7 @@ Environment for all rows: macOS 27.2, Xcode 27.2 (27B52), Swift 6.4.2, simulator
 - Physical device, TestFlight, signing, CI (Milestone 4).
 - Manual VoiceOver, Reduce Motion, landscape, iPad and dark-mode passes. Only the automated audit and the default light appearance on iPhone were exercised. Dynamic Type above the default size was checked only by the audit.
 - Migration tests: SchemaV1 is the only schema, so there is nothing to migrate yet.
+
+## Evidence: phrase class (27 Nov 2026)
+- `scripts/test-ios.sh`: integration 29 tests PASS on 720 entries (600 verbs and nouns plus 120 phrases); `ContentServiceTests` expects 720 active entries (719 when one is excluded) and the allowed parts of speech `verb`, `noun`, `phrase`.
+- `scripts/test-ios.sh --ui`: UI 12 tests PASS.
