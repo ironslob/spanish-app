@@ -23,6 +23,7 @@ echo "Observed: Xcode ${xcode_version:-missing} (${xcode_build:-?}), Swift ${swi
 if [[ $fail -ne 0 ]]; then exit 1; fi
 
 if [[ -f "$ROOT/ios/project.yml" ]]; then
+    ensure_signing_config
     (cd "$ROOT/ios" && xcodegen generate --quiet)
     echo "Generated ios/*.xcodeproj from ios/project.yml"
 fi

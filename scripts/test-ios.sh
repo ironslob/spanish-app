@@ -14,6 +14,7 @@ if [[ -z "$(sim_udid)" ]]; then
 fi
 
 cd "$ROOT/ios"
+ensure_signing_config
 xcodegen generate --quiet
 mkdir -p "$ROOT/build/results"
 stamp="$(date +%Y%m%d-%H%M%S)"

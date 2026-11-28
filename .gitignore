@@ -9,6 +9,9 @@ DerivedData/
 ios/*.xcodeproj/
 ios/*.xcworkspace/
 
+# Local Xcode signing (copy ios/Config/Signing.xcconfig.example → ios/Config/Signing.xcconfig)
+ios/Config/Signing.xcconfig
+
 # Editor and OS
 .DS_Store
 .swiftpm/

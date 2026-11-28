@@ -8,6 +8,16 @@ sim_destination() {
     echo "platform=iOS Simulator,name=${PINNED_SIM_DEVICE},OS=${PINNED_SIM_OS}"
 }
 
+# Local signing file. Device builds need the real team; simulator builds with CODE_SIGNING_ALLOWED=NO do not.
+ensure_signing_config() {
+    local dest="$ROOT/ios/Config/Signing.xcconfig"
+    local example="$ROOT/ios/Config/Signing.xcconfig.example"
+    if [[ ! -f "$dest" ]]; then
+        cp "$example" "$dest"
+        echo "Created ios/Config/Signing.xcconfig from the example. Set DEVELOPMENT_TEAM before a device build."
+    fi
+}
+
 # UDID of the pinned simulator, or empty when it is not installed.
 sim_udid() {
     xcrun simctl list devices available "iOS ${PINNED_SIM_OS}" 2>/dev/null \

@@ -50,7 +50,7 @@ States: Not started, In progress, Blocked (give the reason), Complete.
 | `<REPO_OWNER>` and git remote | M4-T05 CI and branch protection | CI checks running; not local work |
 | `<APP_NAME>` (display name) | M1-T07 uses the placeholder; final value by M4 | Distribution only |
 | `<BUNDLE_ID>` | M1-T07 uses the placeholder; final value by M4 | Distribution only |
-| `<APPLE_TEAM_ID>` | M4-T06 | Signing and distribution |
+| `<APPLE_TEAM_ID>` | M4-T06 | Signing and distribution. Local device builds read the team from gitignored `ios/Config/Signing.xcconfig` (same Individual team as Courtlet). The committed example keeps a placeholder. |
 | Signing certificate, provisioning, App Store Connect API key | M4-T06, M4-T11 | Signed archive and TestFlight |
 | `<CONTENT_REVIEWER>` (Spanish-competent) | M1 content sign-off, M3, M4-T09 | "Reviewed" acceptance and release |
 

@@ -7,6 +7,7 @@ udid="$(sim_udid)"
 [[ -n "$udid" ]] || { echo "Simulator '$PINNED_SIM_DEVICE' on iOS $PINNED_SIM_OS is unavailable." >&2; exit 3; }
 
 cd "$ROOT/ios"
+ensure_signing_config
 xcodegen generate --quiet
 xcodebuild -project VocabularyApp.xcodeproj -scheme VocabularyApp -configuration Debug \
     -destination "$(sim_destination)" -derivedDataPath "$ROOT/build/DerivedData" CODE_SIGNING_ALLOWED=NO build \
