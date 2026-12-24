@@ -84,7 +84,7 @@ struct SchedulerV1Tests {
         .init(rating: .forgot, context: .new, interval: 1, streak: 0, retry: true),
         .init(rating: .struggled, context: .new, interval: 1, streak: 0, retry: false),
         .init(rating: .knewIt, context: .new, interval: 3, streak: 1, retry: false),
-        .init(rating: .forgot, context: .calibration, interval: 1, streak: 0, retry: true),
+        .init(rating: .forgot, context: .calibration, interval: 1, streak: 0, retry: false),
         .init(rating: .struggled, context: .calibration, interval: 1, streak: 0, retry: false),
         .init(rating: .knewIt, context: .calibration, interval: 3, streak: 1, retry: false),
         .init(rating: .alreadyKnow, context: .calibration, interval: 3, streak: 1, retry: false),

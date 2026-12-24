@@ -17,7 +17,8 @@ Scope: everything under `/packages/LearningCore/`, which covers the pure learnin
 ## 3. Scheduler v1 (`SchedulerV1.version = 1`)
 - Intervals are elapsed 24-hour periods: `dueAt = ratedAt + intervalDays × 86 400 s`. They ignore DST and timezone. The interval cap is 180.
 - **First rated presentation** (new or calibration):
-  - Forgot → 1 day, streak 0, retry requested.
+  - Forgot on a new item → 1 day, streak 0, retry requested.
+  - Forgot on a calibration card (Don't know) → 1 day, streak 0, no session retry (ADR 0017).
   - Struggled → 1 day, streak 0.
   - Knew it or Already know → 3 days, streak 1.
 - **Scheduled review:**
@@ -30,8 +31,8 @@ Scope: everything under `/packages/LearningCore/`, which covers the pure learnin
 
 ## 4. Queue, allowance and progression
 - **Queue:**
-  - Snapshot the due items (`dueAt <= now`) at session start, ordered by `dueAt` then `entryID`. Limit: 20 rated presentations, including repeats.
-  - Selection order: an eligible retry (oldest request first), then the next due item not yet rated this session, then an unseen item if allowance remains; otherwise finish. Never wait for retry eligibility. Never present the same card twice in a row.
+  - Snapshot the due items (`dueAt <= now`) at session start, ordered by `dueAt` then `entryID`. Limit: 20 rated presentations, including repeats. A calibration session is the 12 sample cards and does not present retries.
+  - Selection order: an eligible retry (oldest request first), then the next due item not yet rated this session, then an unseen item if allowance remains; otherwise finish. Never wait for retry eligibility. Never present the same card twice in a row. Calibration skips the retry step.
   - A retry becomes eligible after 3 other ratings since that item's last appearance. Re-check eligibility and retirement before presenting a queued item.
 - **Allowance:**
   - Base ceiling of 5 per local day. The performance ceiling uses the latest 20 `new` and `scheduled` events (retries and calibration excluded): fewer than 10 → 5; below 0.60 → 0; from 0.60 up to 0.80 → 2; 0.80 and above → 5.

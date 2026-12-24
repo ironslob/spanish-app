@@ -50,7 +50,13 @@ public func schedule(
             lastRating: rating,
             schedulerVersion: SchedulerV1.version
         )
-        return ScheduleResult(state: created, priorIntervalDays: 0, requestsRetry: rating == .forgot)
+        // A first practice miss asks for a same-session retry. Calibration is a starting check of
+        // words the learner may never have known, so a miss is scheduled for tomorrow and the
+        // check moves on (ADR 0017).
+        return ScheduleResult(
+            state: created, priorIntervalDays: 0,
+            requestsRetry: rating == .forgot && context != .calibration
+        )
 
     case .scheduled:
         guard var next = state else { throw SessionTransitionError.missingLearningState(entryID: entryID) }

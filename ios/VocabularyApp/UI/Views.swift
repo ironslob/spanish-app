@@ -360,7 +360,9 @@ struct CardScreen: View {
 
     @ViewBuilder
     private var ratingButtons: some View {
-        rateButton("Forgot", .forgot, id: "rating.forgot")
+        // A quick-check miss may be a word the learner never knew, so the label is Don't know.
+        rateButton(
+            model.card?.kind == .calibration ? "Don't know" : "Forgot", .forgot, id: "rating.forgot")
         rateButton("Struggled", .struggled, id: "rating.struggled")
         rateButton("Knew it", .knewIt, id: "rating.knewIt")
     }
@@ -432,7 +434,7 @@ struct SummaryView: View {
 
     private func label(_ rating: Rating) -> String {
         switch rating {
-        case .forgot: return "Forgot"
+        case .forgot: return summary.kind == .calibration ? "Don't know" : "Forgot"
         case .struggled: return "Struggled"
         case .knewIt: return "Knew it"
         case .alreadyKnow: return "Already know"

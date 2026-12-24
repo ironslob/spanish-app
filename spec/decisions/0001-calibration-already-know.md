@@ -10,7 +10,7 @@ Product §4 says calibration cards use the normal reveal and rating interaction,
 - It schedules exactly like Knew it on a first rated presentation: 3 days, streak 1.
 - It counts as Knew it for the starting-band thresholds.
 - It is never offered in practice sessions or on retry presentations. LearningCore rejects it outside the calibration context.
-- After reveal, a calibration card offers the normal Forgot, Struggled and Knew it ratings.
+- After reveal, a calibration card offers Don't know, Struggled and Knew it ([ADR 0017](0017-calibration-dont-know-no-retries.md)). Don't know is stored as Forgot.
 
 ## Consequences
 - The rule "rating only after reveal" still holds for the three normal ratings in every session.

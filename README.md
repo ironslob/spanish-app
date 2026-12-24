@@ -52,11 +52,12 @@ Progress is stored on the device in `Application Support/<bundle id>/learning.st
 - Not run: iOS 27.0 and iOS 17 simulator runtimes, a physical device, CI, signing, TestFlight, manual VoiceOver, landscape, iPad and dark-mode passes.
 - No app icon or launch artwork.
 - Calibration "End session" and "Skip and start simple" are the same action (ADR 0011).
+- The quick check is 12 cards. After reveal, Don't know records a miss without repeating the card (ADR 0017).
 - Pool ranks understate some stem-changing verbs (`content/sources/SOURCES.md` §6).
 - Personal use only. Don't publish the app, its builds or its vocabulary data, or make the repository public, without revisiting ADR 0005 (CC BY-SA 4.0 and ODbL obligations).
 
 ## Specification pack
-Version 1.0 of the pack, with product.md now at 1.2 after the owner narrowed the app to conversational Spanish for travel and added fixed travel phrases (ADRs 0003 to 0005, 0013 and 0014). Architecture.md is at 1.1 to match.
+Version 1.0 of the pack, with product.md now at 1.3 after the owner narrowed the app to conversational Spanish for travel, added fixed travel phrases, and changed the quick check to end after 12 cards with a Don't know rating (ADRs 0003 to 0005, 0013, 0014 and 0017). Architecture.md is at 1.2 to match.
 1. spec/product.md: behaviour and scope
 2. spec/architecture.md: components, contracts, data and scheduling
 3. spec/implementation.md: milestones, tests and acceptance

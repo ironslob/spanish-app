@@ -215,6 +215,15 @@ final class SmokeUITests: XCTestCase {
             self.element(app, "card.counter").exists && self.counter(app) == "2 of 12"
         }
         wait(for: [expectation(for: second, evaluatedWith: nil)], timeout: 10)
+        app.buttons["card.showAnswer"].tap()
+        wait(for: "card.answer", in: app)
+        XCTAssertEqual(app.buttons["rating.forgot"].label, "Don't know")
+        XCTAssertFalse(app.buttons["rating.alreadyKnow"].exists)
+        app.buttons["rating.knewIt"].tap()
+        let third = NSPredicate { _, _ in
+            self.element(app, "card.counter").exists && self.counter(app) == "3 of 12"
+        }
+        wait(for: [expectation(for: third, evaluatedWith: nil)], timeout: 10)
         rateAll(app)
         XCTAssertEqual(number(app, "summary.unique"), "12")
         app.buttons["summary.done"].tap()

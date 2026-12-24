@@ -16,8 +16,8 @@ public enum LearningRules {
     public static let sessionPresentationLimit = 20
     public static let calibrationCardCount = 12
     public static let calibrationCardsPerBand = 4
-    /// Calibration cards plus the retries allowed per card.
-    public static let calibrationSessionLimit = 12 * 3
+    /// A calibration session is the 12 sample cards. Same-session retries are not used (ADR 0017).
+    public static let calibrationSessionLimit = calibrationCardCount
     public static let backlogThreshold = 20
     public static let retryMinimumInterveningRatings = 3
     public static let maxRetriesPerItem = 2
