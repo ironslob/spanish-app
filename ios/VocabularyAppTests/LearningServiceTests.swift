@@ -291,17 +291,65 @@ final class LearningServiceTests: XCTestCase {
     func testSkipCalibrationKeepsRatingsAndStartsAtBandOne() async throws {
         let harness = try await makeHarness(onboarded: false)
         try await harness.service.startCalibration()
-        try await harness.rateCurrent(.knewIt)
-        try await harness.rateCurrent(.knewIt)
+        for _ in 0..<5 { try await harness.rateCurrent(.knewIt) }
         try await harness.service.skipCalibration()
 
         let snapshot = try await harness.snapshot()
-        XCTAssertEqual(snapshot.events.count, 2)
+        XCTAssertEqual(snapshot.events.count, 5)
+        XCTAssertEqual(snapshot.states.count, 5, "only the rated calibration cards receive a schedule")
         XCTAssertTrue(snapshot.settings.onboardingComplete)
         XCTAssertEqual(snapshot.settings.activeBand, 1)
         XCTAssertEqual(snapshot.settings.calibration.status, .skipped)
         let home = try await harness.service.home()
         XCTAssertEqual(home.phase, .ready(.eligible(dueCount: 0, newAvailable: 5)))
+    }
+
+    func testCalibrationCanStartAtBandOne() async throws {
+        try await assertCalibrationStart(band1KnewIt: 2, band2KnewIt: 4, expectedBand: 1)
+    }
+
+    func testCalibrationCanStartAtBandTwo() async throws {
+        try await assertCalibrationStart(band1KnewIt: 3, band2KnewIt: 2, expectedBand: 2)
+    }
+
+    /// Rates calibration by card identity. The first `knewIt` first-ratings in bands 1 and 2 are Knew it;
+    /// the rest of those bands are Forgot. Band 3 is always Knew it and must not change the result.
+    /// Retries are rated Knew it and do not count towards the starting band.
+    private func assertCalibrationStart(band1KnewIt: Int, band2KnewIt: Int, expectedBand: Int) async throws {
+        let harness = try await makeHarness(onboarded: false)
+        try await harness.service.startCalibration()
+        var firstRatings = 0
+        var knewByBand: [Int: Int] = [:]
+        var seenByBand: [Int: Int] = [:]
+        var steps = 0
+        while true {
+            guard case .card(let card) = try await harness.service.currentStep() else { break }
+            steps += 1
+            if steps > 40 { return XCTFail("calibration did not finish") }
+            let rating: Rating
+            if card.context == .retry {
+                rating = .knewIt
+            } else {
+                firstRatings += 1
+                let band = card.entry.band
+                let seen = seenByBand[band, default: 0]
+                seenByBand[band] = seen + 1
+                let target = band == 1 ? band1KnewIt : band == 2 ? band2KnewIt : 4
+                rating = seen < target ? .knewIt : .forgot
+                if rating == .knewIt { knewByBand[band, default: 0] += 1 }
+            }
+            if rating != .alreadyKnow {
+                _ = try await harness.service.reveal(presentationID: card.presentationID)
+            }
+            _ = try await harness.service.submitRating(presentationID: card.presentationID, rating: rating)
+            harness.clock.advance(5)
+        }
+        XCTAssertEqual(firstRatings, 12)
+        let snapshot = try await harness.snapshot()
+        XCTAssertEqual(snapshot.settings.activeBand, expectedBand)
+        XCTAssertEqual(snapshot.states.count, 12, "unsampled items stay unseen")
+        XCTAssertTrue(snapshot.allowances.isEmpty)
+        XCTAssertEqual(knewByBand[3], 4, "band-3 cards were all Knew it and still must not change the result")
     }
 
     func testInterruptedCalibrationResumes() async throws {

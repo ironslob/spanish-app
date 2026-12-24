@@ -78,7 +78,11 @@ struct ValidateContent {
         for issue in report.issues { print(issue) }
 
         let counts = (LearningRules.minBand...LearningRules.maxBand)
-            .map { "band \($0): \(report.activeCountByBand[$0] ?? 0)" }
+            .map {
+                let total = report.activeCountByBand[$0] ?? 0
+                let words = report.activeWordCountByBand[$0] ?? 0
+                return "band \($0): \(total) active (\(words) verbs and nouns)"
+            }
             .joined(separator: ", ")
         let approved = (reviews ?? []).filter { $0.status == .approved }.count
         print("entries: \(entries.count) (active \(counts)); reviews approved: \(approved)/\(entries.count)")

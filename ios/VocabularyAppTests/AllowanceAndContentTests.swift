@@ -126,16 +126,21 @@ final class AllowanceAndContentTests: XCTestCase {
         try await rateAll(harness)
         let before = try await harness.snapshot()
 
-        var entries = Array(harness.catalog.entriesByID.values)
+        let bundled = ContentService.bundled()
+        var entries = try JSONDecoder().decode([VocabularyEntry].self, from: try bundled.entriesData())
         let index = try XCTUnwrap(entries.firstIndex { $0.id == "es-0001" })
         entries[index].englishPrimary = "to want (corrected wording)"
-        let corrected = ContentCatalog(manifest: harness.catalog.manifest, entries: entries)
+        let correctedData = try JSONEncoder().encode(entries)
+        let fixture = ContentService(manifestData: bundled.manifestData, entriesData: { correctedData })
+        let corrected = try fixture.load().catalog
 
         let after = try await harness.store.loadSnapshot(catalog: corrected)
         XCTAssertEqual(after.states, before.states)
         XCTAssertEqual(after.events, before.events)
         XCTAssertEqual(after.allowances, before.allowances)
         XCTAssertEqual(corrected.entry("es-0001")?.englishPrimary, "to want (corrected wording)")
+        XCTAssertNotEqual(
+            corrected.entry("es-0001")?.englishPrimary, before.catalog.entry("es-0001")?.englishPrimary)
     }
 
     func testARetiredEntryLeavesProgressButKeepsItsHistory() async throws {
@@ -145,10 +150,13 @@ final class AllowanceAndContentTests: XCTestCase {
         let before = try await harness.snapshot()
         let retiredID = try XCTUnwrap(before.events.first?.entryID)
 
-        var entries = Array(harness.catalog.entriesByID.values)
+        let bundled = ContentService.bundled()
+        var entries = try JSONDecoder().decode([VocabularyEntry].self, from: try bundled.entriesData())
         let index = try XCTUnwrap(entries.firstIndex { $0.id == retiredID })
         entries[index].isRetired = true
-        let retired = ContentCatalog(manifest: harness.catalog.manifest, entries: entries)
+        let retiredData = try JSONEncoder().encode(entries)
+        let retired = try ContentService(manifestData: bundled.manifestData, entriesData: { retiredData })
+            .load().catalog
         let service = LearningService(
             store: harness.store, catalog: retired, clock: harness.clock, calendarProvider: .fixed("UTC")
         )
@@ -171,10 +179,13 @@ final class AllowanceAndContentTests: XCTestCase {
         // Three days later the five are due. Start the session, then retire the first due item before it is shown.
         clock.advance(3 * 86_400 + 60)
         try await harness.service.startPractice()
-        var entries = Array(harness.catalog.entriesByID.values)
+        let bundled = ContentService.bundled()
+        var entries = try JSONDecoder().decode([VocabularyEntry].self, from: try bundled.entriesData())
         let index = try XCTUnwrap(entries.firstIndex { $0.id == firstID })
         entries[index].isRetired = true
-        let retired = ContentCatalog(manifest: harness.catalog.manifest, entries: entries)
+        let retiredData = try JSONEncoder().encode(entries)
+        let retired = try ContentService(manifestData: bundled.manifestData, entriesData: { retiredData })
+            .load().catalog
         let service = LearningService(
             store: harness.store, catalog: retired, clock: clock, calendarProvider: .fixed("UTC")
         )

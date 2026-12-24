@@ -51,12 +51,13 @@ public struct ReviewRecord: Codable, Sendable, Equatable {
 }
 
 public enum ValidationProfile: String, Sendable {
-    /// At least 20 active entries per band.
+    /// At least 20 active verb and noun entries per band. Phrases are additional (ADR 0013).
     case prototype
-    /// At least 200 active entries per band, and every active entry approved by a named reviewer.
+    /// At least 200 active verb and noun entries per band, every active entry approved by a named reviewer.
     case release
 
-    public var minimumActivePerBand: Int { self == .prototype ? 20 : 200 }
+    /// The 20 / 200 thresholds count verbs and nouns. Phrases do not fill this quota.
+    public var minimumWordEntriesPerBand: Int { self == .prototype ? 20 : 200 }
 }
 
 public struct ContentValidationReport: Sendable, Equatable {
@@ -66,6 +67,8 @@ public struct ContentValidationReport: Sendable, Equatable {
     /// Problems that make the whole manifest unusable (blocks content; never touches stored progress).
     public var manifestErrors: [ContentError]
     public var activeCountByBand: [Int: Int]
+    /// Active verbs and nouns per band. Profile thresholds use this count, not phrases.
+    public var activeWordCountByBand: [Int: Int]
 
     public var errors: [ContentIssue] { issues.filter { $0.severity == .error } }
     public var warnings: [ContentIssue] { issues.filter { $0.severity == .warning } }
@@ -276,14 +279,18 @@ public enum ContentValidator {
 
         // Profile thresholds and review state.
         var activeCounts: [Int: Int] = [:]
+        var wordCounts: [Int: Int] = [:]
         for entry in entries where !entry.isRetired && !invalid.contains(entry.id) {
             activeCounts[entry.band, default: 0] += 1
+            if entry.partOfSpeech == "verb" || entry.partOfSpeech == "noun" {
+                wordCounts[entry.band, default: 0] += 1
+            }
         }
         if let profile {
             for band in LearningRules.minBand...LearningRules.maxBand
-            where (activeCounts[band] ?? 0) < profile.minimumActivePerBand {
+            where (wordCounts[band] ?? 0) < profile.minimumWordEntriesPerBand {
                 collectionError(
-                    "Band \(band) has \(activeCounts[band] ?? 0) active entries; the \(profile.rawValue) profile needs at least \(profile.minimumActivePerBand)."
+                    "Band \(band) has \(wordCounts[band] ?? 0) active verb and noun entries; the \(profile.rawValue) profile needs at least \(profile.minimumWordEntriesPerBand)."
                 )
             }
             if profile == .release {
@@ -329,7 +336,8 @@ public enum ContentValidator {
             issues: issues,
             invalidEntryIDs: invalid,
             manifestErrors: manifestErrors,
-            activeCountByBand: activeCounts
+            activeCountByBand: activeCounts,
+            activeWordCountByBand: wordCounts
         )
     }
 }

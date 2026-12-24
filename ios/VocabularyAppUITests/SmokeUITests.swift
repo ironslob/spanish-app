@@ -45,7 +45,7 @@ final class SmokeUITests: XCTestCase {
 
     private func counter(_ app: XCUIApplication) -> String { element(app, "card.counter").label }
 
-    /// Stat rows combine title and value ("Words practised, 5"); the number is the last component.
+    /// Stat rows combine title and value ("Items practised, 5"); the number is the last component.
     private func number(_ app: XCUIApplication, _ id: String) -> String {
         element(app, id).label.components(separatedBy: ", ").last ?? ""
     }

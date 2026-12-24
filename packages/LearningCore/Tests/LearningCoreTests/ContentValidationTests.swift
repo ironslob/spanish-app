@@ -30,6 +30,7 @@ struct ContentValidationTests {
         let report = validate()
         #expect(report.isValid, "\(report.errors)")
         #expect(report.activeCountByBand == [1: 20, 2: 20, 3: 20])
+        #expect(report.activeWordCountByBand == [1: 20, 2: 20, 3: 20])
     }
 
     struct Rule: Sendable, CustomTestStringConvertible {
@@ -147,7 +148,7 @@ struct ContentValidationTests {
         #expect(retired.isValid, "\(retired.errors)")
     }
 
-    @Test("Prototype profile needs 20 active per band; retired entries don't count")
+    @Test("Prototype profile needs 20 active verbs and nouns per band; retired entries don't count")
     func prototypeThreshold() {
         let ok = validate(profile: .prototype)
         #expect(ok.isValid)
@@ -157,10 +158,26 @@ struct ContentValidationTests {
                     entries[index].isRetired = true
                 }
             }, profile: .prototype)
-        #expect(firstEntryError(short, containing: "Band 2 has 19 active entries"))
+        #expect(firstEntryError(short, containing: "Band 2 has 19 active verb and noun entries"))
     }
 
-    @Test("Release profile needs 200 per band and an approval by a named reviewer for every entry")
+    @Test("Phrases do not fill the verb-and-noun quota")
+    func phrasesDoNotFillWordQuota() {
+        let short = validate(
+            mutating: { entries in
+                if let index = entries.firstIndex(where: { $0.id == "e2-20" }) {
+                    entries[index].id = "ph-0099"
+                    entries[index].partOfSpeech = "phrase"
+                    entries[index].displaySpanish = "Una frase de prueba."
+                    entries[index].lemma = "una frase de prueba"
+                }
+            }, profile: .prototype)
+        #expect(firstEntryError(short, containing: "Band 2 has 19 active verb and noun entries"))
+        #expect(short.activeCountByBand[2] == 20)
+        #expect(short.activeWordCountByBand[2] == 19)
+    }
+
+    @Test("Release profile needs 200 verbs and nouns per band, and a named approval for every entry")
     func releaseProfile() {
         let report = validate(profile: .release)
         #expect(firstEntryError(report, containing: "needs at least 200"))

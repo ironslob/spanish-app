@@ -65,8 +65,8 @@ Validate the following, with the same code in the app loader and in the `validat
 - entry `contentVersion` ≤ the manifest's, and no deleted IDs from `content/history/known-ids.json`
 
 Profiles:
-- `prototype`: at least 20 active entries per band.
-- `release`: 200 active entries per band, every active entry `approved` in the review log, and no placeholder licence.
+- `prototype`: at least 20 active verb and noun entries per band. Phrases are additional and do not fill this quota.
+- `release`: 200 active verb and noun entries per band, every active entry `approved` in the review log, no placeholder licence, and phrases at most one third of each band's active entries.
 
 ## 6. Tests
 - Use table-driven unit tests for every context and rating transition, the interval cap, exact boundary ratios (0.60 and 0.80), the daily cap, retry spacing and caps, calibration thresholds and every promotion requirement (a passing case plus one failing case per requirement).

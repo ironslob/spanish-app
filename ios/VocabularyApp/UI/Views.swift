@@ -127,8 +127,8 @@ struct HomeView: View {
         case .none(.allAvailableIntroduced(let moreLocked)):
             Text(
                 moreLocked
-                    ? "You have met all the words available at this level. Harder words unlock as your reviews go well, and reviews appear when they are due."
-                    : "You have met all the words that are available. Reviews will keep appearing when they are due."
+                    ? "You have met all the items available at this level. Harder items unlock as your reviews go well, and reviews appear when they are due."
+                    : "You have met all the items that are available. Reviews will keep appearing when they are due."
             )
             .accessibilityIdentifier("home.allIntroduced")
             practiseButton(enabled: false)
@@ -391,8 +391,8 @@ struct SummaryView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("summary.headline")
                 VStack(alignment: .leading, spacing: 8) {
-                    row("Words practised", summary.uniqueItems, id: "summary.unique")
-                    row("New words", summary.newlyIntroduced, id: "summary.new")
+                    row("Items practised", summary.uniqueItems, id: "summary.unique")
+                    row("New items", summary.newlyIntroduced, id: "summary.new")
                     ForEach(Rating.allCases, id: \.self) { rating in
                         if let count = summary.ratingCounts[rating], count > 0 {
                             row(label(rating), count, id: "summary.rating.\(rating.rawValue)")

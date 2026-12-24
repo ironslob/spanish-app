@@ -89,6 +89,20 @@ struct ScenarioTests {
         #expect(result == .noEligibleWork(.allowanceUsedToday))
     }
 
+    @Test("No due items: a later session still introduces new words while allowance remains")
+    func noDueItems() {
+        var sim = Sim()
+        let first = sim.runSession(at: t0) { _ in .knewIt }
+        #expect(first.allSatisfy { $0.context == .new })
+        #expect(dueEntryIDs(snapshot: sim.snapshot, now: t0.addingTimeInterval(1800)).isEmpty)
+        let nextDay = t0.addingTimeInterval(day)
+        #expect(dueEntryIDs(snapshot: sim.snapshot, now: nextDay).isEmpty)
+        let second = sim.runSession(at: nextDay) { _ in .knewIt }
+        #expect(!second.isEmpty)
+        #expect(second.allSatisfy { $0.context == .new })
+        #expect(second.count == LearningRules.baseDailyCeiling)
+    }
+
     @Test("A learner who answers well reaches Established, which can then be lost and regained")
     func establishedLifecycle() throws {
         var sim = Sim()
@@ -174,6 +188,22 @@ struct ScenarioTests {
         #expect(sim.snapshot.states.count == introductions.count)
         // Reviews of earlier words must appear once their first intervals elapse.
         #expect(sim.snapshot.events.contains { $0.context == .scheduled })
+    }
+
+    @Test("Exhausted active band: new items come from a lower unlocked band, and a higher band stays locked")
+    func exhaustedBandFallsBackWithoutUnlocking() {
+        var sim = Sim(catalog: makeCatalog(perBand: 6), activeBand: 2)
+        // Introduce every band-2 entry, leaving band 1 unseen and band 3 locked.
+        for index in 1...6 {
+            let id = String(format: "e2-%02d", index)
+            sim.snapshot.states[id] = makeState(id, due: t0.addingTimeInterval(10 * day))
+        }
+        let events = sim.runSession(at: t0) { _ in .knewIt }
+        #expect(!events.isEmpty)
+        #expect(events.allSatisfy { $0.context == .new })
+        #expect(events.allSatisfy { $0.entryID.hasPrefix("e1-") })
+        #expect(sim.snapshot.states.keys.allSatisfy { !$0.hasPrefix("e3-") })
+        #expect(selectNewEntry(snapshot: sim.snapshot, excluding: [])?.band != 3)
     }
 
     @Test("A promoted learner still gets due band-1 reviews")

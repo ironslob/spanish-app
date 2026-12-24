@@ -12,7 +12,7 @@ Goal: prove that the core interaction is pleasant and durable.
 Tasks:
 - Create native app, local data store and standalone LearningCore package.
 - Define internal contracts, fixtures and initial integration tests before wiring screens.
-- Bundle 60 reviewed entries and validate their schema.
+- Bundle 60 reviewed verb and noun entries and validate their schema. Phrases, when present, are additional ([ADR 0013](decisions/0013-phrases-class.md)).
 - Implement home, reveal, three ratings, summary and transaction-safe persistence.
 - Persist unanswered-card state and completed ratings across termination.
 Acceptance:
@@ -44,7 +44,7 @@ Goal: start appropriately and increase difficulty without abandoning foundations
 Tasks:
 - Implement beginner/calibration paths, resumable onboarding and skip behaviour.
 - Implement band advancement and every-fifth foundational new item.
-- Expand reviewed content to 600 entries with manifest and provenance.
+- Expand reviewed content to 600 verb and noun entries (200 per band) plus fixed travel phrases within the mix cap, with manifest and provenance ([ADR 0013](decisions/0013-phrases-class.md), [ADR 0014](decisions/0014-conjugated-chunks.md)).
 Acceptance:
 - Unsampled vocabulary is never automatically marked known.
 - Calibration can start at bands 1, 2 or 3 according to the exact thresholds.

@@ -46,3 +46,8 @@ Environment for all rows: macOS 27.2, Xcode 27.2 (27B52), Swift 6.4.2, simulator
 ## Evidence: phrase class (27 Nov 2026)
 - `scripts/test-ios.sh`: integration 29 tests PASS on 720 entries (600 verbs and nouns plus 120 phrases); `ContentServiceTests` expects 720 active entries (719 when one is excluded) and the allowed parts of speech `verb`, `noun`, `phrase`.
 - `scripts/test-ios.sh --ui`: UI 12 tests PASS.
+
+## Evidence: specification alignment (24 Dec 2026)
+- Summary and exhausted-Home copy now say "items", because a card may be a phrase.
+- Content-merge tests reload a second JSON fixture. Skip-calibration rates five cards. Calibration integration tests cover starting bands 1 and 2 as well as band 3.
+- iOS build, integration tests and UI tests for these changes: NOT RUN on the Linux alignment host. Previous Mac evidence above still stands for the earlier build.

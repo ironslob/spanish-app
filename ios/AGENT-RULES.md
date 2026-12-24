@@ -29,7 +29,7 @@ Scope: everything under `/ios/`, which covers the app target, application servic
   - Back: primary English meaning, useful alternatives, a Spanish example with its English translation, and a regional note only where present.
   - Forgot, Struggled and Knew it appear only after reveal. Calibration cards also show Already know before reveal (ADR 0001).
   - Counter in the form "7 of up to 20" ("n of 12" for calibration). End session is always available.
-- **Summary:** unique items practised (repeats don't add), newly introduced, rating counts, a neutral completion message, Done, and Practise more only when eligible work remains.
+- **Summary:** unique items practised (repeats don't add), newly introduced, rating counts, a neutral completion message, Done, and Practise more only when eligible work remains. Labels say "items", because a card may be a verb, a noun or a phrase.
 - **Onboarding (M3):** "How much Spanish do you know?" with Beginner and Know some Spanish; "Skip and start simple" during calibration.
 - Use British English. Tone is neutral: no streaks, scores, guilt, overdue pressure or "mastered". Calibration is not presented as a CEFR assessment.
 

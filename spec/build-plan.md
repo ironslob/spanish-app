@@ -15,9 +15,9 @@ Read first: [product.md](product.md), [architecture.md](architecture.md), [imple
 ## 1. Status
 | Milestone | State | Evidence | Outstanding |
 |---|---|---|---|
-| M1 Complete offline flashcard loop | **Blocked** on content review; all tasks M1-T01 to T14 built | `scripts/check.sh --ui` on 26 Nov 2026 (macOS 27.2, Xcode 27.2, Swift 6.4.2, iPhone 17 on iOS 26.5): LearningCore 94 tests PASS; integration 22 PASS; UI smoke 12 PASS (includes `performAccessibilityAudit`); purity, format and prototype content validation PASS on 600 entries (27 Nov 2026); integration 29 PASS and UI 12 PASS on the 600-entry content. Release build compiles with no test hooks. Details in `ios/NOTES.md` and `packages/LearningCore/NOTES.md` | "600 reviewed entries" (M3-T08): all 600 are `pending` (no `<CONTENT_REVIEWER>`). The owner has waived review for now, so the content is agent-selected and unreviewed; it stays blocked for release until a named reviewer signs off. Not run: iOS 17 and iOS 27.0 simulator runtimes (ADR 0012), manual VoiceOver pass, airplane-mode run on the Mac |
-| M2 Adaptive review and controlled new words | **In progress** (logic complete, integration coverage complete except M2-T09 wording) | Required cases 1 to 9 and the retired-entry half of case 11 in LearningCore tests; case 10 and the three-sessions, midnight, timezone and London DST cases (M2-T08) in `AllowanceAndContentTests`, integration suite 29 PASS; Home states in integration and UI tests; backlog and no-eligible-work UI tests PASS (ADR 0007); LearningCore 96 tests PASS three runs in a row (includes 14-day and missed-month scenarios) | M2-T09 scenarios exist (10-day multi-day, 14-day history, missed month, repeated forgetting, no due items), but the scenarios were not reviewed line by line against the M2-T09 wording; M2 cannot close until the owner accepts that check, and the M2 tasks it depends on need the iOS run recorded in the status table |
-| M3 Starting level and vocabulary progression | **In progress** (logic and UI complete; content drafted, unreviewed) | Calibration and promotion table tests (one failing test per requirement), onboarding and calibration integration tests, onboarding UI tests PASS; M3-T07 correction-keeps-schedule and retirement-keeps-history integration tests PASS; M3-T09 promoted learner keeps band-1 reviews and full-exhaustion scenarios PASS | M3-T08 600 verb and noun entries plus 120 phrases (ADR 0013/0014) drafted 27 Nov 2026 (200 verb and noun entries per band, 40 phrases per band); prototype validator PASS on 720 entries, release profile fails 720 of 720 as expected (no reviewer), phrase mix cap passes (40 of 240 per band). M3-T07 still missing: two-fixture content merge by stable ID and the validator test rejecting a deleted known ID; M3-T09 'exhausted band' case (one band exhausted while others remain) not written; M3-T08 per-band review waived for now by the owner, so no entry is approved; selection log does not yet record every scanned candidate (SOURCES section 7) |
+| M1 Complete offline flashcard loop | **Blocked** on content review; all tasks M1-T01 to T14 built | Previous Mac evidence (26–27 Nov 2026) is in `ios/NOTES.md`. Linux re-check on 24 Dec 2026: core purity PASS; LearningCore 106 tests PASS; prototype validation PASS on 720 entries (200 verbs and nouns plus 40 phrases per band). Format PASS with the Linux `swift-format` from Swift 6.2. iOS build and tests NOT RUN on this Linux host. | Reviewed-entry criteria stay Blocked: all 720 entries are `pending` (no `<CONTENT_REVIEWER>`). Not run: iOS 17 and iOS 27.0 simulator runtimes, manual VoiceOver, airplane-mode, and this alignment change on a simulator. |
+| M2 Adaptive review and controlled new words | **In progress** (logic complete; Linux scenario re-check recorded; iOS re-run outstanding) | Required cases 1 to 9 and the retired-entry half of case 11 in LearningCore tests; case 10 and M2-T08 calendar cases in `AllowanceAndContentTests`. On 24 Dec 2026 the M2-T09 scenarios were checked against the task wording: 14-day history, missed month (sessions of 20, carry-forward), repeated forgetting, and no due items. LearningCore scenarios passed three times on Linux. | M2 stays open until the iOS integration and UI suites are re-run on the pinned simulator, and until the owner accepts the scenario check. |
+| M3 Starting level and vocabulary progression | **In progress** (logic and UI built; content drafted, unreviewed) | Calibration and promotion table tests; onboarding UI tests from the previous Mac run. On 24 Dec 2026: known-ID deletion test already present; exhausted-band scenario added (active band exhausted, lower band still used, higher band stays locked); content-merge integration tests now reload a second JSON fixture; calibration skip now rates five cards; integration tests added for starting bands 1 and 2. Those iOS tests are NOT RUN on this Linux host. | M3-T08 content is drafted (720 entries) and unreviewed. Release profile fails on 720 unapproved entries; mix cap holds (40 of 240). Selection log still records chosen entries only, not every scanned pool candidate (SOURCES section 7). |
 | M4 Reliable personal TestFlight release | **Not started** (privacy manifest and accessibility audit done early) | | M3; Apple developer access; release inputs (section 2.3); CI; physical device |
 
 States: Not started, In progress, Blocked (give the reason), Complete.
@@ -92,7 +92,7 @@ Settled decisions are not reopened. Each item below is either a sequencing confl
 ### 3.3 Blockers and external dependencies
 - **Content reviewer not named.** Development proceeds with entries drafted with AI assistance and marked `pending` ([ADR 0002](decisions/0002-content-drafting-and-review.md)). M1's "60 reviewed entries" criterion, M3's content dependency and M4's release sign-off stay Blocked until `<CONTENT_REVIEWER>` approves. Report this explicitly; don't mark it complete.
 - **Release inputs missing** (section 2.3). These block signing and distribution only; local builds, simulator runs and tests proceed without them.
-- **No git remote.** A local repository was initialised on `main` on 26 November 2026, with no commits yet. CI and branch protection can't run until a remote exists; report the checks as Not run until then.
+- **Git remote exists; CI has not been set up.** The repository is on GitHub. CI and branch protection are Milestone 4 (M4-T05) and stay Not run until that work is done.
 - **Content licence (resolved: personal use only).** The owner has confirmed nothing will be published or distributed, so the CC BY-SA 4.0 obligations of the frequency source (ADR 0005) are not triggered. Entries carry `licence = CC BY-SA 4.0` and attribution is kept in `content/sources/SOURCES.md`. Keep the repository private; sharing it or the app, or any public release, means revisiting ADR 0005 first.
 - **Hosted CI toolchain availability.** GitHub-hosted macOS runners may not offer Xcode 27.0. At M4-T05, pick a runner image whose software list includes the pinned Xcode. If none exists, record CI check 4 as Blocked in an ADR (options: wait, or a self-hosted runner if the owner approves). Never substitute a different Xcode silently.
 - **iOS 17 simulator runtime** is not installed (section 2.2). This is a risk to minimum-version verification, not a blocker for development.
@@ -212,7 +212,7 @@ All contract fields from architecture §2 exist from SchemaV1, including those f
 - `content/review/review-log.json`: per entry `entryID`, `contentVersion`, `status` (`pending`, `approved`, `changesRequested`), `reviewer`, `reviewedAt`, `notes`. Kept separate so the entry contract stays as specified.
 - `content/review/sign-off/<contentVersion>.md`: the reviewer's explicit release approval (name, date, scope, any known issues).
 - `content/sources/SOURCES.md` (written at planning): the pinned frequency list and lemma table with commit, SHA-256, licence and attribution. M1-T05 adds `candidate-pool.csv` (the 10,000 most frequent lemmas with summed counts) and `selection-log.csv` (each candidate removed or labelled `core`, `travel` or `other`, with reasons and any band move). The source files themselves, the pool and the log are development inputs and are not bundled in the app (ADR 0005).
-- Every entry is a verb or a noun (ADR 0003). The validator rejects other parts of speech.
+- Every entry is a verb, a noun or a phrase (ADR 0003 as amended by ADR 0013). The validator rejects other parts of speech. Profile thresholds count verbs and nouns; phrases are additional and capped at one third of each band's active entries.
 - `content/PROVENANCE.md`: sources, AI-assistance disclosure, licence and obligations. No commercial decks copied.
 - The app bundles the `vocabulary/` files unchanged as resources, and the loader validates them with the same LearningCore validator.
 
@@ -276,7 +276,7 @@ Launch arguments read in `App/`:
 | Answer cannot be rated or read by VoiceOver before reveal | UI gating test through the accessibility hierarchy; manual VoiceOver pass on the simulator |
 | Repeated taps commit exactly one review | Integration duplicate-submission tests (sequential and concurrent); UI double-tap test |
 | Persistence failure is visible and recoverable | Integration failure-injection test; UI Retry save test |
-| 60 reviewed entries bundled and schema-validated | `validate-content --profile prototype` passes; review log shows all 60 `approved` by `<CONTENT_REVIEWER>`. Until then, mark this criterion Blocked. |
+| 60 reviewed entries bundled and schema-validated | `validate-content --profile prototype` passes; review log shows the verb-and-noun core `approved` by `<CONTENT_REVIEWER>`. Until then, mark this criterion Blocked. The bundled set is now 720 entries (600 verbs and nouns plus 120 phrases); review remains outstanding for every entry. |
 
 **Verification commands:** `scripts/bootstrap.sh`, `scripts/check-core-purity.sh`, `scripts/format.sh --check`, `scripts/validate-content.sh --profile prototype`, `scripts/test-core.sh`, `scripts/test-ios.sh --ui`, plus one run on an iOS 17 simulator runtime if installed.
 
@@ -289,7 +289,7 @@ Launch arguments read in `App/`:
 | SwiftData behaviour differences on iOS 17 | Simple schema (no relationships needed); run integration tests on an iOS 17 runtime; record any gaps. |
 | Content drafting quality or review delay | Review checklist; the criterion stays Blocked rather than being marked complete; code work is not blocked. |
 | Travel weighting pushes out core verbs needed in any conversation | Keep core verbs (`ser`, `estar`, `tener`, `ir`, `querer`, `poder`, `decir`) in the top ranks; the reviewer confirms the ranking before release. |
-| Frequency lists contain function words, pronouns, interjections and inflected forms | Filter to verbs and nouns, map inflections to dictionary forms, and log every removal in `content/sources/`. The validator rejects non-verb and non-noun entries and repeated lemmas without a distinct `frontContext`. |
+| Frequency lists contain function words, pronouns, interjections and inflected forms | Filter to verbs and nouns, map inflections to dictionary forms, and log every removal in `content/sources/`. The validator rejects parts of speech other than verb, noun or phrase, and repeated lemmas without a distinct `frontContext`. |
 | Travel words sit low in a subtitle frequency list (`billete` 3,981; `reservar` 13,900) | The pool is 10,000 lemmas and travel-essential items below the cut can be admitted with a logged reason; `core` and `travel` candidates are ordered ahead of `other`; the reviewer confirms the ranking. |
 | Sharing the repository, builds or data would trigger CC BY-SA 4.0 obligations | Personal use only; keep the repository private; bundle only drafted entries, never the source list, counts or lemma table; attribution stays in `SOURCES.md`. Revisit ADR 0005 before any sharing. |
 | XcodeGen project drift | The project is always regenerated from `project.yml`; the generated project is not committed. |
@@ -358,7 +358,7 @@ Launch arguments read in `App/`:
 | Promotion fails if any evidence requirement is missing | M3-T05 negative tests, one per requirement |
 | Promoted users continue to receive due reviews from lower bands | M3-T09 scenario |
 | Exhausted content has a graceful state; no generation or network dependency | M3-T09 scenario; Home state test; no networking code in the app (searched with `rg`) |
-| Content expanded to 600 reviewed entries | Validator output; review log fully `approved` by `<CONTENT_REVIEWER>`. Until then, mark this criterion Blocked. |
+| Content expanded to 600 reviewed entries | Validator output on 720 entries (600 verbs and nouns plus 120 phrases); review log fully `approved` by `<CONTENT_REVIEWER>`. Until then, mark this criterion Blocked. |
 
 **Risks and mitigations**
 | Risk | Mitigation |
@@ -459,9 +459,8 @@ Number ADRs sequentially in `spec/decisions/` when written; the IDs below are pr
 | — | Persistence: SwiftData SchemaV1, single-save transaction, explicit idempotency, no store recreation | M1-T08 |
 | — | DEBUG-only launch-argument test hooks | M1-T13 |
 | — | Home states and copy | M2-T07 |
-| — | Allowance across midnight and timezone changes | M2-T08 |
-| — | Calibration session length, retries and counter | M3-T02 |
-| — | Band evaluation timing and baseline ordering | M3-T05 |
-| — | Content update and retirement policy | M3-T07 |
+| 0015 | Allowance across midnight and timezone changes | M2-T08 |
+| 0011 | Calibration session length, retries and counter (recorded with Home states) | M3-T02 |
+| 0016 | Band evaluation timing, baseline ordering, and content update policy | M3-T05, M3-T07 |
 | — | CI runner and toolchain pinning | M4-T05 |
 | — | Signing and release workflow | M4-T06 |
