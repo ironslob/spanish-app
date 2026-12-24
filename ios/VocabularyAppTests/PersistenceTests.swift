@@ -67,6 +67,55 @@ final class PersistenceTests: XCTestCase {
         }
     }
 
+    func testResetAllClearsARealStoreAndLeavesFixtureSeedingRefused() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(
+            "reset-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("learning.store")
+        let store = try await StoreFactory.openStore(at: url, isTemporary: false)
+        let catalog = try ContentService.bundled().load().catalog
+        let service = LearningService(
+            store: store, catalog: catalog, clock: TestClock(startInstant), calendarProvider: .fixed("UTC"),
+            ids: RandomIDs())
+        try await service.chooseBeginner()
+        try await service.startPractice()
+        guard case .card(let card) = try await service.currentStep() else { return XCTFail("no card") }
+        _ = try await service.reveal(presentationID: card.presentationID)
+        _ = try await service.submitRating(presentationID: card.presentationID, rating: .knewIt)
+
+        let before = try await store.loadSnapshot(catalog: catalog)
+        XCTAssertEqual(before.events.count, 1)
+        XCTAssertEqual(before.states.count, 1)
+        XCTAssertEqual(before.allowances.count, 1)
+        XCTAssertTrue(before.settings.onboardingComplete)
+        let activeBefore = try await store.loadActiveSession()
+        XCTAssertNotNil(activeBefore)
+
+        try await store.resetAll()
+        let cleared = try await store.loadSnapshot(catalog: catalog)
+        XCTAssertTrue(cleared.events.isEmpty)
+        XCTAssertTrue(cleared.states.isEmpty)
+        XCTAssertTrue(cleared.allowances.isEmpty)
+        XCTAssertEqual(cleared.settings, LearnerSettings())
+        let activeAfter = try await store.loadActiveSession()
+        XCTAssertNil(activeAfter)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path), "the store file stays in place")
+
+        let reopened = try await StoreFactory.openStore(at: url, isTemporary: false)
+        let afterRelaunch = try await reopened.loadSnapshot(catalog: catalog)
+        XCTAssertTrue(afterRelaunch.events.isEmpty)
+        XCTAssertEqual(afterRelaunch.settings, LearnerSettings())
+
+        do {
+            try await reopened.seed(
+                states: [], allowances: [], settings: LearnerSettings(onboardingComplete: true))
+            XCTFail("seeding a non-temporary store must stay refused")
+        } catch {
+            XCTAssertEqual(error as? PersistenceError, .fixtureRefused)
+        }
+    }
+
     func testStoreLocationIsSeparatedByBundleIdentifier() throws {
         let debug = try StoreFactory.defaultStoreURL(bundleIdentifier: "test.bundle.dev")
         let release = try StoreFactory.defaultStoreURL(bundleIdentifier: "test.bundle")

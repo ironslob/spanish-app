@@ -1,6 +1,6 @@
 # Product specification
-Version 1.3 · 24 December 2026
-Amended from 1.2 by the owner: §4, so the quick check ends after 12 cards and offers Don't know for a word that may never have been known ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.1 by the owner: §3, §7 and §9, to add fixed travel phrases ([ADR 0013](decisions/0013-phrases-class.md), [ADR 0014](decisions/0014-conjugated-chunks.md)). Amended from 1.0 by the owner: §1, §2, §7, §8 and §9, to focus the app on conversational Spanish for travel. See [ADR 0003](decisions/0003-content-composition-verbs-nouns.md), [ADR 0004](decisions/0004-product-focus-travel-conversation.md) and [ADR 0005](decisions/0005-frequency-source-and-selection-method.md).
+Version 1.4 · 24 December 2026
+Amended from 1.3 by the owner: §5, to add Start over, which clears stored progress and returns to the starting questions ([ADR 0018](decisions/0018-start-over-clears-progress.md)). Amended from 1.2 by the owner: §4, so the quick check ends after 12 cards and offers Don't know for a word that may never have been known ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.1 by the owner: §3, §7 and §9, to add fixed travel phrases ([ADR 0013](decisions/0013-phrases-class.md), [ADR 0014](decisions/0014-conjugated-chunks.md)). Amended from 1.0 by the owner: §1, §2, §7, §8 and §9, to focus the app on conversational Spanish for travel. See [ADR 0003](decisions/0003-content-composition-verbs-nouns.md), [ADR 0004](decisions/0004-product-focus-travel-conversation.md) and [ADR 0005](decisions/0005-frequency-source-and-selection-method.md).
 
 ## 1. Purpose
 Help an English-speaking learner build the conversational Spanish vocabulary needed for travel, while maintaining recall of previously introduced words. The app selects what to practise next, combining due reviews with a small number of new items.
@@ -41,6 +41,7 @@ Ask once: “How much Spanish do you know?” with Beginner and Know some Spanis
 Show Practise, due item count, Introduced count and Established count. Established has the precise operational definition in architecture.md; do not label it “mastered”.
 Use neutral empty-state copy: “Nothing due. Come back later or learn a few new words.”
 Practise is available whenever due items or an allowed new item exist.
+Start over is available from Home. It asks for confirmation, then deletes all saved progress, including any session in progress, and returns to the starting questions. Cancelling keeps progress unchanged.
 
 ### Flashcard
 Front: Spanish term with article where applicable. Add a short Spanish disambiguating context only if needed to identify the intended sense. No English answer in front content or its accessibility labels.

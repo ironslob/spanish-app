@@ -43,7 +43,7 @@ Where the rules live: scheduling and selection in `packages/LearningCore/Sources
 720 entries in `content/vocabulary/`: 200 verbs and nouns per band (600 in total), plus 120 fixed travel phrases (40 per band, [ADR 0013](spec/decisions/0013-phrases-class.md)). Verbs and nouns were drafted with AI assistance from a pinned frequency list ([ADR 0005](spec/decisions/0005-frequency-source-and-selection-method.md), [content/PROVENANCE.md](content/PROVENANCE.md)); phrases were drafted from travel scenarios. **Every entry is `pending` review.** Treat translations and examples as unchecked until a reviewer signs them off with `content/review/CHECKLIST.md`. The `release` profile fails until there are 200 active verb and noun entries per band, phrases stay within one third of each band, and every entry is approved.
 
 ## Data and privacy
-Progress is stored on the device in `Application Support/<bundle id>/learning.store` (Debug and Release use different bundle identifiers). There is no sync or app-managed backup. The app makes no network calls and logs no words, answers or history. If the store can't be opened the app says so and never deletes or recreates it.
+Progress is stored on the device in `Application Support/<bundle id>/learning.store` (Debug and Release use different bundle identifiers). There is no sync or app-managed backup. The app makes no network calls and logs no words, answers or history. If the store can't be opened the app says so and never deletes or recreates it. Home has Start over, which asks for confirmation and then clears saved progress so the starting questions appear again.
 
 ## Placeholders
 `APP_DISPLAY_NAME` (`Vocabulary`) in `ios/project.yml` stands in for `<APP_NAME>`. Signing reads `ios/Config/Signing.xcconfig` (gitignored). `scripts/bootstrap.sh` copies `Signing.xcconfig.example` when that file is missing. The example uses the Courtlet Individual team `547PA5L58A` and the temporary bundle id `com.codebrewery.vocabulary` (Debug: `com.codebrewery.vocabulary.dev`). `<REPO_OWNER>` and `<CONTENT_REVIEWER>` are still unset.
@@ -57,7 +57,7 @@ Progress is stored on the device in `Application Support/<bundle id>/learning.st
 - Personal use only. Don't publish the app, its builds or its vocabulary data, or make the repository public, without revisiting ADR 0005 (CC BY-SA 4.0 and ODbL obligations).
 
 ## Specification pack
-Version 1.0 of the pack, with product.md now at 1.3 after the owner narrowed the app to conversational Spanish for travel, added fixed travel phrases, and changed the quick check to end after 12 cards with a Don't know rating (ADRs 0003 to 0005, 0013, 0014 and 0017). Architecture.md is at 1.2 to match.
+Version 1.0 of the pack, with product.md now at 1.4 after the owner narrowed the app to conversational Spanish for travel, added fixed travel phrases, changed the quick check to end after 12 cards with a Don't know rating, and added Start over (ADRs 0003 to 0005, 0013, 0014, 0017 and 0018). Architecture.md is at 1.3 to match.
 1. spec/product.md: behaviour and scope
 2. spec/architecture.md: components, contracts, data and scheduling
 3. spec/implementation.md: milestones, tests and acceptance

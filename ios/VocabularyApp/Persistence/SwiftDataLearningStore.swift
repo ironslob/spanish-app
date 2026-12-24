@@ -119,6 +119,16 @@ actor SwiftDataLearningStore: LearningStore {
         return .committed
     }
 
+    func resetAll() async throws {
+        try transaction {
+            try deleteAll(LearningStateRecord.self)
+            try deleteAll(ReviewEventRecord.self)
+            try deleteAll(SessionRecord.self)
+            try deleteAll(DailyAllowanceRecord.self)
+            try deleteAll(LearnerSettingsRecord.self)
+        }
+    }
+
     func seed(states: [LearningState], allowances: [DailyAllowance], settings: LearnerSettings?) async throws
     {
         guard isTemporary else { throw PersistenceError.fixtureRefused }
@@ -152,6 +162,12 @@ actor SwiftDataLearningStore: LearningStore {
             return try modelContext.fetch(descriptor)
         } catch {
             throw PersistenceError.fetchFailed(String(describing: type(of: error)))
+        }
+    }
+
+    private func deleteAll<T: PersistentModel>(_ type: T.Type) throws {
+        for record in try fetch(FetchDescriptor<T>()) {
+            modelContext.delete(record)
         }
     }
 

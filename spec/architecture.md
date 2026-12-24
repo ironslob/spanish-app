@@ -1,6 +1,6 @@
 # Architecture specification
-Version 1.2 · 24 December 2026
-Amended from 1.1 so a calibration miss schedules one day and does not request a same-session retry ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.0 so the VocabularyEntry contract and daily-ceiling wording match product v1.2 and the accepted phrase-class decisions ([ADR 0013](decisions/0013-phrases-class.md)).
+Version 1.3 · 24 December 2026
+Amended from 1.2 so Start over deletes every learning record after confirmation and leaves the store file in place ([ADR 0018](decisions/0018-start-over-clears-progress.md)). Amended from 1.1 so a calibration miss schedules one day and does not request a same-session retry ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.0 so the VocabularyEntry contract and daily-ceiling wording match product v1.2 and the accepted phrase-class decisions ([ADR 0013](decisions/0013-phrases-class.md)).
 
 ## 1. Technical decisions
 Use Swift and SwiftUI for a native iPhone app, with SwiftData for local persistence and bundled versioned JSON for vocabulary. Minimum deployment target: iOS 17. Use a supported stable Xcode/Swift toolchain at implementation time and pin the exact chosen versions in the repository.
@@ -29,7 +29,7 @@ LearningState, unique by entryID:
 introducedAt, lastReviewedAt?, dueAt, intervalDays, lifetimeRatings, lapseCount, successfulScheduledStreak, establishedAt?, lastRating?, schedulerVersion.
 Missing state means unseen. Established is derived from intervalDays >= 21 AND successfulScheduledStreak >= 3; establishedAt is the first time this condition was reached, not permanent established status.
 
-ReviewEvent, append-only:
+ReviewEvent, append-only during learning (Start over is the only deletion, ADR 0018):
 eventID, presentationID (unique), sessionID, entryID, reviewedAt, localDayKey, timezoneIdentifier, rating, context (calibration/new/scheduled/retry), priorIntervalDays, resultingIntervalDays, resultingDueAt, schedulerVersion.
 
 Session:
@@ -115,7 +115,7 @@ For test fixtures, advance an injected clock to exercise promotion; do not weake
 ## 7. Durability and content updates
 Save each rating transaction before advancing the card. A crash leaves either all changes committed or none. A save failure keeps the card visible with a Retry save action; it must not silently lose a rating.
 On relaunch, resume the active session or allow ending it while retaining completed reviews. Only one active session.
-Merge content by stable ID. Translation corrections retain progress. Material changes of meaning require a new ID and retirement of the old one. Retired entries do not enter queues; retain history. Never silently recreate a failed database.
+Merge content by stable ID. Translation corrections retain progress. Material changes of meaning require a new ID and retirement of the old one. Retired entries do not enter queues; retain history. Never silently recreate a failed database. Start over, after confirmation, deletes every learning record in one transaction and keeps the store file.
 Use versioned persistence migrations and fixtures. Invalid bundled content blocks affected content with a readable error; it must not corrupt stored progress.
 
 ## 8. Privacy and accessibility

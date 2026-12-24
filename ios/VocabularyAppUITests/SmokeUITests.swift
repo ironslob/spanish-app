@@ -251,6 +251,40 @@ final class SmokeUITests: XCTestCase {
         XCTAssertEqual(number(app, "home.introduced"), "0")
     }
 
+    func testStartOverClearsProgressAndReturnsToOnboarding() {
+        let app = launch()
+        wait(for: "home.practise", in: app)
+        startPractice(app)
+        app.buttons["card.showAnswer"].tap()
+        app.buttons["rating.knewIt"].tap()
+        let next = NSPredicate { _, _ in
+            self.element(app, "card.counter").exists && self.counter(app) == "2 of up to 20"
+        }
+        wait(for: [expectation(for: next, evaluatedWith: nil)], timeout: 10)
+        app.buttons["card.endSession"].tap()
+        wait(for: "summary.done", in: app)
+        app.buttons["summary.done"].tap()
+        wait(for: "home.startOver", in: app)
+        XCTAssertEqual(number(app, "home.introduced"), "1")
+
+        app.buttons["home.startOver"].tap()
+        let confirm = app.buttons["Delete progress"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        app.buttons["Cancel"].tap()
+        wait(for: "home.practise", in: app)
+        XCTAssertEqual(number(app, "home.introduced"), "1", "cancelling keeps progress")
+
+        app.buttons["home.startOver"].tap()
+        let confirmAgain = app.buttons["Delete progress"]
+        XCTAssertTrue(confirmAgain.waitForExistence(timeout: 5))
+        confirmAgain.tap()
+        wait(for: "onboarding.question", in: app)
+        app.buttons["onboarding.beginner"].tap()
+        wait(for: "home.practise", in: app)
+        XCTAssertEqual(number(app, "home.introduced"), "0")
+        XCTAssertEqual(number(app, "home.due"), "0")
+    }
+
     func testAccessibilityAuditOnHomeAndCard() throws {
         let app = launch()
         wait(for: "home.practise", in: app)

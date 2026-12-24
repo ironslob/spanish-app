@@ -22,7 +22,7 @@ Scope: everything under `/ios/`, which covers the app target, application servic
 - Unrated exposures never consume new-word allowance.
 
 ## 4. Screens and copy
-- **Home:** Practise, due count, Introduced count, Established count. States and copy follow [build-plan §3.1](../spec/build-plan.md#31-contradictions-and-sequencing-conflicts-resolved-here). The empty-state copy is exactly "Nothing due. Come back later or learn a few new words."
+- **Home:** Practise, due count, Introduced count, Established count. States and copy follow [build-plan §3.1](../spec/build-plan.md#31-contradictions-and-sequencing-conflicts-resolved-here). The empty-state copy is exactly "Nothing due. Come back later or learn a few new words." Start over asks for confirmation, then clears stored progress and returns to onboarding (ADR 0018).
 - **Card:**
   - Front: Spanish display form (with article where applicable) and an optional Spanish `frontContext`.
   - Reveal by tapping the card or the Show answer button.
@@ -43,7 +43,7 @@ Scope: everything under `/ios/`, which covers the app target, application servic
 - Every contract entity and field exists from `SchemaV1`. Freeze SchemaV1 at the end of M1.
 - Any later model change requires a new `VersionedSchema`, a migration stage, a committed fixture store (synthetic data) and a migration test.
 - Separate stores by bundle identifier: Debug `<BUNDLE_ID>.dev`, Release `<BUNDLE_ID>`.
-- If the store fails to open, show a readable error and log a diagnostic. Never delete, move or recreate the store automatically.
+- If the store fails to open, show a readable error and log a diagnostic. Never delete, move or recreate the store automatically. A confirmed Start over deletes learning records inside the open store; it does not remove the store file.
 - Content loading never writes to stored progress. Invalid bundled content blocks the affected content with a readable error.
 
 ## 7. Privacy and diagnostics

@@ -43,7 +43,7 @@ enum SchemaV1: VersionedSchema {
         }
     }
 
-    /// Append-only. Never updated or deleted.
+    /// Append-only during learning. Start over is the only path that deletes these records.
     @Model
     final class ReviewEventRecord {
         @Attribute(.unique) var eventID: UUID
