@@ -13,7 +13,7 @@ App target `VocabularyApp` (SwiftUI, SwiftData, iOS 17.0 minimum), integration t
 Vocabulary JSON is bundled from `../content/vocabulary` unchanged.
 
 ## Decisions
-ADRs 0006 (XcodeGen), 0009 (persistence), 0010 (test hooks), 0011 (Home states, calibration), 0012 (simulator pin).
+ADRs 0006 (XcodeGen), 0009 (persistence), 0010 (test hooks), 0011 (Home states, calibration), 0012 (simulator pin), 0017 (calibration Don't know, no retries).
 
 ## Behaviour worth knowing
 - `LearningService` is an actor and so is the store; duplicate submissions for one presentation produce one event.
@@ -21,6 +21,7 @@ ADRs 0006 (XcodeGen), 0009 (persistence), 0010 (test hooks), 0011 (Home states, 
 - The English answer is rendered only after reveal (the view is conditional, not hidden) and the front exposes no English.
 - Colour: custom button styles keep contrast in the accessibility audit; text uses primary colour only.
 - The app has no network code (`rg` for `URLSession|NWConnection|URLRequest|CFNetwork|WKWebView|import Network` finds nothing).
+- The quick check is 12 cards. After reveal the miss button says Don't know, stored as Forgot, and the check does not bring that card back in the same session (ADR 0017).
 - No app icon or launch artwork has been made. The display name is still the placeholder `Vocabulary`. Signing uses team `547PA5L58A` (the Courtlet Individual team) and temporary bundle id `com.codebrewery.vocabulary` (Debug appends `.dev`). `Signing.xcconfig` stays gitignored; bootstrap copies those values from the example.
 
 ## Evidence
@@ -46,6 +47,10 @@ Environment for all rows: macOS 27.2, Xcode 27.2 (27B52), Swift 6.4.2, simulator
 ## Evidence: phrase class (27 Nov 2026)
 - `scripts/test-ios.sh`: integration 29 tests PASS on 720 entries (600 verbs and nouns plus 120 phrases); `ContentServiceTests` expects 720 active entries (719 when one is excluded) and the allowed parts of speech `verb`, `noun`, `phrase`.
 - `scripts/test-ios.sh --ui`: UI 12 tests PASS.
+
+## Evidence: calibration Don't know (24 Dec 2026)
+- LearningCore tests for the 12-card check: see `packages/LearningCore/NOTES.md`.
+- iOS integration and UI tests, including the Don't know label on a calibration card: NOT RUN (Linux host).
 
 ## Evidence: specification alignment (24 Dec 2026)
 - Summary and exhausted-Home copy now say "items", because a card may be a phrase.

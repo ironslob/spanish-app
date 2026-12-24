@@ -12,6 +12,6 @@ Due, Introduced and Established counts are shown in every ready state; retired a
 
 Calibration:
 - 12 cards, four per band, easier to harder, counter "n of 12". "Already know" is shown before reveal (ADR 0001).
-- A Forgot requests a retry inside the session. Retries do not count towards the 12 and only the first rating of each card counts for the starting band. The session completes when all 12 have a first rating and no retry is eligible; it never waits.
+- A calibration miss is Don't know, stored as Forgot, and does not request a same-session retry. The session completes when all 12 sample cards have a first rating ([ADR 0017](0017-calibration-dont-know-no-retries.md)). Only that first rating counts for the starting band.
 - "Skip and start simple" and End session are the same action on a calibration card: the session ends, completed ratings are kept with normal schedules, the learner starts at band 1, and onboarding is not asked again. Pausing and resuming later is by leaving the app (the session persists), not by End session.
 - Calibration consumes no daily allowance. Band progress is evaluated at session start, before new-item selection.

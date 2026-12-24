@@ -1,6 +1,6 @@
 # Architecture specification
-Version 1.1 · 27 November 2026
-Amended from 1.0 so the VocabularyEntry contract and daily-ceiling wording match product v1.2 and the accepted phrase-class decisions ([ADR 0013](decisions/0013-phrases-class.md)).
+Version 1.2 · 24 December 2026
+Amended from 1.1 so a calibration miss schedules one day and does not request a same-session retry ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.0 so the VocabularyEntry contract and daily-ceiling wording match product v1.2 and the accepted phrase-class decisions ([ADR 0013](decisions/0013-phrases-class.md)).
 
 ## 1. Technical decisions
 Use Swift and SwiftUI for a native iPhone app, with SwiftData for local persistence and bundled versioned JSON for vocabulary. Minimum deployment target: iOS 17. Use a supported stable Xcode/Swift toolchain at implementation time and pin the exact chosen versions in the repository.
@@ -58,7 +58,8 @@ Use explicit typed errors for invalid content, persistence failure and invalid s
 This is a deliberately simple, versioned heuristic. All day intervals are elapsed 24-hour periods, independent of daylight saving; only daily new-word allowances use calendar days. Compute dueAt from the actual rating time, not the previous due time. Cap intervals at 180 days.
 
 For a first rated presentation (new or calibration):
-- Forgot: intervalDays = 1; streak = 0; dueAt = now + 1 day; request session retry.
+- Forgot, and calibration Don’t know (stored as Forgot): intervalDays = 1; streak = 0; dueAt = now + 1 day.
+- A new-item Forgot also requests a session retry. A calibration miss does not: the check is the 12 sample cards, and the word returns when it is due.
 - Struggled: intervalDays = 1; streak = 0; dueAt = now + 1 day.
 - Knew it / calibration Already know: intervalDays = 3; streak = 1; dueAt = now + 3 days.
 

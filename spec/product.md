@@ -1,6 +1,6 @@
 # Product specification
-Version 1.2 · 27 November 2026
-Amended from 1.1 by the owner: §3, §7 and §9, to add fixed travel phrases ([ADR 0013](decisions/0013-phrases-class.md), [ADR 0014](decisions/0014-conjugated-chunks.md)). Amended from 1.0 by the owner: §1, §2, §7, §8 and §9, to focus the app on conversational Spanish for travel. See [ADR 0003](decisions/0003-content-composition-verbs-nouns.md), [ADR 0004](decisions/0004-product-focus-travel-conversation.md) and [ADR 0005](decisions/0005-frequency-source-and-selection-method.md).
+Version 1.3 · 24 December 2026
+Amended from 1.2 by the owner: §4, so the quick check ends after 12 cards and offers Don't know for a word that may never have been known ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.1 by the owner: §3, §7 and §9, to add fixed travel phrases ([ADR 0013](decisions/0013-phrases-class.md), [ADR 0014](decisions/0014-conjugated-chunks.md)). Amended from 1.0 by the owner: §1, §2, §7, §8 and §9, to focus the app on conversational Spanish for travel. See [ADR 0003](decisions/0003-content-composition-verbs-nouns.md), [ADR 0004](decisions/0004-product-focus-travel-conversation.md) and [ADR 0005](decisions/0005-frequency-source-and-selection-method.md).
 
 ## 1. Purpose
 Help an English-speaking learner build the conversational Spanish vocabulary needed for travel, while maintaining recall of previously introduced words. The app selects what to practise next, combining due reviews with a small number of new items.
@@ -30,7 +30,7 @@ A user may finish all available content; show that accurately and continue due r
 Ask once: “How much Spanish do you know?” with Beginner and Know some Spanish.
 - Beginner starts with band 1 and no calibration.
 - Know some Spanish receives 12 calibration cards: four from each of the first three difficulty bands, ordered from easier to harder. Use fixed curated calibration IDs in the content manifest.
-- Cards use the normal reveal and rating interaction. “Already know” is also available only during calibration; it has the scheduling effect of Knew it.
+- Cards use the normal reveal. “Already know” is available only during calibration, before reveal; it has the scheduling effect of Knew it. After reveal, a calibration card offers Don’t know, Struggled and Knew it. Don’t know is stored as Forgot and has the same schedule; it is the rating for a word the learner may never have known. Calibration does not repeat a card in the same session.
 - Calibration establishes a starting selection band: start at band 3 if at least 3/4 cards were Knew it in both bands 1 and 2; otherwise band 2 if at least 3/4 band-1 cards were Knew it; otherwise band 1. Skipped/incomplete bands do not qualify.
 - Every rated calibration item receives a normal schedule; no unsampled items are marked known.
 - Offer “Skip and start simple”, preserving completed ratings and starting at band 1.
@@ -46,7 +46,7 @@ Practise is available whenever due items or an allowed new item exist.
 Front: Spanish term with article where applicable. Add a short Spanish disambiguating context only if needed to identify the intended sense. No English answer in front content or its accessibility labels.
 Tap the card or an explicit Show answer button to reveal.
 Back: primary English meaning, accepted alternative translations where useful, one short Spanish example and its English translation, and a regional note only where necessary.
-Rating buttons become available only after reveal: Forgot, Struggled, Knew it.
+Rating buttons become available only after reveal: Forgot, Struggled, Knew it. During calibration those buttons are Don’t know, Struggled and Knew it.
 Rating saves and advances. Disable repeat taps while saving.
 Show presentation count, such as “7 of up to 20”. An explicit End session action is always available.
 Do not auto-rate on revealing, waiting, exiting or backgrounding.

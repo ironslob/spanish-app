@@ -15,6 +15,7 @@ Pure Swift (Foundation only): contracts, scheduler v1, queue, allowance, progres
 
 ## Behaviour worth knowing
 - Retry presentations change no interval, due date, streak or lapse count (ADR 0007). `Already know` is accepted only in the calibration context (ADR 0001).
+- A calibration Forgot (Don't know in the app) schedules one day and does not request a retry. A calibration session ends after the 12 sample cards, and `nextCard` ignores leftover retry requests from an earlier build (ADR 0017).
 - Session completion is decided by `nextCard`, not by `proposeRating`. The app persists the completed session in a second write; a crash between the two is safe because resuming runs `nextCard` again.
 - `evaluateBandProgress` is called at session start. `bandEvidence` exposes the evidence even when promotion doesn't apply.
 - Percent thresholds use integer arithmetic.
@@ -40,6 +41,13 @@ Pure Swift (Foundation only): contracts, scheduler v1, queue, allowance, progres
 - `scripts/validate-content.sh --profile prototype` PASS on 720 entries (240 active per band).
 - `scripts/validate-content.sh --profile release` FAILS on 720 unapproved entries only; no mix-cap error (40 of 240 per band).
 - `scripts/format.sh --check` OK (40 files).
+
+## Evidence: calibration Don't know (24 Dec 2026)
+- `scripts/check-core-purity.sh`: PASS
+- `scripts/format.sh --check`: PASS (40 files)
+- `scripts/test-core.sh`: PASS, 108 tests in 14 suites. New cases: a calibration miss schedules one day and requests no retry; an all-unknown check ends after 12 cards; an older session with a leftover retry continues with the remaining sample cards only.
+- `scripts/validate-content.sh --profile prototype`: PASS on 720 entries
+- iOS build, integration and UI tests: NOT RUN (Linux host)
 
 ## Evidence: specification alignment (24 Dec 2026, Linux, Swift 6.2)
 - Profile thresholds now count verbs and nouns only, so phrases cannot fill the 20 / 200 quota (ADR 0013: phrases are additional).

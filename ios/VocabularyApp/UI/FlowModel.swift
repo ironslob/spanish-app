@@ -139,7 +139,7 @@ final class CardViewModel {
 
     func rate(_ rating: Rating) async {
         guard let card, !isSaving, !saveFailed else { return }
-        // Forgot, Struggled and Knew it need the answer; Already know (calibration only) is chosen before reveal.
+        // Ratings after reveal need the answer. Already know (calibration only) is chosen before reveal.
         guard card.isRevealed || rating == .alreadyKnow else { return }
         pending = (card.presentationID, rating)
         await submitPending()

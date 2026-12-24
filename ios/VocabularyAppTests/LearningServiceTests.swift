@@ -313,34 +313,26 @@ final class LearningServiceTests: XCTestCase {
     }
 
     /// Rates calibration by card identity. The first `knewIt` first-ratings in bands 1 and 2 are Knew it;
-    /// the rest of those bands are Forgot. Band 3 is always Knew it and must not change the result.
-    /// Retries are rated Knew it and do not count towards the starting band.
+    /// the rest of those bands are Don't know (stored as Forgot). Band 3 is always Knew it and must not
+    /// change the result. The check ends after the 12 sample cards, with no retries.
     private func assertCalibrationStart(band1KnewIt: Int, band2KnewIt: Int, expectedBand: Int) async throws {
         let harness = try await makeHarness(onboarded: false)
         try await harness.service.startCalibration()
         var firstRatings = 0
         var knewByBand: [Int: Int] = [:]
         var seenByBand: [Int: Int] = [:]
-        var steps = 0
         while true {
             guard case .card(let card) = try await harness.service.currentStep() else { break }
-            steps += 1
-            if steps > 40 { return XCTFail("calibration did not finish") }
-            let rating: Rating
-            if card.context == .retry {
-                rating = .knewIt
-            } else {
-                firstRatings += 1
-                let band = card.entry.band
-                let seen = seenByBand[band, default: 0]
-                seenByBand[band] = seen + 1
-                let target = band == 1 ? band1KnewIt : band == 2 ? band2KnewIt : 4
-                rating = seen < target ? .knewIt : .forgot
-                if rating == .knewIt { knewByBand[band, default: 0] += 1 }
-            }
-            if rating != .alreadyKnow {
-                _ = try await harness.service.reveal(presentationID: card.presentationID)
-            }
+            firstRatings += 1
+            if firstRatings > 12 { return XCTFail("calibration continued past 12 cards") }
+            XCTAssertEqual(card.context, .calibration)
+            let band = card.entry.band
+            let seen = seenByBand[band, default: 0]
+            seenByBand[band] = seen + 1
+            let target = band == 1 ? band1KnewIt : band == 2 ? band2KnewIt : 4
+            let rating: Rating = seen < target ? .knewIt : .forgot
+            if rating == .knewIt { knewByBand[band, default: 0] += 1 }
+            _ = try await harness.service.reveal(presentationID: card.presentationID)
             _ = try await harness.service.submitRating(presentationID: card.presentationID, rating: rating)
             harness.clock.advance(5)
         }
@@ -350,6 +342,29 @@ final class LearningServiceTests: XCTestCase {
         XCTAssertEqual(snapshot.states.count, 12, "unsampled items stay unseen")
         XCTAssertTrue(snapshot.allowances.isEmpty)
         XCTAssertEqual(knewByBand[3], 4, "band-3 cards were all Knew it and still must not change the result")
+        XCTAssertFalse(snapshot.events.contains { $0.context == .retry })
+    }
+
+    func testCalibrationEndsAfterTwelveUnknownCards() async throws {
+        let harness = try await makeHarness(onboarded: false)
+        try await harness.service.startCalibration()
+        var cards = 0
+        while true {
+            guard case .card(let card) = try await harness.service.currentStep() else { break }
+            cards += 1
+            if cards > 12 { return XCTFail("calibration continued past 12 cards") }
+            XCTAssertEqual(card.context, .calibration)
+            XCTAssertEqual(card.counterText, "\(cards) of 12")
+            _ = try await harness.service.reveal(presentationID: card.presentationID)
+            _ = try await harness.service.submitRating(presentationID: card.presentationID, rating: .forgot)
+            harness.clock.advance(5)
+        }
+        XCTAssertEqual(cards, 12)
+        let snapshot = try await harness.snapshot()
+        XCTAssertEqual(snapshot.events.count, 12)
+        XCTAssertFalse(snapshot.events.contains { $0.context == .retry })
+        XCTAssertEqual(snapshot.settings.calibration.status, .completed)
+        XCTAssertEqual(snapshot.settings.activeBand, 1)
     }
 
     func testInterruptedCalibrationResumes() async throws {

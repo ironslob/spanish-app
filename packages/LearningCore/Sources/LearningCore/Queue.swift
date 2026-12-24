@@ -128,7 +128,7 @@ public func makeCalibrationSession(
         id: ids.newID(),
         kind: .calibration,
         startedAt: now,
-        presentationLimit: LearningRules.calibrationSessionLimit,
+        presentationLimit: LearningRules.calibrationCardCount,
         pendingEntryIDs: cards
     )
 }
@@ -140,6 +140,7 @@ public func makeCalibrationSession(
 ///
 /// Order: the card already on screen (resume), an eligible retry (oldest request first), the next due
 /// item not yet presented, then an unseen item if allowance remains. Never waits for retry eligibility.
+/// A calibration session never presents retries: it ends when the 12 sample cards have a first rating.
 public func nextCard(
     session: SessionState,
     snapshot: LearningSnapshot,
@@ -170,15 +171,18 @@ public func nextCard(
     }
 
     // 1. Eligible retry, oldest request first. Re-check retirement before showing.
-    let eligibleRetry = session.retryEligibilityByEntry
-        .filter {
-            session.ratedCount >= $0.value.eligibleAfterRatedCount
-                && $0.key != session.lastRatedEntryID
-                && snapshot.catalog.isActive($0.key)
+    // Calibration never retries: a miss means the word was not known, and the check is 12 cards.
+    if session.kind != .calibration {
+        let eligibleRetry = session.retryEligibilityByEntry
+            .filter {
+                session.ratedCount >= $0.value.eligibleAfterRatedCount
+                    && $0.key != session.lastRatedEntryID
+                    && snapshot.catalog.isActive($0.key)
+            }
+            .min { $0.value.requestOrder < $1.value.requestOrder }
+        if let eligibleRetry {
+            return present(session, entryID: eligibleRetry.key, context: .retry, ids: ids)
         }
-        .min { $0.value.requestOrder < $1.value.requestOrder }
-    if let eligibleRetry {
-        return present(session, entryID: eligibleRetry.key, context: .retry, ids: ids)
     }
 
     let presented = Set(session.entryIDsAlreadyPresented)

@@ -213,8 +213,8 @@ struct CalibrationTests {
         #expect(session?.pendingEntryIDs.last == "e3-04")
     }
 
-    @Test("A Forgot during calibration requests a retry that doesn't count towards the 12")
-    func calibrationRetry() {
+    @Test("A miss during calibration does not retry the word, and the check still ends after 12 cards")
+    func calibrationMissDoesNotRetry() {
         let catalog = makeCatalog()
         var sim = Sim(catalog: catalog)
         sim.session = makeCalibrationSession(catalog: catalog, now: t0, ids: sim.ids)
@@ -231,9 +231,52 @@ struct CalibrationTests {
             events.append(event)
             time = time.addingTimeInterval(10)
         }
-        #expect(events.filter { $0.context == .calibration }.count == 12)
-        #expect(events.filter { $0.context == .retry }.count == 1)
+        #expect(events.count == 12)
+        #expect(events.allSatisfy { $0.context == .calibration })
+        #expect(sim.session?.status == .completed)
         #expect(calibrationFirstRatings(events: events)["e1-01"] == .forgot)
+        #expect(sim.snapshot.states["e1-01"]?.intervalDays == 1)
+    }
+
+    @Test("Marking every calibration card unknown still ends after the 12 sample cards")
+    func calibrationAllUnknownEndsAtTwelve() {
+        let catalog = makeCatalog()
+        var sim = Sim(catalog: catalog)
+        sim.session = makeCalibrationSession(catalog: catalog, now: t0, ids: sim.ids)
+        var time = t0
+        var events: [ReviewEvent] = []
+        while let event = sim.rateNext(at: time, { _ in .forgot }) {
+            events.append(event)
+            time = time.addingTimeInterval(10)
+        }
+        #expect(events.count == 12)
+        #expect(events.allSatisfy { $0.context == .calibration && $0.rating == .forgot })
+        #expect(sim.session?.status == .completed)
+        #expect(sim.snapshot.states.count == 12)
+    }
+
+    @Test("An older calibration session drops leftover retries and shows the remaining sample cards")
+    func calibrationIgnoresLeftoverRetries() throws {
+        let catalog = makeCatalog()
+        var sim = Sim(catalog: catalog)
+        sim.session = makeCalibrationSession(catalog: catalog, now: t0, ids: sim.ids)
+        #expect(sim.rateNext(at: t0) { _ in .knewIt } != nil)
+        var session = try #require(sim.session)
+        // Older builds requested a retry after a calibration miss and raised the session limit to 36.
+        session.presentationLimit = 36
+        session.retryEligibilityByEntry["e1-01"] = RetryRequest(
+            requestOrder: 1, eligibleAfterRatedCount: 1)
+        sim.session = session
+        var time = t0.addingTimeInterval(10)
+        var events: [ReviewEvent] = []
+        while let event = sim.rateNext(at: time, { _ in .knewIt }) {
+            events.append(event)
+            time = time.addingTimeInterval(10)
+        }
+        #expect(events.count == 11)
+        #expect(events.allSatisfy { $0.context == .calibration })
+        #expect(sim.session?.status == .completed)
+        #expect(sim.snapshot.states.count == 12)
     }
 }
 
