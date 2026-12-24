@@ -68,8 +68,9 @@ Normal session target is 20 rated presentations, including repeats. Sessions may
 - Difficulty bands are vocabulary progression groupings, not claims about the learner's CEFR level.
 
 ## 7. Content
-Prototype: 60 reviewed entries, at least 20 per band across three bands.
-MVP release: 600 reviewed entries, 200 per band. These are sensible initial scope limits; extending the content is a later content release.
+Prototype: 60 reviewed verb and noun entries, at least 20 per band across three bands.
+MVP release: 600 reviewed verb and noun entries, 200 per band. These are sensible initial scope limits; extending the content is a later content release.
+Fixed travel phrases are additional to those verb-and-noun counts, and stay within the one-third mix cap below ([ADR 0013](decisions/0013-phrases-class.md)).
 Content is the most common verbs and nouns of conversational Spanish, ranked towards travel. Every entry is a verb, a noun or a phrase. Phrases are fixed travel formulae a traveller uses as a unit (for example "La cuenta, por favor"), chosen by scenario, and are capped at one third of each band's active entries, so verbs and nouns remain the core. Conjugated verb forms appear only inside phrases, never as word entries. Adjectives and adverbs are not part of the MVP content. Travel-relevant areas include getting around, accommodation, eating and drinking, shopping and money, directions, time and schedules, health and asking for help. General high-frequency verbs and nouns that any conversation needs (for example ser, estar, tener, ir) are included and rank highly. Avoid filling the collection with trivial inflections or obscure words.
 
 Word selection starts from a documented, openly licensed frequency list of spoken Spanish ([ADR 0005](decisions/0005-frequency-source-and-selection-method.md)). Example sentences are set in travel situations where the sense allows.

@@ -1,5 +1,6 @@
 # Architecture specification
-Version 1.0 · 26 November 2026
+Version 1.1 · 27 November 2026
+Amended from 1.0 so the VocabularyEntry contract and daily-ceiling wording match product v1.2 and the accepted phrase-class decisions ([ADR 0013](decisions/0013-phrases-class.md)).
 
 ## 1. Technical decisions
 Use Swift and SwiftUI for a native iPhone app, with SwiftData for local persistence and bundled versioned JSON for vocabulary. Minimum deployment target: iOS 17. Use a supported stable Xcode/Swift toolchain at implementation time and pin the exact chosen versions in the repository.
@@ -88,7 +89,7 @@ Snapshot the due queue at session start. Re-check eligibility and retirement bef
 
 Daily new allowance:
 - Base ceiling: 5 distinct unseen entries introduced per local date.
-- At session start calculate first-attempt Knew it proportion over the most recent 20 non-retry, non-calibration ratings; exclude repeated presentations and use each event's actual rating.
+- At session start calculate the Knew it proportion over the most recent 20 ratings whose context is `new` or `scheduled`. Retries and calibration are excluded, which also excludes repeated presentations. Each of those events uses its actual rating.
 - With fewer than 10 qualifying events, use base ceiling.
 - With >=10 events: proportion <0.60 gives ceiling 0; >=0.60 and <0.80 gives ceiling 2; >=0.80 gives ceiling 5.
 - If there are more than 20 due items at session start, current session new allowance is 0 regardless of daily ceiling.

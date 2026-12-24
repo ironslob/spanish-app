@@ -98,25 +98,37 @@ struct PhraseClassTests {
         #expect(hasError(report, "is a phrase; calibration cards are verbs and nouns"))
     }
 
-    /// Band 1 of a 200-per-band catalogue with `phrases` of its entries turned into phrases.
+    /// 200 verbs and nouns per band, plus `phrases` additional phrase entries in band 1 (ADR 0013).
     private func withPhrases(_ phrases: Int) -> ContentValidationReport {
         let catalog = makeCatalog(perBand: 200)
         var entries = catalog.activeEntries
-        for index in entries.indices where entries[index].band == 1 {
-            let number = entries[index].usefulnessRank
-            guard number <= phrases else { continue }
-            entries[index].id = "ph-\(String(format: "%04d", number))"
-            entries[index].partOfSpeech = "phrase"
-            entries[index].displaySpanish = "Frase número \(number)."
+        for number in 1...phrases {
+            entries.append(
+                VocabularyEntry(
+                    id: "ph-\(String(format: "%04d", number))",
+                    lemma: "frase numero \(number)",
+                    displaySpanish: "Frase número \(number).",
+                    partOfSpeech: "phrase",
+                    englishPrimary: "phrase \(number)",
+                    exampleSpanish: "Ejemplo de la frase \(number).",
+                    exampleEnglish: "Example of phrase \(number).",
+                    band: 1,
+                    usefulnessRank: 200 + number,
+                    provenance: "test",
+                    licence: "CC BY-SA 4.0",
+                    contentVersion: 1
+                ))
         }
-        return ContentValidator.validate(
-            entries: entries, manifest: catalog.manifest, profile: .release)
+        var manifest = catalog.manifest
+        manifest.entryCount = entries.count
+        return ContentValidator.validate(entries: entries, manifest: manifest, profile: .release)
     }
 
-    @Test("Mix limit: phrases may be at most one third of a band (66 of 200 passes, 67 fails)")
+    @Test("Mix limit: 100 extra phrases on 200 words pass; 101 fail")
     func mixLimit() {
-        #expect(!hasError(withPhrases(66), "phrases may be at most one third"))
-        #expect(hasError(withPhrases(67), "phrases may be at most one third"))
+        // 200 words + 100 phrases = 300 active; 100 is exactly one third. 101 of 301 exceeds the cap.
+        #expect(!hasError(withPhrases(100), "phrases may be at most one third"))
+        #expect(hasError(withPhrases(101), "phrases may be at most one third"))
     }
 
     @Test("Verb-and-noun-only content still validates under the prototype profile")

@@ -10,5 +10,6 @@ For every entry, confirm that:
 6. **Travel relevance** (ADR 0004). The word would genuinely help in a travel conversation, and the ranking within the band feels right. Core verbs (for example `ser`, `estar`, `tener`, `ir`) rank highly.
 7. **Band.** Bands are progression groupings, not CEFR claims. Flag any entry that is much harder or easier than its neighbours.
 8. **Provenance.** Nothing is copied from a commercial deck.
+9. **Phrases** (ADR 0013, ADR 0014). A phrase is a complete travel formula used as a unit, not a grammar pattern or a conjugation drill. Chunks that contain a verb form (for example "Quiero…") are still real formulae. Phrases stay within one third of each band, and none is a calibration card.
 
 A meaning change after approval needs a new ID and the old entry retired. A wording correction that keeps the meaning keeps the ID.

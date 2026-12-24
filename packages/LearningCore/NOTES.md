@@ -40,3 +40,10 @@ Pure Swift (Foundation only): contracts, scheduler v1, queue, allowance, progres
 - `scripts/validate-content.sh --profile prototype` PASS on 720 entries (240 active per band).
 - `scripts/validate-content.sh --profile release` FAILS on 720 unapproved entries only; no mix-cap error (40 of 240 per band).
 - `scripts/format.sh --check` OK (40 files).
+
+## Evidence: specification alignment (24 Dec 2026, Linux, Swift 6.2)
+- Profile thresholds now count verbs and nouns only, so phrases cannot fill the 20 / 200 quota (ADR 0013: phrases are additional).
+- Mix-cap test now adds phrases on top of 200 words: 100 extra phrases pass, 101 fail.
+- Added scenarios: no due items still introduces new words; exhausted active band falls back without unlocking a higher band.
+- `scripts/check-core-purity.sh` PASS; `scripts/test-core.sh` PASS: 106 tests in 14 suites, three scenario runs PASS; `scripts/validate-content.sh --profile prototype` PASS on 720 entries; release profile FAIL on 720 unapproved entries, as expected.
+- iOS integration and UI tests: NOT RUN (Linux is not evidence that the app builds).
