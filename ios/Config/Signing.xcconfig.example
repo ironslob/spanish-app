@@ -1,11 +1,10 @@
 // Copy to Signing.xcconfig (gitignored). scripts/bootstrap.sh does this when the file is missing.
-// Team: the same Individual team Courtlet uses. Personal Team is a different ID; don't use it.
-// Find the team in Xcode: target → Signing & Capabilities → Team (10-character ID).
+// Team: the same Individual team Courtlet uses (547PA5L58A). Personal Team is a different ID; don't use it.
 //
-// BUNDLE_ID_ROOT must be a reverse-DNS id that team can register. The placeholder
-// below is for unsigned simulator builds. A device build needs a real id.
+// Temporary personal-use bundle id, same reverse-DNS prefix as Courtlet. Debug appends `.dev`.
+// This is not a final App Store identifier.
 
-DEVELOPMENT_TEAM = YOUR_TEAM_ID_HERE
+DEVELOPMENT_TEAM = 547PA5L58A
 CODE_SIGN_STYLE = Automatic
 CODE_SIGN_IDENTITY = Apple Development
-BUNDLE_ID_ROOT = local.placeholder.vocabulary
+BUNDLE_ID_ROOT = com.codebrewery.vocabulary
