@@ -1,6 +1,7 @@
 # Source of truth for the Xcode project. Generate with scripts/bootstrap.sh (never edit or commit *.xcodeproj).
-# BUNDLE_ID_BASE comes from Config/Signing.xcconfig (gitignored). The example keeps the <BUNDLE_ID> placeholder.
-# APP_DISPLAY_NAME stands in for <APP_NAME>. The team id stays in that xcconfig, same team as Courtlet.
+# BUNDLE_ID_BASE and DEVELOPMENT_TEAM come from Config/Signing.xcconfig (gitignored).
+# The example uses team 547PA5L58A and temporary bundle id com.codebrewery.vocabulary.
+# APP_DISPLAY_NAME stands in for <APP_NAME>.
 name: VocabularyApp
 options:
   deploymentTarget:

@@ -21,7 +21,7 @@ ADRs 0006 (XcodeGen), 0009 (persistence), 0010 (test hooks), 0011 (Home states, 
 - The English answer is rendered only after reveal (the view is conditional, not hidden) and the front exposes no English.
 - Colour: custom button styles keep contrast in the accessibility audit; text uses primary colour only.
 - The app has no network code (`rg` for `URLSession|NWConnection|URLRequest|CFNetwork|WKWebView|import Network` finds nothing).
-- No app icon or launch artwork has been made. The display name is still the placeholder `Vocabulary`. Device signing uses gitignored `Config/Signing.xcconfig`: team `547PA5L58A` (the Courtlet Individual team), automatic signing, bundle id `com.codebrewery.vocabulary` (Debug appends `.dev`).
+- No app icon or launch artwork has been made. The display name is still the placeholder `Vocabulary`. Signing uses team `547PA5L58A` (the Courtlet Individual team) and temporary bundle id `com.codebrewery.vocabulary` (Debug appends `.dev`). `Signing.xcconfig` stays gitignored; bootstrap copies those values from the example.
 
 ## Evidence
 Environment for all rows: macOS 27.2, Xcode 27.2 (27B52), Swift 6.4.2, simulator iPhone 17 on **iOS 26.5**, unsigned build (ADR 0012), 26 and 27 Nov 2026.

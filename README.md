@@ -46,7 +46,7 @@ Where the rules live: scheduling and selection in `packages/LearningCore/Sources
 Progress is stored on the device in `Application Support/<bundle id>/learning.store` (Debug and Release use different bundle identifiers). There is no sync or app-managed backup. The app makes no network calls and logs no words, answers or history. If the store can't be opened the app says so and never deletes or recreates it.
 
 ## Placeholders
-`APP_DISPLAY_NAME` (`Vocabulary`) in `ios/project.yml` stands in for `<APP_NAME>`. The bundle identifier comes from `BUNDLE_ID_ROOT` in `ios/Config/Signing.xcconfig` (gitignored). `scripts/bootstrap.sh` copies `Signing.xcconfig.example` when that file is missing; the example keeps the placeholder `local.placeholder.vocabulary`. Device builds use the same Apple Developer team and automatic signing as Courtlet. The team id is not committed. `<REPO_OWNER>` and `<CONTENT_REVIEWER>` are still unset.
+`APP_DISPLAY_NAME` (`Vocabulary`) in `ios/project.yml` stands in for `<APP_NAME>`. Signing reads `ios/Config/Signing.xcconfig` (gitignored). `scripts/bootstrap.sh` copies `Signing.xcconfig.example` when that file is missing. The example uses the Courtlet Individual team `547PA5L58A` and the temporary bundle id `com.codebrewery.vocabulary` (Debug: `com.codebrewery.vocabulary.dev`). `<REPO_OWNER>` and `<CONTENT_REVIEWER>` are still unset.
 
 ## Known limitations
 - Not run: iOS 27.0 and iOS 17 simulator runtimes, a physical device, CI, signing, TestFlight, manual VoiceOver, landscape, iPad and dark-mode passes.

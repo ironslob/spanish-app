@@ -14,7 +14,7 @@ ensure_signing_config() {
     local example="$ROOT/ios/Config/Signing.xcconfig.example"
     if [[ ! -f "$dest" ]]; then
         cp "$example" "$dest"
-        echo "Created ios/Config/Signing.xcconfig from the example. Set DEVELOPMENT_TEAM before a device build."
+        echo "Created ios/Config/Signing.xcconfig from the example (team 547PA5L58A, bundle id com.codebrewery.vocabulary)."
     fi
 }
 
