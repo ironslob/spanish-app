@@ -367,6 +367,34 @@ final class LearningServiceTests: XCTestCase {
         XCTAssertEqual(snapshot.settings.activeBand, 1)
     }
 
+    func testStartOverClearsProgressAndReturnsToOnboarding() async throws {
+        let harness = try await makeHarness()
+        try await harness.service.startPractice()
+        try await harness.rateCurrent(.knewIt)
+        try await harness.rateCurrent(.forgot)
+
+        try await harness.service.startOver()
+        let snapshot = try await harness.snapshot()
+        XCTAssertTrue(snapshot.events.isEmpty)
+        XCTAssertTrue(snapshot.states.isEmpty)
+        XCTAssertTrue(snapshot.allowances.isEmpty)
+        XCTAssertEqual(snapshot.settings, LearnerSettings())
+        let active = try await harness.store.loadActiveSession()
+        XCTAssertNil(active)
+        let home = try await harness.service.home()
+        XCTAssertEqual(home.phase, .needsOnboarding)
+        XCTAssertEqual(home.introduced, 0)
+        XCTAssertEqual(home.due, 0)
+
+        try await harness.service.chooseBeginner()
+        let started = try await harness.service.startPractice()
+        XCTAssertEqual(started, .started)
+        let after = try await harness.snapshot()
+        XCTAssertTrue(after.settings.onboardingComplete)
+        XCTAssertEqual(after.settings.activeBand, 1)
+        XCTAssertTrue(after.events.isEmpty, "a fresh start can practise again the same day")
+    }
+
     func testInterruptedCalibrationResumes() async throws {
         let first = try await makeHarness(onboarded: false)
         try await first.service.startCalibration()

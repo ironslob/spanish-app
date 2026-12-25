@@ -78,6 +78,19 @@ final class FlowModel {
         await loadHome()
     }
 
+    /// Deletes saved progress after the learner has confirmed. Home then asks the starting questions again.
+    func startOver() async {
+        guard !isBusy else { return }
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            try await service.startOver()
+            await loadHome()
+        } catch {
+            message = "Couldn't clear your progress. Try again."
+        }
+    }
+
     func done() async {
         screen = .home
         await loadHome()

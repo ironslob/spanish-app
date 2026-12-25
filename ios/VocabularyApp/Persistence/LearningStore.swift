@@ -44,6 +44,9 @@ protocol LearningStore: Sendable {
     /// Idempotent rating commit: event, state, allowance and session in one save; rollback on failure.
     func commit(_ transition: RatingTransition) async throws -> CommitResult
 
+    /// Deletes every learning record. The store file stays in place, so the next read is a first start.
+    func resetAll() async throws
+
     /// Test and fixture use only. Refused unless the store is temporary.
     func seed(states: [LearningState], allowances: [DailyAllowance], settings: LearnerSettings?) async throws
 }

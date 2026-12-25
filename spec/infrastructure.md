@@ -41,7 +41,7 @@ Testing: isolated temporary stores reset per test.
 Personal beta: TestFlight build with real local user data.
 Production: future App Store distribution of the same architecture.
 
-Use build configurations and bundle identifiers to isolate development from personal beta data. Never reset a real user's store to install fixtures.
+Use build configurations and bundle identifiers to isolate development from personal beta data. Never reset a real user's store to install fixtures. The learner may clear progress with Start over after confirming (ADR 0018).
 Content is bundled per release. No live content update service.
 
 ## 5. Release and secrets

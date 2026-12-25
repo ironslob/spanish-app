@@ -13,7 +13,7 @@ App target `VocabularyApp` (SwiftUI, SwiftData, iOS 17.0 minimum), integration t
 Vocabulary JSON is bundled from `../content/vocabulary` unchanged.
 
 ## Decisions
-ADRs 0006 (XcodeGen), 0009 (persistence), 0010 (test hooks), 0011 (Home states, calibration), 0012 (simulator pin), 0017 (calibration Don't know, no retries).
+ADRs 0006 (XcodeGen), 0009 (persistence), 0010 (test hooks), 0011 (Home states, calibration), 0012 (simulator pin), 0017 (calibration Don't know, no retries), 0018 (Start over).
 
 ## Behaviour worth knowing
 - `LearningService` is an actor and so is the store; duplicate submissions for one presentation produce one event.
@@ -22,6 +22,7 @@ ADRs 0006 (XcodeGen), 0009 (persistence), 0010 (test hooks), 0011 (Home states, 
 - Colour: custom button styles keep contrast in the accessibility audit; text uses primary colour only.
 - The app has no network code (`rg` for `URLSession|NWConnection|URLRequest|CFNetwork|WKWebView|import Network` finds nothing).
 - The quick check is 12 cards. After reveal the miss button says Don't know, stored as Forgot, and the check does not bring that card back in the same session (ADR 0017).
+- Start over, after confirmation, deletes every learning record and returns Home to the starting questions. The store file stays in place (ADR 0018).
 - No app icon or launch artwork has been made. The display name is still the placeholder `Vocabulary`. Signing uses team `547PA5L58A` (the Courtlet Individual team) and temporary bundle id `com.codebrewery.vocabulary` (Debug appends `.dev`). `Signing.xcconfig` stays gitignored; bootstrap copies those values from the example.
 
 ## Evidence
@@ -51,6 +52,10 @@ Environment for all rows: macOS 27.2, Xcode 27.2 (27B52), Swift 6.4.2, simulator
 ## Evidence: calibration Don't know (24 Dec 2026)
 - LearningCore tests for the 12-card check: see `packages/LearningCore/NOTES.md`.
 - iOS integration and UI tests, including the Don't know label on a calibration card: NOT RUN (Linux host).
+
+## Evidence: Start over (24 Dec 2026)
+- Integration tests clear a practised store, relaunch to onboarding, and start again as Beginner. A UI smoke test cancels once, then confirms and checks that Introduced returns to 0.
+- Linux `scripts/check.sh` on 24 Dec 2026: core purity PASS; format PASS (40 files); LearningCore 108 tests PASS; prototype validation PASS. iOS build, integration tests and UI tests: NOT RUN (Linux host).
 
 ## Evidence: specification alignment (24 Dec 2026)
 - Summary and exhausted-Home copy now say "items", because a card may be a phrase.

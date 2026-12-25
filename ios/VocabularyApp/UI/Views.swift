@@ -59,6 +59,7 @@ struct FlowRootView: View {
 
 struct HomeView: View {
     var flow: FlowModel
+    @State private var confirmStartOver = false
 
     var body: some View {
         ScrollView {
@@ -73,6 +74,7 @@ struct HomeView: View {
                         stats(home)
                         practice(home: home, eligibility: eligibility)
                     }
+                    startOverButton
                 } else {
                     ProgressView().accessibilityIdentifier("home.loading")
                 }
@@ -91,6 +93,28 @@ struct HomeView: View {
             .padding()
         }
         .navigationTitle("Today")
+        .alert("Start over?", isPresented: $confirmStartOver) {
+            Button("Delete progress", role: .destructive) {
+                Task { await flow.startOver() }
+            }
+            .accessibilityIdentifier("home.startOver.confirm")
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(
+                "This deletes all saved progress, including any session in progress, and returns you to the starting questions. This can't be undone."
+            )
+        }
+    }
+
+    private var startOverButton: some View {
+        Button {
+            confirmStartOver = true
+        } label: {
+            Text("Start over").frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(SecondaryButtonStyle())
+        .disabled(flow.isBusy)
+        .accessibilityIdentifier("home.startOver")
     }
 
     private func stats(_ home: HomeState) -> some View {

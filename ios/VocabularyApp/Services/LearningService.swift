@@ -229,6 +229,12 @@ actor LearningService {
         }
     }
 
+    /// Clears every stored learning record, including an active session, and returns the app to onboarding.
+    func startOver() async throws {
+        try await store.resetAll()
+        log.debug("Learning progress cleared")
+    }
+
     /// Ends the session. Completed reviews are kept and the current card stays unrated.
     func endActiveSession() async throws -> SessionSummary? {
         guard let session = try await store.loadActiveSession() else { return nil }
