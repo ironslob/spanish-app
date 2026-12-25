@@ -1,3 +1,4 @@
+import { VOCABULARY_ATTRIBUTION } from "../attribution";
 import { RATINGS, type Rating } from "../core/types";
 import type { CardContent, HomeState, LearningService, SessionSummary } from "../services/learningService";
 
@@ -87,6 +88,7 @@ export function mountApp(root: HTMLElement, service: LearningService, excludedEn
         ),
       );
     }
+    page.append(text("p", VOCABULARY_ATTRIBUTION, "home.attribution", "muted attribution"));
     return page;
   };
 

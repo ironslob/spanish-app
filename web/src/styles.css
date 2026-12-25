@@ -52,6 +52,7 @@ h2 { font-size: 1.35rem; }
 
 p { line-height: 1.45; }
 .muted { color: var(--muted); }
+.attribution { font-size: 0.9rem; }
 .stack { display: flex; flex-direction: column; gap: 0.85rem; }
 .row { display: flex; justify-content: space-between; gap: 1rem; }
 .header {

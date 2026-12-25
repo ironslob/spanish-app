@@ -7,6 +7,7 @@ Scope: everything under `/web/`, which covers the browser companion, its TypeScr
 - Swift LearningCore remains the authoritative learning engine. `web/src/core/` is a faithful TypeScript port. A change to scheduler, queue, allowance, progression, calibration, content validation or session transitions is incomplete until the matching TypeScript files and web tests are updated in the same change.
 - Screen copy, rating labels, Home states, calibration rules, Start over and save-failure behaviour must match the iOS app.
 - Progress is local to the browser. Do not add sync with the iPhone store, accounts or a backend.
+- Home shows the CC BY-SA attribution from `src/attribution.ts` (ADR 0020). Keep that text in step with `content/sources/SOURCES.md`.
 
 ## 2. Layers
 - **UI** (`src/ui/`): view state only. No scheduling or selection logic.

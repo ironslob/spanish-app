@@ -18,7 +18,7 @@ One repository:
 - /README.md — engineer onboarding
 - /AGENT-RULES.md and module rules — generated from specifications
 
-Use separate module notes for iOS, LearningCore and the web companion. No backend directory, external database, remote environment or container stack. The web companion has no server of its own beyond a local development server.
+Use separate module notes for iOS, LearningCore and the web companion. No backend directory, external database, remote environment or container stack. The web companion has no application server. It can be served locally, and it may be published as a static GitHub Pages site ([ADR 0020](decisions/0020-github-pages-publication.md)).
 
 ## 2. Development environment
 A Mac with a supported stable Xcode, its selected command-line tools and an iPhone simulator is required for full application builds. Pin an exact toolchain and simulator destination when bootstrapping; record them in README and CI. Avoid floating “latest” runners/tool versions after selection.

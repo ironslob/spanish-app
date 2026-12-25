@@ -7,3 +7,5 @@ if [[ ! -d node_modules ]]; then
 fi
 npm test
 npm run build
+GITHUB_PAGES=true npm run build
+

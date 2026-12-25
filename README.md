@@ -29,6 +29,7 @@ scripts/build-candidate-pool.sh   # rebuild the lemma candidate pool from the pi
 scripts/test-web.sh               # web companion tests and production build
 scripts/run-web.sh                # local web companion at http://127.0.0.1:4173
 ```
+GitHub Pages build: `GITHUB_PAGES=true npm run build` in `web/`. The Pages workflow publishes `web/dist` from `main`.
 The UI suite takes about four minutes. `.xcresult` bundles go to `build/results/`.
 
 ## Layout
@@ -57,11 +58,11 @@ iPhone progress is stored on the device in `Application Support/<bundle id>/lear
 - Calibration "End session" and "Skip and start simple" are the same action (ADR 0011).
 - The quick check is 12 cards. After reveal, Don't know records a miss without repeating the card (ADR 0017).
 - Pool ranks understate some stem-changing verbs (`content/sources/SOURCES.md` §6).
-- Personal use only. Don't publish the app, its builds, the web companion or its vocabulary data, or make the repository public, without revisiting ADR 0005 (CC BY-SA 4.0 and ODbL obligations).
+- The iPhone app remains personal use. Don't publish the iPhone app or its builds, or make the repository public, without a further owner decision. ADR 0020 allows the web companion and its vocabulary JSON on GitHub Pages, with CC BY-SA 4.0 attribution on Home. That site is public to anyone with the URL.
 - The web companion does not share progress with the iPhone app.
 
 ## Specification pack
-Version 1.0 of the pack, with product.md now at 1.5 after the owner narrowed the app to conversational Spanish for travel, added fixed travel phrases, changed the quick check to end after 12 cards with a Don't know rating, added Start over, and added a personal web companion that stays in line with the Swift app (ADRs 0003 to 0005, 0013, 0014 and 0017 to 0019). Architecture.md is at 1.4 to match.
+Version 1.0 of the pack, with product.md now at 1.6 after the owner narrowed the app to conversational Spanish for travel, added fixed travel phrases, changed the quick check to end after 12 cards with a Don't know rating, added Start over, added a personal web companion, and allowed that companion to be published on GitHub Pages (ADRs 0003 to 0005, 0013, 0014 and 0017 to 0020). Architecture.md is at 1.4 to match.
 1. spec/product.md: behaviour and scope
 2. spec/architecture.md: components, contracts, data and scheduling
 3. spec/implementation.md: milestones, tests and acceptance

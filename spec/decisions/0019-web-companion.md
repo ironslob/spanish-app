@@ -8,7 +8,7 @@ The product is a native offline iPhone app. The owner asked for a web version th
 - Add a personal browser companion under `web/`. It uses the same bundled vocabulary JSON, the same learning rules and the same screens and copy as the iPhone app.
 - Swift LearningCore stays authoritative. The web app contains a TypeScript port of that logic, with tests that cover the required scheduling cases and the main session flows. A learning-rule or screen-behaviour change is incomplete until the web port is updated in the same change.
 - Web progress lives in the browser's IndexedDB. There is no account, backend or sync with the iPhone store.
-- The companion is for the owner's personal use. Do not publish the web app, its builds or its vocabulary data without revisiting ADR 0005.
+- The companion is for the owner's personal use. [ADR 0020](0020-github-pages-publication.md) allows publishing it on GitHub Pages, with CC BY-SA attribution, after the owner accepted that the site is public.
 - Android apps remain out of scope.
 
 ## Consequences

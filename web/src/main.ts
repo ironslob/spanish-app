@@ -10,9 +10,10 @@ if (!root) throw new Error("Missing #app");
 async function boot(target: HTMLElement) {
   target.innerHTML = `<p class="muted" data-testid="launch.loading">Loading</p>`;
   try {
+    const vocabularyBase = `${import.meta.env.BASE_URL}vocabulary/`;
     const [manifestResponse, entriesResponse] = await Promise.all([
-      fetch("/vocabulary/manifest.json"),
-      fetch("/vocabulary/entries.json"),
+      fetch(`${vocabularyBase}manifest.json`),
+      fetch(`${vocabularyBase}entries.json`),
     ]);
     if (!manifestResponse.ok || !entriesResponse.ok) {
       throw new Error("The bundled vocabulary files could not be read.");
