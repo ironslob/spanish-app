@@ -1,6 +1,6 @@
 # Product specification
-Version 1.4 · 24 December 2026
-Amended from 1.3 by the owner: §5, to add Start over, which clears stored progress and returns to the starting questions ([ADR 0018](decisions/0018-start-over-clears-progress.md)). Amended from 1.2 by the owner: §4, so the quick check ends after 12 cards and offers Don't know for a word that may never have been known ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.1 by the owner: §3, §7 and §9, to add fixed travel phrases ([ADR 0013](decisions/0013-phrases-class.md), [ADR 0014](decisions/0014-conjugated-chunks.md)). Amended from 1.0 by the owner: §1, §2, §7, §8 and §9, to focus the app on conversational Spanish for travel. See [ADR 0003](decisions/0003-content-composition-verbs-nouns.md), [ADR 0004](decisions/0004-product-focus-travel-conversation.md) and [ADR 0005](decisions/0005-frequency-source-and-selection-method.md).
+Version 1.5 · 25 December 2026
+Amended from 1.4 by the owner: §2 and §3, to add a personal web companion that stays in line with the iPhone app ([ADR 0019](decisions/0019-web-companion.md)). Amended from 1.3 by the owner: §5, to add Start over, which clears stored progress and returns to the starting questions ([ADR 0018](decisions/0018-start-over-clears-progress.md)). Amended from 1.2 by the owner: §4, so the quick check ends after 12 cards and offers Don't know for a word that may never have been known ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.1 by the owner: §3, §7 and §9, to add fixed travel phrases ([ADR 0013](decisions/0013-phrases-class.md), [ADR 0014](decisions/0014-conjugated-chunks.md)). Amended from 1.0 by the owner: §1, §2, §7, §8 and §9, to focus the app on conversational Spanish for travel. See [ADR 0003](decisions/0003-content-composition-verbs-nouns.md), [ADR 0004](decisions/0004-product-focus-travel-conversation.md) and [ADR 0005](decisions/0005-frequency-source-and-selection-method.md).
 
 ## 1. Purpose
 Help an English-speaking learner build the conversational Spanish vocabulary needed for travel, while maintaining recall of previously introduced words. The app selects what to practise next, combining due reviews with a small number of new items.
@@ -12,6 +12,7 @@ Initial user: Matt, an adult with some A1–A2 Spanish who wants to strengthen t
 
 - One primary action: Practise.
 - Native iPhone experience; fully usable offline after installation.
+- A personal web companion may offer the same loop in a browser. It uses the same vocabulary and learning rules, keeps its own local progress, and does not sync with the iPhone.
 - Self-assessed recall, not a claim of objectively verified knowledge.
 - Reviews take precedence over expansion.
 - Keep sessions manageable and allow stopping at any point.
@@ -22,7 +23,7 @@ Initial user: Matt, an adult with some A1–A2 Spanish who wants to strengthen t
 ## 3. Scope
 MVP includes bundled vocabulary (verbs, nouns and fixed travel phrases), onboarding, flashcards, per-item spaced review, automatic new-item selection, persisted sessions and simple progress.
 
-Exclude accounts, cloud sync, backend, subscriptions, advertisements, AI generation at runtime, chat, grammar lessons, conjugation exercises, speech recognition, pronunciation audio, typed answers, multiple choice, reverse English-to-Spanish cards, custom decks, imports, notifications, social features and Android/web apps. Do not implement scaffolding for these.
+Exclude accounts, cloud sync, backend, subscriptions, advertisements, AI generation at runtime, chat, grammar lessons, conjugation exercises, speech recognition, pronunciation audio, typed answers, multiple choice, reverse English-to-Spanish cards, custom decks, imports, notifications, social features and Android apps. Do not implement scaffolding for these. A personal web companion is in scope and must stay in line with the iPhone app ([ADR 0019](decisions/0019-web-companion.md)).
 
 A user may finish all available content; show that accurately and continue due reviews. Never invent additional vocabulary.
 

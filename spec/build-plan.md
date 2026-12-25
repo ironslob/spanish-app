@@ -123,6 +123,10 @@ Settled decisions are not reopened. Each item below is either a sequencing confl
   Sources/LearningCore/         contracts, scheduler, queue, allowance, progression, content validation
   Sources/ValidateContentCLI/   `validate-content` executable (Foundation only)
   Tests/LearningCoreTests/      unit, table-driven and scenario tests; Fixtures/
+/web/
+  AGENT-RULES.md, NOTES.md, PARITY.md
+  src/core, src/services, src/persistence, src/ui
+  tests/
 /content/
   vocabulary/manifest.json, vocabulary/entries.json
   review/review-log.json, review/CHECKLIST.md, review/sign-off/<contentVersion>.md
@@ -132,7 +136,7 @@ Settled decisions are not reopened. Each item below is either a sequencing confl
 /scripts/                       toolchain.env and developer commands (section 4.9)
 /.github/workflows/             ci.yml, release.yml (M4)
 ```
-No backend, server, database service, container or web directory.
+No backend, server, database service or container stack. The personal web companion lives in `/web/` ([ADR 0019](decisions/0019-web-companion.md)).
 
 ### 4.2 Layers and dependency direction
 ```mermaid
@@ -235,6 +239,8 @@ All contract fields from architecture §2 exist from SchemaV1, including those f
 | `scripts/test-core.sh` | `swift test` for LearningCore | macOS or Linux |
 | `scripts/test-ios.sh [--ui]` | Unsigned simulator build, integration tests, and optionally the UI smoke suite; writes `.xcresult` bundles to `build/results/` | macOS |
 | `scripts/run-sim.sh` | Build, install and launch the Debug app on the pinned simulator | macOS |
+| `scripts/test-web.sh` | Web companion unit tests and production build | any with Node |
+| `scripts/run-web.sh` | Local web companion development server on `127.0.0.1:4173` | any with Node |
 | `scripts/check.sh` | Run all applicable checks; print PASS, FAIL or NOT RUN (with reason) for each | any |
 
 ### 4.10 Test hooks (DEBUG builds only; compiled out of Release)

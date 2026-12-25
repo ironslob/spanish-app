@@ -5,7 +5,7 @@ Version 1.0 · 26 November 2026
 /spec is the source of truth. Use incremental milestones that each leave a demonstrable, working result. Resolve incidental engineering details with judgement; record material decisions as short ADRs under /spec/decisions. Do not expand product scope.
 
 Before implementation, generate /spec/build-plan.md with goal, tasks, dependencies, acceptance criteria, verification and risks for each milestone.
-The implementation agent generates /AGENT-RULES.md, /ios/AGENT-RULES.md and /packages/LearningCore/AGENT-RULES.md from this pack. Root rules route readers to all four specs and relevant module rules. Also generate a short /AGENTS.md that points compatible agents to /AGENT-RULES.md. Do not create an empty backend or frontend just to mirror another project.
+The implementation agent generates /AGENT-RULES.md, /ios/AGENT-RULES.md, /packages/LearningCore/AGENT-RULES.md and /web/AGENT-RULES.md from this pack. Root rules route readers to all four specs and relevant module rules. Also generate a short /AGENTS.md that points compatible agents to /AGENT-RULES.md. Do not create an empty backend just to mirror another project. The web companion under /web is in scope ([ADR 0019](decisions/0019-web-companion.md)) and must stay in line with the Swift app.
 
 ## 2. Milestone 1 — Complete offline flashcard loop
 Goal: prove that the core interaction is pleasant and durable.
@@ -98,5 +98,5 @@ No secrets or user learning databases in git. No fake “passed” checks: docum
 Maintain concise per-module implementation notes recording material behaviour changes and validation. Specs and code must agree before declaring a milestone complete.
 
 ## 8. Definition of done
-All milestone acceptance criteria met; applicable tests and CI pass; no unresolved data-loss defect; docs reflect the delivered implementation; changed scope is explicit; outstanding release prerequisites are reported accurately. Public App Store release is a separate later decision.
+All milestone acceptance criteria met; applicable tests and CI pass; no unresolved data-loss defect; docs reflect the delivered implementation; changed scope is explicit; outstanding release prerequisites are reported accurately. A Swift learning-rule or screen-behaviour change also updates the web companion in the same change. Public App Store release is a separate later decision.
 

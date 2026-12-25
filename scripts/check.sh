@@ -36,6 +36,12 @@ else
     skip "content validation (prototype)" "swift is not installed"
 fi
 
+if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then
+    check "web tests and build" "$ROOT/scripts/test-web.sh"
+else
+    skip "web tests and build" "node and npm are not installed"
+fi
+
 if [[ "$(uname)" == "Darwin" ]] && command -v xcodegen >/dev/null 2>&1 && [[ -n "$(sim_udid)" ]]; then
     if [[ $with_ui -eq 1 ]]; then check "ios build, integration and UI tests" "$ROOT/scripts/test-ios.sh" --ui
     else check "ios build and integration tests" "$ROOT/scripts/test-ios.sh"; fi
