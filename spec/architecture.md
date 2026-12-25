@@ -1,11 +1,13 @@
 # Architecture specification
-Version 1.3 · 24 December 2026
-Amended from 1.2 so Start over deletes every learning record after confirmation and leaves the store file in place ([ADR 0018](decisions/0018-start-over-clears-progress.md)). Amended from 1.1 so a calibration miss schedules one day and does not request a same-session retry ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.0 so the VocabularyEntry contract and daily-ceiling wording match product v1.2 and the accepted phrase-class decisions ([ADR 0013](decisions/0013-phrases-class.md)).
+Version 1.4 · 25 December 2026
+Amended from 1.3 so a personal web companion ports LearningCore to TypeScript, stores progress in IndexedDB and stays in line with the Swift app ([ADR 0019](decisions/0019-web-companion.md)). Amended from 1.2 so Start over deletes every learning record after confirmation and leaves the store file in place ([ADR 0018](decisions/0018-start-over-clears-progress.md)). Amended from 1.1 so a calibration miss schedules one day and does not request a same-session retry ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.0 so the VocabularyEntry contract and daily-ceiling wording match product v1.2 and the accepted phrase-class decisions ([ADR 0013](decisions/0013-phrases-class.md)).
 
 ## 1. Technical decisions
 Use Swift and SwiftUI for a native iPhone app, with SwiftData for local persistence and bundled versioned JSON for vocabulary. Minimum deployment target: iOS 17. Use a supported stable Xcode/Swift toolchain at implementation time and pin the exact chosen versions in the repository.
 
 Keep learning logic in a standalone Swift package with no SwiftUI or SwiftData imports. Inject time, calendar and persistence boundaries so scheduling and session selection can be tested deterministically. No network is required by any core flow.
+
+The web companion uses the same layers. Its learning logic is a TypeScript port of LearningCore. Swift LearningCore remains authoritative: a rule change is applied there first and then ported. The web store is IndexedDB in the browser. The two stores do not sync.
 
 Layers:
 - UI: onboarding, home, card, summary; view state only.
@@ -119,7 +121,7 @@ Merge content by stable ID. Translation corrections retain progress. Material ch
 Use versioned persistence migrations and fixtures. Invalid bundled content blocks affected content with a readable error; it must not corrupt stored progress.
 
 ## 8. Privacy and accessibility
-Learning history remains on-device; no analytics SDK, remote calls, account identifiers or advertising identifiers.
+Learning history remains on the device or in the browser that recorded it; no analytics SDK, remote calls, account identifiers or advertising identifiers. The iPhone store and the browser store are separate.
 Support VoiceOver, Dynamic Type, light/dark appearance and Reduce Motion. Use accessible native controls and minimum 44-point targets. Meaning cannot depend only on colour.
 A card flip must not expose the answer to accessibility before reveal.
 

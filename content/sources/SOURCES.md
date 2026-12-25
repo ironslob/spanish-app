@@ -33,7 +33,7 @@ These files are development-time inputs. They are not bundled in the app.
 | Note | The repository README says its lists draw on several upstream dictionaries and doesn't break down the Spanish sources. The table is used only at development time and is not shipped. |
 
 ## 3. Use, and attribution text (to carry with any shared derivative)
-The owner has confirmed this project is for personal use only and is not shared or published. The attribution below is kept so that sharing later stays possible. Making the repository public, or giving the app or data to anyone else, requires revisiting [ADR 0005](../../spec/decisions/0005-frequency-source-and-selection-method.md) first.
+The repository stays private. [ADR 0020](../../spec/decisions/0020-github-pages-publication.md) allows the web companion and its vocabulary JSON to be published on GitHub Pages. The attribution below is shown on the web Home screen. Publishing the iPhone app, or making the repository public, still needs a further owner decision.
 
 Word selection and ranking use FrequencyWords by Hermit Dave (https://github.com/hermitdave/FrequencyWords), built from OpenSubtitles 2018 (https://www.opensubtitles.org/, http://opus.nlpl.eu/OpenSubtitles2018.php), licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Forms were mapped to lemmas using lemmatization-lists by Michal Boleslav Měchura (ODbL 1.0). The vocabulary data in this repository is an adaptation; if it is ever shared, it must be shared under CC BY-SA 4.0. Changes: words were grouped by lemma, filtered to verbs and nouns, re-ranked for travel conversation and annotated with original translations and examples.
 

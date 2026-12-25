@@ -11,17 +11,18 @@ One repository:
 - /spec/decisions/ — material ADRs
 - /ios/ — app target, app integration tests and UI tests
 - /packages/LearningCore/ — pure Swift package and tests
+- /web/ — personal browser companion, TypeScript learning port and tests
 - /content/ — versioned vocabulary source, manifest and review/provenance records
 - /scripts/ — validation and developer commands
 - /.github/workflows/ — CI and release automation
 - /README.md — engineer onboarding
 - /AGENT-RULES.md and module rules — generated from specifications
 
-Use separate module notes for iOS and LearningCore. No backend directory, external database, remote environment or container stack.
+Use separate module notes for iOS, LearningCore and the web companion. No backend directory, external database, remote environment or container stack. The web companion has no application server. It can be served locally, and it may be published as a static GitHub Pages site ([ADR 0020](decisions/0020-github-pages-publication.md)).
 
 ## 2. Development environment
 A Mac with a supported stable Xcode, its selected command-line tools and an iPhone simulator is required for full application builds. Pin an exact toolchain and simulator destination when bootstrapping; record them in README and CI. Avoid floating “latest” runners/tool versions after selection.
-Linux can validate content or edit specifications, but is not evidence that the iOS app builds.
+Linux can validate content, run LearningCore tests, run the web companion tests and edit specifications, but is not evidence that the iOS app builds.
 Provide documented commands for package tests, content validation, simulator build/tests and local launch. Obtain simulator identifiers from installed tooling rather than inventing device IDs.
 
 ## 3. CI

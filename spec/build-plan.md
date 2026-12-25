@@ -93,7 +93,7 @@ Settled decisions are not reopened. Each item below is either a sequencing confl
 - **Content reviewer not named.** Development proceeds with entries drafted with AI assistance and marked `pending` ([ADR 0002](decisions/0002-content-drafting-and-review.md)). M1's "60 reviewed entries" criterion, M3's content dependency and M4's release sign-off stay Blocked until `<CONTENT_REVIEWER>` approves. Report this explicitly; don't mark it complete.
 - **Release inputs missing** (section 2.3). These block signing and distribution only; local builds, simulator runs and tests proceed without them.
 - **Git remote exists; CI has not been set up.** The repository is on GitHub. CI and branch protection are Milestone 4 (M4-T05) and stay Not run until that work is done.
-- **Content licence (resolved: personal use only).** The owner has confirmed nothing will be published or distributed, so the CC BY-SA 4.0 obligations of the frequency source (ADR 0005) are not triggered. Entries carry `licence = CC BY-SA 4.0` and attribution is kept in `content/sources/SOURCES.md`. Keep the repository private; sharing it or the app, or any public release, means revisiting ADR 0005 first.
+- **Content licence.** Entries carry `licence = CC BY-SA 4.0` and attribution is kept in `content/sources/SOURCES.md`. The repository stays private. ADR 0020 allows the web companion and its vocabulary JSON to be published on GitHub Pages, with attribution on Home. Publishing the iPhone app or making the repository public still needs a further owner decision.
 - **Hosted CI toolchain availability.** GitHub-hosted macOS runners may not offer Xcode 27.0. At M4-T05, pick a runner image whose software list includes the pinned Xcode. If none exists, record CI check 4 as Blocked in an ADR (options: wait, or a self-hosted runner if the owner approves). Never substitute a different Xcode silently.
 - **iOS 17 simulator runtime** is not installed (section 2.2). This is a risk to minimum-version verification, not a blocker for development.
 
@@ -123,6 +123,10 @@ Settled decisions are not reopened. Each item below is either a sequencing confl
   Sources/LearningCore/         contracts, scheduler, queue, allowance, progression, content validation
   Sources/ValidateContentCLI/   `validate-content` executable (Foundation only)
   Tests/LearningCoreTests/      unit, table-driven and scenario tests; Fixtures/
+/web/
+  AGENT-RULES.md, NOTES.md, PARITY.md
+  src/core, src/services, src/persistence, src/ui
+  tests/
 /content/
   vocabulary/manifest.json, vocabulary/entries.json
   review/review-log.json, review/CHECKLIST.md, review/sign-off/<contentVersion>.md
@@ -132,7 +136,7 @@ Settled decisions are not reopened. Each item below is either a sequencing confl
 /scripts/                       toolchain.env and developer commands (section 4.9)
 /.github/workflows/             ci.yml, release.yml (M4)
 ```
-No backend, server, database service, container or web directory.
+No backend, server, database service or container stack. The personal web companion lives in `/web/` ([ADR 0019](decisions/0019-web-companion.md)).
 
 ### 4.2 Layers and dependency direction
 ```mermaid
@@ -235,6 +239,8 @@ All contract fields from architecture §2 exist from SchemaV1, including those f
 | `scripts/test-core.sh` | `swift test` for LearningCore | macOS or Linux |
 | `scripts/test-ios.sh [--ui]` | Unsigned simulator build, integration tests, and optionally the UI smoke suite; writes `.xcresult` bundles to `build/results/` | macOS |
 | `scripts/run-sim.sh` | Build, install and launch the Debug app on the pinned simulator | macOS |
+| `scripts/test-web.sh` | Web companion unit tests and production build | any with Node |
+| `scripts/run-web.sh` | Local web companion development server on `127.0.0.1:4173` | any with Node |
 | `scripts/check.sh` | Run all applicable checks; print PASS, FAIL or NOT RUN (with reason) for each | any |
 
 ### 4.10 Test hooks (DEBUG builds only; compiled out of Release)

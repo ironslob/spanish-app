@@ -1,0 +1,3 @@
+/** Attribution required when the vocabulary is shared (ADR 0005, ADR 0020). */
+export const VOCABULARY_ATTRIBUTION =
+  "Word selection and ranking use FrequencyWords by Hermit Dave (https://github.com/hermitdave/FrequencyWords), built from OpenSubtitles 2018 (https://www.opensubtitles.org/, http://opus.nlpl.eu/OpenSubtitles2018.php), licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Forms were mapped to lemmas using lemmatization-lists by Michal Boleslav Měchura (ODbL 1.0). The vocabulary data is an adaptation shared under CC BY-SA 4.0. Changes: words were grouped by lemma, filtered to verbs and nouns, re-ranked for travel conversation and annotated with original translations and examples. Phrases were drafted from travel scenarios.";
