@@ -33,4 +33,4 @@ Vocabulary is served from `content/vocabulary/` unchanged.
 ## Not run
 - Safari, a physical phone browser, and a side-by-side comparison with a running iPhone build.
 - iOS simulator and device checks remain macOS work.
-- Live GitHub Pages deploy: the workflow is on this branch, but Pages is not enabled yet and the site publishes from `main` after merge.
+- Live GitHub Pages deploy: Pages is enabled with GitHub Actions. The first run on `main` failed because Pages was not yet enabled. A later push to `main` is needed to publish.

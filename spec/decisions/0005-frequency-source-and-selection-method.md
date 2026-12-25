@@ -1,6 +1,6 @@
 # ADR 0005: Frequency source and selection method
 Status: Accepted · 26 November 2026 · Source chosen by the implementation agent through research, as the owner delegated
-Revisited 25 December 2026 by [ADR 0020](0020-github-pages-publication.md): the web companion and its vocabulary JSON may be published on GitHub Pages under CC BY-SA 4.0 with attribution. The repository stays private.
+Revisited 25 December 2026 by [ADR 0020](0020-github-pages-publication.md): the web companion and its vocabulary JSON may be published on GitHub Pages under CC BY-SA 4.0 with attribution. The owner later made the repository public so Pages could be enabled.
 
 ## Context
 [ADR 0003](0003-content-composition-verbs-nouns.md) requires a conversational frequency list with a licence that allows the content to ship in the app. [ADR 0004](0004-product-focus-travel-conversation.md) requires the ranking to favour travel conversation. The owner asked the agent to choose the list through research. Details of the files used are in [content/sources/SOURCES.md](../../content/sources/SOURCES.md).

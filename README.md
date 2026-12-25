@@ -58,7 +58,7 @@ iPhone progress is stored on the device in `Application Support/<bundle id>/lear
 - Calibration "End session" and "Skip and start simple" are the same action (ADR 0011).
 - The quick check is 12 cards. After reveal, Don't know records a miss without repeating the card (ADR 0017).
 - Pool ranks understate some stem-changing verbs (`content/sources/SOURCES.md` §6).
-- The iPhone app remains personal use. Don't publish the iPhone app or its builds, or make the repository public, without a further owner decision. ADR 0020 allows the web companion and its vocabulary JSON on GitHub Pages, with CC BY-SA 4.0 attribution on Home. That site is public to anyone with the URL.
+- The iPhone app remains personal use. Don't publish the iPhone app or its builds without a further owner decision. ADR 0020 allows the web companion and its vocabulary JSON on GitHub Pages, with CC BY-SA 4.0 attribution on Home. That site is public to anyone with the URL. The repository is public.
 - The web companion does not share progress with the iPhone app.
 
 ## Specification pack

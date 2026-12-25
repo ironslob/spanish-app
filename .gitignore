@@ -4,6 +4,7 @@ build/
 DerivedData/
 web/node_modules/
 web/dist/
+web/.vite/
 *.xcresult
 *.profraw
 
