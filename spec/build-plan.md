@@ -15,7 +15,7 @@ Read first: [product.md](product.md), [architecture.md](architecture.md), [imple
 ## 1. Status
 | Milestone | State | Evidence | Outstanding |
 |---|---|---|---|
-| M1 Complete offline flashcard loop | **Blocked** on content review; all tasks M1-T01 to T14 built | Previous Mac evidence (26–27 Nov 2026) is in `ios/NOTES.md`. Linux re-check on 24 Dec 2026: core purity PASS; LearningCore 106 tests PASS; prototype validation PASS on 720 entries (200 verbs and nouns plus 40 phrases per band). Format PASS with the Linux `swift-format` from Swift 6.2. iOS build and tests NOT RUN on this Linux host. | Reviewed-entry criteria stay Blocked: all 720 entries are `pending` (no `<CONTENT_REVIEWER>`). Not run: iOS 17 and iOS 27.0 simulator runtimes, manual VoiceOver, airplane-mode, and this alignment change on a simulator. |
+| M1 Complete offline flashcard loop | **Blocked** on content review; all tasks M1-T01 to T14 built | Previous Mac evidence (26–27 Nov 2026) is in `ios/NOTES.md`. Linux re-check on 24 Dec 2026: core purity PASS; LearningCore 106 tests PASS; prototype validation PASS on 720 entries (200 verbs and nouns plus 40 phrases per band). Format PASS with the Linux `swift-format` from Swift 6.2. iOS build and tests NOT RUN on this Linux host. | Reviewed-entry criteria stay Blocked: all 720 entries are `pending` (no `<CONTENT_REVIEWER>`). Not run: iOS 17 and iOS 27.0 simulator runtimes, manual VoiceOver, aeroplane-mode, and this alignment change on a simulator. |
 | M2 Adaptive review and controlled new words | **In progress** (logic complete; Linux scenario re-check recorded; iOS re-run outstanding) | Required cases 1 to 9 and the retired-entry half of case 11 in LearningCore tests; case 10 and M2-T08 calendar cases in `AllowanceAndContentTests`. On 24 Dec 2026 the M2-T09 scenarios were checked against the task wording: 14-day history, missed month (sessions of 20, carry-forward), repeated forgetting, and no due items. LearningCore scenarios passed three times on Linux. | M2 stays open until the iOS integration and UI suites are re-run on the pinned simulator, and until the owner accepts the scenario check. |
 | M3 Starting level and vocabulary progression | **In progress** (logic and UI built; content drafted, unreviewed) | Calibration and promotion table tests; onboarding UI tests from the previous Mac run. On 24 Dec 2026: known-ID deletion test already present; exhausted-band scenario added (active band exhausted, lower band still used, higher band stays locked); content-merge integration tests now reload a second JSON fixture; calibration skip now rates five cards; integration tests added for starting bands 1 and 2. Later on 24 Dec 2026, ADR 0017: LearningCore 108 tests PASS on Linux, including an all-unknown check that ends after 12 cards. Those iOS tests are NOT RUN on this Linux host. | M3-T08 content is drafted (720 entries) and unreviewed. Release profile fails on 720 unapproved entries; mix cap holds (40 of 240). Selection log still records chosen entries only, not every scanned pool candidate (SOURCES section 7). Calibration Don't know and the 12-card end need an iOS re-run. |
 | M4 Reliable personal TestFlight release | **Not started** (privacy manifest and accessibility audit done early) | | M3; Apple developer access; release inputs (section 2.3); CI; physical device |
@@ -277,7 +277,7 @@ Launch arguments read in `App/`:
 **Acceptance criteria and their evidence**
 | Criterion (implementation.md §2) | Evidence |
 |---|---|
-| A user can complete a session offline and relaunch without lost progress | UI test (session to Summary, terminate, relaunch, counts unchanged); integration reopen test; manual simulator run with networking disabled on the Mac. The airplane-mode test on a physical device is M4. |
+| A user can complete a session offline and relaunch without lost progress | UI test (session to Summary, terminate, relaunch, counts unchanged); integration reopen test; manual simulator run with networking disabled on the Mac. The aeroplane-mode test on a physical device is M4. |
 | Answer cannot be rated or read by VoiceOver before reveal | UI gating test through the accessibility hierarchy; manual VoiceOver pass on the simulator |
 | Repeated taps commit exactly one review | Integration duplicate-submission tests (sequential and concurrent); UI double-tap test |
 | Persistence failure is visible and recoverable | Integration failure-injection test; UI Retry save test |
@@ -389,13 +389,13 @@ Launch arguments read in `App/`:
 | M4-T07 | Privacy: `PrivacyInfo.xcprivacy` matching actual API use (avoid UserDefaults or declare it); App Store privacy answer "Data Not Collected"; log audit showing no words, answers or history are logged; README section on data location, no app-managed sync or recovery, and the device-backup caveat; beta feedback through TestFlight feedback and user-provided platform crash reports only (no third-party telemetry). | M3 | `rg` audit of logging calls; a privacy section in README. |
 | M4-T08 | README completed for handover (infrastructure §7): prerequisites, setup, exact commands, layout, content preparation and validation, where the scheduling rules live, migration policy, CI, signing, release procedure, known limitations, exact dependency versions and licences (XcodeGen MIT, development only; swift-format Apache 2.0, bundled with Xcode) and the content data sources and licences (FrequencyWords CC BY-SA 4.0 with OpenSubtitles credit; lemmatization-lists ODbL 1.0, development only), copied from `content/sources/SOURCES.md`. | M4-T05–T07 | Fresh-engineer dry run: a clean clone in a new directory, following README only, reaches a green `scripts/check.sh` and a launched simulator app. Record who did it and when. |
 | M4-T09 | Content release sign-off: every active entry `approved`, including travel relevance; every entry's `licence` is `CC BY-SA 4.0` (ADR 0005); `content/review/sign-off/<contentVersion>.md` signed by `<CONTENT_REVIEWER>`. | M3-T08; reviewer | `validate-content --profile release` passes. |
-| M4-T10 | Physical-device smoke test: development-signed or TestFlight build; airplane-mode cold launch; complete session; relaunch with progress retained; VoiceOver spot check. | M4-T01–T03; device | Checklist with device model, iOS version, build number and date in `ios/NOTES.md`. |
+| M4-T10 | Physical-device smoke test: development-signed or TestFlight build; aeroplane-mode cold launch; complete session; relaunch with progress retained; VoiceOver spot check. | M4-T01–T03; device | Checklist with device model, iOS version, build number and date in `ios/NOTES.md`. |
 | M4-T11 | TestFlight upload when credentials are supplied. Report upload and processing status separately from local build success; make no App Store readiness claim. | M4-T06, M4-T09, M4-T10; credentials | Upload recorded with the build number, or recorded as Blocked: missing credentials. |
 
 **Acceptance criteria and their evidence**
 | Criterion (implementation.md §5) | Evidence |
 |---|---|
-| Airplane-mode cold launch and complete session succeed on a real device | M4-T10 checklist |
+| Aeroplane-mode cold launch and complete session succeed on a real device | M4-T10 checklist |
 | Relaunch, interrupted save, timezone and DST changes, and previous-version migration are covered | M4-T02, M4-T03 and M4-T04 tests |
 | A fresh engineer can run and test the app from README instructions | M4-T08 dry-run record |
 | Release vocabulary has explicit review sign-off | M4-T09 sign-off file |
@@ -431,7 +431,7 @@ Launch arguments read in `App/`:
 ### 6.2 Product acceptance (product.md §8)
 | Behaviour | Proven by |
 |---|---|
-| Full session in airplane mode on an installed app | M4-T10 |
+| Full session in aeroplane mode on an installed app | M4-T10 |
 | Remembers progress after relaunch | M1-T12 and M1-T13; M4-T02 |
 | Reintroduces a forgotten item | M2-T03 retry tests; M2-T09 multi-day scenario (due again after 1 day) |
 | Schedules known items further away | Cases 1 and 2; M2-T01 table |
