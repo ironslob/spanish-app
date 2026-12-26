@@ -166,8 +166,8 @@ actor LearningService {
         case .noEligibleWork(let reason):
             if let newSettings { try await store.saveSettings(newSettings) }
             return .noEligibleWork(reason)
-        case .session(let session, let allowance):
-            try await store.saveSession(session, allowance: allowance, settings: newSettings)
+        case .session(let session):
+            try await store.saveSession(session, allowance: nil, settings: newSettings)
             return .started
         }
     }

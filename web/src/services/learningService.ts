@@ -151,7 +151,7 @@ export class LearningService {
       if (newSettings) await this.store.saveSettings(newSettings);
       return { kind: "noEligibleWork", reason: { kind: "none", reason: result.reason } };
     }
-    await this.store.saveSession(result.session, result.allowance, newSettings);
+    await this.store.saveSession(result.session, undefined, newSettings);
     return { kind: "started" };
   }
 

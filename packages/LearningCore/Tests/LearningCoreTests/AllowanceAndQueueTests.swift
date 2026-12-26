@@ -3,103 +3,95 @@ import Testing
 
 @testable import LearningCore
 
-@Suite("Daily allowance")
-struct DailyAllowanceTests {
-    private func events(knew: Int, total: Int, context: ReviewContext = .scheduled) -> [ReviewEvent] {
-        (0..<total).map { index in
-            makeEvent(
-                id: index + 1,
-                at: t0.addingTimeInterval(TimeInterval(index) * 60),
-                rating: index < knew ? .knewIt : .forgot,
-                context: context
-            )
-        }
-    }
-
-    @Test("Case 8: nine qualifying events keep the default ceiling")
-    func nineEventsKeepDefault() {
-        #expect(dailyCeiling(events: events(knew: 0, total: 9)) == 5)
-    }
-
-    @Test("Case 8: ten events at 50% set the ceiling to zero")
-    func tenEventsAtFiftyPercent() {
-        #expect(dailyCeiling(events: events(knew: 5, total: 10)) == 0)
-    }
-
-    struct Boundary: Sendable, CustomTestStringConvertible {
-        var knew: Int
-        var total: Int
-        var expected: Int
-        var testDescription: String { "\(knew)/\(total) -> \(expected)" }
-    }
-
-    static let boundaries: [Boundary] = [
-        .init(knew: 5, total: 10, expected: 0),  // 0.50
-        .init(knew: 11, total: 20, expected: 0),  // 0.55
-        .init(knew: 6, total: 10, expected: 2),  // exactly 0.60
-        .init(knew: 12, total: 20, expected: 2),  // exactly 0.60
-        .init(knew: 7, total: 10, expected: 2),  // 0.70
-        .init(knew: 15, total: 20, expected: 2),  // 0.75
-        .init(knew: 8, total: 10, expected: 5),  // exactly 0.80
-        .init(knew: 16, total: 20, expected: 5),  // exactly 0.80
-        .init(knew: 10, total: 10, expected: 5),
-        .init(knew: 0, total: 10, expected: 0),
-    ]
-
-    @Test("Exact boundary ratios 0.60 and 0.80", arguments: boundaries)
-    func exactBoundaries(_ boundary: Boundary) {
-        #expect(dailyCeiling(events: events(knew: boundary.knew, total: boundary.total)) == boundary.expected)
-    }
-
-    @Test("Just below 0.80 is the reduced ceiling")
-    func justBelowEighty() {
-        #expect(dailyCeiling(events: events(knew: 15, total: 19)) == 2)  // 0.789
-        #expect(dailyCeiling(events: events(knew: 11, total: 19)) == 0)  // 0.578
-    }
-
-    @Test("Only the most recent 20 events count")
-    func onlyLatestTwenty() {
-        // 10 old failures followed by 20 successes: the failures fall outside the window.
-        var all = events(knew: 0, total: 10)
-        all += (0..<20).map {
-            makeEvent(
-                id: 100 + $0, at: t0.addingTimeInterval(day + TimeInterval($0)), rating: .knewIt,
-                context: .scheduled)
-        }
-        #expect(dailyCeiling(events: all) == 5)
-    }
-
-    @Test("Retries and calibration events are excluded")
-    func excludesRetryAndCalibration() {
-        #expect(dailyCeiling(events: events(knew: 0, total: 12, context: .retry)) == 5)
-        #expect(dailyCeiling(events: events(knew: 0, total: 12, context: .calibration)) == 5)
-        #expect(dailyCeiling(events: events(knew: 0, total: 12, context: .new)) == 0)
-    }
-
-    @Test("Case 9: a new local day resets the allowance; the ceiling can only fall within a day")
-    func newDayResetsAndCeilingOnlyFalls() {
+@Suite("Session new-item allowance")
+struct SessionAllowanceTests {
+    @Test("Unlimited sessions in one local day: each session introduces up to five new items")
+    func unlimitedSessionsPerDay() {
         var sim = Sim()
-        // Day 1: introduce 5 words.
-        sim.runSession(at: instant("2027-01-04T09:00:00Z")) { _ in .knewIt }
-        let day1 = sim.snapshot.allowances["2027-01-04"]
-        #expect(day1?.introducedEntryIDs.count == 5)
-        // Same day, later: nothing due and allowance used.
-        let sameDay = sim.start(at: instant("2027-01-04T20:00:00Z"))
-        #expect(!sameDay)
-        // Next local day: allowance resets (items are not due for 3 days, so only new words).
-        let nextDay = sim.start(at: instant("2027-01-05T09:00:00Z"))
-        #expect(nextDay)
-        #expect(sim.snapshot.allowances["2027-01-05"]?.introducedEntryIDs.isEmpty == true)
-        #expect(sim.snapshot.allowances["2027-01-05"]?.allowanceCeiling == 5)
+        let first = sim.runSession(at: instant("2027-01-04T09:00:00Z")) { _ in .knewIt }
+        #expect(first.map(\.entryID) == ["e1-01", "e1-02", "e1-03", "e1-04", "e1-05"])
 
-        // A stored ceiling is never raised within a day.
-        var snapshot = sim.snapshot
-        snapshot.allowances["2027-01-05"] = DailyAllowance(
-            localDayKey: "2027-01-05", timezoneIdentifier: "UTC", allowanceCeiling: 2, introducedEntryIDs: []
+        let second = sim.runSession(at: instant("2027-01-04T12:00:00Z")) { _ in .knewIt }
+        #expect(second.map(\.entryID) == ["e1-06", "e1-07", "e1-08", "e1-09", "e1-10"])
+
+        let third = sim.runSession(at: instant("2027-01-04T20:00:00Z")) { _ in .knewIt }
+        #expect(third.map(\.entryID) == ["e1-11", "e1-12", "e1-13", "e1-14", "e1-15"])
+
+        let dayRecord = sim.snapshot.allowances["2027-01-04"]
+        #expect(Set(dayRecord?.introducedEntryIDs ?? []).count == 15)
+        #expect(sim.snapshot.states.count == 15)
+    }
+
+    @Test("Poor recall never lowers the per-session limit or blocks another session")
+    func poorRecallDoesNotBlockPractice() {
+        var sim = Sim()
+        // Twelve consecutive Forgot ratings (0% Knew it): practice remains available with up to 5 new items.
+        for index in 0..<12 {
+            let id = String(format: "e1-%02d", index + 1)
+            sim.snapshot.states[id] = makeState(id, interval: 1, streak: 0, due: t0.addingTimeInterval(day))
+            sim.snapshot.events.append(
+                makeEvent(
+                    id: index + 1, entry: id, at: t0.addingTimeInterval(TimeInterval(index) * 60),
+                    rating: .forgot, context: .scheduled))
+        }
+        #expect(
+            evaluateEligibility(snapshot: sim.snapshot, now: t0.addingTimeInterval(3600), calendar: utc)
+                == .eligible(dueCount: 0, newAvailable: 5))
+        let events = sim.runSession(at: t0.addingTimeInterval(3600)) { _ in .knewIt }
+        #expect(events.filter { $0.context == .new }.count == 5)
+    }
+
+    @Test("An existing stored daily allowance with zero ceiling or five items does not block practice")
+    func storedDailyAllowanceDoesNotBlock() {
+        var sim = Sim()
+        sim.snapshot.allowances["2027-01-04"] = DailyAllowance(
+            localDayKey: "2027-01-04", timezoneIdentifier: "UTC", allowanceCeiling: 0,
+            introducedEntryIDs: ["e1-01", "e1-02", "e1-03", "e1-04", "e1-05"]
         )
-        let view = allowanceView(
-            snapshot: snapshot, now: instant("2027-01-05T12:00:00Z"), calendar: utc, atSessionStart: true)
-        #expect(view.ceiling == 2)
+        #expect(
+            evaluateEligibility(snapshot: sim.snapshot, now: t0, calendar: utc)
+                == .eligible(dueCount: 0, newAvailable: 5))
+        let events = sim.runSession(at: t0) { _ in .knewIt }
+        #expect(events.filter { $0.context == .new }.count == 5)
+    }
+
+    @Test("Retries and calibration events do not count towards the session new-item limit")
+    func retriesAndCalibrationExcludedFromSessionLimit() {
+        let session = SessionState(
+            id: UUID(uuidString: "30000000-0000-0000-0000-000000000001")!,
+            kind: .practice, startedAt: t0,
+            presentationLimit: LearningRules.sessionPresentationLimit, pendingEntryIDs: []
+        )
+        let events = [
+            makeEvent(id: 1, entry: "e1-01", at: t0, rating: .forgot, context: .new, session: 1),
+            makeEvent(
+                id: 2, entry: "e1-01", at: t0.addingTimeInterval(60), rating: .knewIt, context: .retry,
+                session: 1),
+            makeEvent(
+                id: 3, entry: "e1-02", at: t0.addingTimeInterval(120), rating: .knewIt, context: .calibration,
+                session: 1),
+            makeEvent(
+                id: 4, entry: "e1-03", at: t0.addingTimeInterval(180), rating: .knewIt, context: .new,
+                session: 2),
+        ]
+        #expect(newItemsIntroducedInSession(sessionID: session.id, events: events) == 1)
+        var snapshot = LearningSnapshot(
+            catalog: makeCatalog(), settings: LearnerSettings(onboardingComplete: true))
+        snapshot.events = events
+        #expect(remainingSessionNewItemAllowance(session: session, snapshot: snapshot) == 4)
+    }
+
+    @Test("newAvailable caps at the remaining unseen count when fewer than five remain")
+    func fewerThanFiveUnseen() {
+        var snapshot = LearningSnapshot(
+            catalog: makeCatalog(perBand: 7), settings: LearnerSettings(onboardingComplete: true))
+        for index in 1...5 {
+            let id = String(format: "e1-%02d", index)
+            snapshot.states[id] = makeState(id, due: t0.addingTimeInterval(3 * day))
+        }
+        #expect(
+            evaluateEligibility(snapshot: snapshot, now: t0, calendar: utc)
+                == .eligible(dueCount: 0, newAvailable: 2))
     }
 
     @Test("The local day follows the calendar, not UTC")
@@ -141,33 +133,27 @@ struct QueueTests {
         #expect(progress.due == 1)
     }
 
-    @Test("A fresh learner gets new words up to the base cap, in rank order")
-    func firstSessionIntroducesFiveWords() {
+    @Test("A fresh learner gets five new words in rank order, and can start another session the same day")
+    func firstSessionIntroducesFiveWordsAndAllowsAnother() {
         var sim = Sim()
         let events = sim.runSession(at: t0) { _ in .knewIt }
         #expect(events.map(\.entryID) == ["e1-01", "e1-02", "e1-03", "e1-04", "e1-05"])
         #expect(events.allSatisfy { $0.context == .new })
         #expect(sim.session?.status == .completed)
-    }
 
-    @Test("The base cap holds across several sessions in the same local day")
-    func capAcrossSessions() {
-        var sim = Sim()
-        sim.runSession(at: t0) { _ in .knewIt }
-        let second = sim.start(at: t0.addingTimeInterval(3600))
-        #expect(second == false)
-        // Even forcing a second session after a retried failure can't introduce more than five.
+        let second = sim.runSession(at: t0.addingTimeInterval(3600)) { _ in .knewIt }
+        #expect(second.map(\.entryID) == ["e1-06", "e1-07", "e1-08", "e1-09", "e1-10"])
         let introduced = Set(sim.snapshot.events.filter { $0.context == .new }.map(\.entryID))
-        #expect(introduced.count == 5)
+        #expect(introduced.count == 10)
     }
 
-    @Test("No eligible work with allowance used: reason is allowance")
-    func noWorkAllowanceUsed() {
-        var sim = Sim()
+    @Test("No eligible work only when all unlocked items are introduced and nothing is due")
+    func noWorkWhenAllUnlockedIntroduced() {
+        var sim = Sim(catalog: makeCatalog(perBand: 5))
         sim.runSession(at: t0) { _ in .knewIt }
         let result = makeSession(
             snapshot: sim.snapshot, now: t0.addingTimeInterval(7200), calendar: utc, ids: sim.ids)
-        #expect(result == .noEligibleWork(.allowanceUsedToday))
+        #expect(result == .noEligibleWork(.allAvailableIntroduced(moreLocked: true)))
     }
 
     @Test("Case 6: 19 and 20 presentations never produce a 21st rating")
@@ -243,14 +229,15 @@ struct QueueTests {
         #expect(events19.filter { $0.context == .new }.count == 1)
     }
 
-    @Test("Reaching the daily cap does not block due reviews")
-    func capDoesNotBlockReviews() {
+    @Test("Due reviews appear ahead of new items in a later session")
+    func reviewsAheadOfNewItems() {
         var sim = Sim()
-        sim.runSession(at: t0) { _ in .knewIt }  // five new words, allowance used
-        // Three days later the five are due again and the new local day has its own allowance.
+        sim.runSession(at: t0) { _ in .knewIt }
+        // Three days later the five are due again, followed by up to five new items.
         let later = t0.addingTimeInterval(3 * day + 60)
         let events = sim.runSession(at: later) { _ in .knewIt }
-        #expect(events.filter { $0.context == .scheduled }.count == 5)
+        #expect(events.prefix(5).allSatisfy { $0.context == .scheduled })
+        #expect(events.filter { $0.context == .new }.count == 5)
     }
 }
 

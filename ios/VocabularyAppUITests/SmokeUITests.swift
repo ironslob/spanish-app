@@ -86,10 +86,16 @@ final class SmokeUITests: XCTestCase {
         XCTAssertEqual(number(app, "summary.unique"), "5")
         XCTAssertEqual(number(app, "summary.new"), "5")
         XCTAssertEqual(number(app, "summary.rating.knewIt"), "5")
-        XCTAssertFalse(app.buttons["summary.practiseMore"].exists, "today's allowance is used")
+        XCTAssertTrue(app.buttons["summary.practiseMore"].exists, "unlimited sessions per day are allowed")
+        app.buttons["summary.practiseMore"].tap()
+        wait(for: "card.showAnswer", in: app)
+        rateAll(app)
+        XCTAssertEqual(number(app, "summary.unique"), "5")
+        XCTAssertEqual(number(app, "summary.new"), "5")
         app.buttons["summary.done"].tap()
-        wait(for: "home.practiceComplete", in: app)
-        XCTAssertEqual(number(app, "home.introduced"), "5")
+        wait(for: "home.emptyState", in: app)
+        XCTAssertTrue(app.buttons["home.practise"].isEnabled)
+        XCTAssertEqual(number(app, "home.introduced"), "10")
     }
 
     func testRevealAndRatingGating() {
@@ -176,8 +182,8 @@ final class SmokeUITests: XCTestCase {
     // MARK: M2 and M3 scenarios
 
     func testNoEligibleWorkExplainsAndDisablesPractise() {
-        let app = launch(fixture: "allowanceUsed")
-        wait(for: "home.practiceComplete", in: app)
+        let app = launch(fixture: "allIntroduced")
+        wait(for: "home.allIntroduced", in: app)
         XCTAssertFalse(app.buttons["home.practise"].isEnabled)
         XCTAssertFalse(element(app, "home.emptyState").exists)
     }

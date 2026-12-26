@@ -144,10 +144,6 @@ struct HomeView: View {
                     .accessibilityIdentifier("home.emptyState")
             }
             practiseButton(enabled: true)
-        case .none(.allowanceUsedToday):
-            Text("Today's practice is complete. Reviews will appear here when they are due.")
-                .accessibilityIdentifier("home.practiceComplete")
-            practiseButton(enabled: false)
         case .none(.allAvailableIntroduced(let moreLocked)):
             Text(
                 moreLocked

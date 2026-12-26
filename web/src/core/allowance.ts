@@ -1,52 +1,29 @@
 import { LearningRules } from "./constants";
-import type { LocalCalendar } from "./time";
-import type { DailyAllowance, Instant, LearningSnapshot, ReviewEvent } from "./types";
-import { isEventOrderedBefore } from "./types";
+import type { LearningSnapshot, ReviewEvent, SessionState } from "./types";
+import { isBacklogged } from "./types";
 
-export function dailyCeiling(events: ReviewEvent[]): number {
-  const qualifying = events
-    .filter((event) => event.context === "new" || event.context === "scheduled")
-    .sort((a, b) => (isEventOrderedBefore(a, b) ? -1 : isEventOrderedBefore(b, a) ? 1 : 0))
-    .slice(-LearningRules.ceilingSampleSize);
-  const total = qualifying.length;
-  if (total < LearningRules.ceilingMinimumEvents) return LearningRules.baseDailyCeiling;
-  const knew = qualifying.filter((event) => event.rating === "knewIt").length;
-  if (knew * 100 < LearningRules.ceilingZeroBelowPercent * total) return 0;
-  if (knew * 100 < LearningRules.ceilingFullFromPercent * total) return LearningRules.reducedCeiling;
-  return LearningRules.baseDailyCeiling;
-}
-
-export interface AllowanceView {
-  dayKey: string;
-  ceiling: number;
-  introducedToday: number;
-  remaining: number;
-}
-
-export function allowanceView(
-  snapshot: LearningSnapshot,
-  now: Instant,
-  calendar: LocalCalendar,
-  atSessionStart: boolean,
-): AllowanceView {
-  const dayKey = calendar.dayKey(now);
-  const stored = snapshot.allowances[dayKey];
-  const calculated = dailyCeiling(snapshot.events);
-  let ceiling: number;
-  if (stored) {
-    ceiling = atSessionStart ? Math.min(stored.allowanceCeiling, calculated) : stored.allowanceCeiling;
-  } else {
-    ceiling = calculated;
+/** Distinct new entries committed in `sessionID`. Retries and calibration events do not count (ADR 0021). */
+export function newItemsIntroducedInSession(sessionID: string, events: ReviewEvent[]): number {
+  const introduced = new Set<string>();
+  for (const event of events) {
+    if (event.sessionID === sessionID && event.context === "new") {
+      introduced.add(event.entryID);
+    }
   }
-  const introducedToday = new Set(stored?.introducedEntryIDs ?? []).size;
-  return {
-    dayKey,
-    ceiling,
-    introducedToday,
-    remaining: Math.max(0, ceiling - introducedToday),
-  };
+  return introduced.size;
 }
 
-export function storedAllowance(snapshot: LearningSnapshot, dayKey: string): DailyAllowance | undefined {
-  return snapshot.allowances[dayKey];
+/**
+ * How many more unseen entries may be introduced in this practice session (ADR 0021).
+ *
+ * There is no daily cap on practice or new items; each non-backlogged session introduces up to
+ * `LearningRules.sessionNewItemLimit` new entries, and unlimited sessions may be started in one day.
+ */
+export function remainingSessionNewItemAllowance(
+  session: SessionState,
+  snapshot: LearningSnapshot,
+): number {
+  if (isBacklogged(session)) return 0;
+  const introduced = newItemsIntroducedInSession(session.id, snapshot.events);
+  return Math.max(0, LearningRules.sessionNewItemLimit - introduced);
 }

@@ -58,7 +58,7 @@ struct ScenarioTests {
     }
 
     @Test(
-        "Repeated forgetting keeps an item at one day, counts lapses only on scheduled reviews, and the ceiling falls to zero"
+        "Repeated forgetting keeps an item at one day, counts lapses only on scheduled reviews, and still allows practice"
     )
     func repeatedForgetting() throws {
         var sim = Sim()
@@ -74,33 +74,30 @@ struct ScenarioTests {
         #expect(state.intervalDays == 1)
         #expect(state.successfulScheduledStreak == 0)
         #expect(state.lapseCount >= 3)
-        #expect(dailyCeiling(events: sim.snapshot.events) == 0)
-        // With the ceiling at zero and nothing due soon, the user can't be pushed new words.
         #expect(!state.isEstablished)
         #expect(lapses > 0)
     }
 
-    @Test("No work available: not a failure, and an accurate reason is given")
+    @Test("No work available when all unlocked entries are met and nothing is due")
     func noWork() {
-        var sim = Sim()
+        var sim = Sim(catalog: makeCatalog(perBand: 5))
         sim.runSession(at: t0) { _ in .knewIt }
         let result = makeSession(
             snapshot: sim.snapshot, now: t0.addingTimeInterval(1800), calendar: utc, ids: sim.ids)
-        #expect(result == .noEligibleWork(.allowanceUsedToday))
+        #expect(result == .noEligibleWork(.allAvailableIntroduced(moreLocked: true)))
     }
 
-    @Test("No due items: a later session still introduces new words while allowance remains")
+    @Test("No due items: another session the same day still introduces five new words")
     func noDueItems() {
         var sim = Sim()
         let first = sim.runSession(at: t0) { _ in .knewIt }
         #expect(first.allSatisfy { $0.context == .new })
         #expect(dueEntryIDs(snapshot: sim.snapshot, now: t0.addingTimeInterval(1800)).isEmpty)
-        let nextDay = t0.addingTimeInterval(day)
-        #expect(dueEntryIDs(snapshot: sim.snapshot, now: nextDay).isEmpty)
-        let second = sim.runSession(at: nextDay) { _ in .knewIt }
+        let sameDay = t0.addingTimeInterval(1800)
+        let second = sim.runSession(at: sameDay) { _ in .knewIt }
         #expect(!second.isEmpty)
         #expect(second.allSatisfy { $0.context == .new })
-        #expect(second.count == LearningRules.baseDailyCeiling)
+        #expect(second.count == LearningRules.sessionNewItemLimit)
     }
 
     @Test("A learner who answers well reaches Established, which can then be lost and regained")
@@ -171,19 +168,28 @@ struct ScenarioTests {
     }
 
     @Test(
-        "Fourteen days of daily practice: never more than five new words a day, and each introduction is recorded once"
+        "Fourteen days of practice: at most five new words per session, multiple sessions in one day allowed, and each introduction is recorded once"
     )
     func fourteenDayHistory() {
-        var sim = Sim()
+        var sim = Sim(catalog: makeCatalog(perBand: 100))
         var introductions: [String] = []
         for dayOffset in 0..<14 {
             let start = t0.addingTimeInterval(TimeInterval(dayOffset) * day)
             let events = sim.runSession(at: start) { _ in .knewIt }
-            introductions += events.filter { $0.context == .new }.map(\.entryID)
+            let newInSession = events.filter { $0.context == .new }
+            #expect(newInSession.count <= LearningRules.sessionNewItemLimit)
+            introductions += newInSession.map(\.entryID)
+            // On day 0, run a second session to prove multiple sessions in one day introduce more items.
+            if dayOffset == 0 {
+                let extra = sim.runSession(at: start.addingTimeInterval(3600)) { _ in .knewIt }
+                let extraNew = extra.filter { $0.context == .new }
+                #expect(extraNew.count == LearningRules.sessionNewItemLimit)
+                introductions += extraNew.map(\.entryID)
+            }
         }
         let perDay = Dictionary(
             grouping: sim.snapshot.events.filter { $0.context == .new }, by: \.localDayKey)
-        #expect(perDay.values.allSatisfy { $0.count <= LearningRules.baseDailyCeiling })
+        #expect(perDay["2027-01-04"]?.count == 10)
         #expect(Set(introductions).count == introductions.count, "no word is introduced twice")
         #expect(sim.snapshot.states.count == introductions.count)
         // Reviews of earlier words must appear once their first intervals elapse.

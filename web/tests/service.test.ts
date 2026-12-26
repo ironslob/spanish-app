@@ -117,4 +117,39 @@ describe("LearningService", () => {
     expect(summary?.endedEarly).toBe(true);
     expect((await service.home()).introduced).toBe(1);
   });
+
+  it("completing a five-item session offers Practise more and starts another session the same day", async () => {
+    const { service } = makeService();
+    await service.chooseBeginner();
+    await service.startPractice();
+    for (let i = 0; i < 5; i += 1) {
+      const step = await service.currentStep();
+      if (step.kind !== "card") throw new Error("expected card");
+      await service.reveal(step.content.presentationID);
+      await service.submitRating(step.content.presentationID, "knewIt");
+    }
+    const done = await service.currentStep();
+    expect(done.kind).toBe("finished");
+    if (done.kind !== "finished") return;
+    expect(done.summary.uniqueItems).toBe(5);
+    expect(done.summary.newlyIntroduced).toBe(5);
+    expect(done.summary.canPractiseMore).toBe(true);
+
+    const home = await service.home();
+    expect(home.phase).toEqual({
+      kind: "ready",
+      eligibility: { kind: "eligible", dueCount: 0, newAvailable: 5 },
+    });
+
+    expect(await service.startPractice()).toEqual({ kind: "started" });
+    for (let i = 0; i < 5; i += 1) {
+      const step = await service.currentStep();
+      if (step.kind !== "card") throw new Error("expected card");
+      await service.reveal(step.content.presentationID);
+      await service.submitRating(step.content.presentationID, "knewIt");
+    }
+    const secondDone = await service.currentStep();
+    expect(secondDone.kind).toBe("finished");
+    expect((await service.home()).introduced).toBe(10);
+  });
 });

@@ -108,8 +108,6 @@ public enum NextCardResult: Sendable, Equatable {
 }
 
 public enum NoWorkReason: Sendable, Equatable {
-    /// Nothing is due and today's new-word allowance is used up (or lowered to zero).
-    case allowanceUsedToday
     /// No unseen entry exists in any unlocked band. `moreLocked` is true when harder content remains locked.
     case allAvailableIntroduced(moreLocked: Bool)
 }
@@ -125,7 +123,7 @@ public enum SessionEligibility: Sendable, Equatable {
 }
 
 public enum MakeSessionResult: Sendable, Equatable {
-    case session(SessionState, DailyAllowance)
+    case session(SessionState)
     case noEligibleWork(NoWorkReason)
 }
 

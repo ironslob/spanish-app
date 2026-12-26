@@ -222,9 +222,7 @@ export type NextCardResult =
   | { kind: "presentation"; presentation: Presentation; session: SessionState }
   | { kind: "sessionComplete"; session: SessionState };
 
-export type NoWorkReason =
-  | { kind: "allowanceUsedToday" }
-  | { kind: "allAvailableIntroduced"; moreLocked: boolean };
+export type NoWorkReason = { kind: "allAvailableIntroduced"; moreLocked: boolean };
 
 export type SessionEligibility =
   | { kind: "eligible"; dueCount: number; newAvailable: number }
@@ -235,7 +233,7 @@ export function isEligible(eligibility: SessionEligibility): boolean {
 }
 
 export type MakeSessionResult =
-  | { kind: "session"; session: SessionState; allowance: DailyAllowance }
+  | { kind: "session"; session: SessionState }
   | { kind: "noEligibleWork"; reason: NoWorkReason };
 
 export interface RatingTransition {

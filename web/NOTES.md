@@ -13,7 +13,7 @@ Personal browser companion for the iPhone vocabulary app. Vite, TypeScript, Inde
 Vocabulary is served from `content/vocabulary/` unchanged.
 
 ## Behaviour worth knowing
-- Learning rules, copy and session flow follow the Swift app, including calibration Don't know, 12-card quick check, daily new-word cap and Start over.
+- Learning rules, copy and session flow follow the Swift app, including calibration Don't know, 12-card quick check, up to five new items per session with unlimited daily sessions (ADR 0021) and Start over.
 - Progress stays in the browser's IndexedDB database `vocabulary-web`. Clearing site data deletes it. There is no iPhone sync.
 - A failed IndexedDB open shows an error and does not delete the database.
 - The development server binds to `127.0.0.1` only.
@@ -29,6 +29,8 @@ Vocabulary is served from `content/vocabulary/` unchanged.
 | 25 Dec 2026 | Browser pass of `scripts/run-web.sh` at `http://127.0.0.1:4173` | Chrome headless | PASS: onboarding, beginner session, reveal gating, reload persistence, Start over cancel/confirm, calibration Already know and Don't know, mobile 320 and 375 layouts |
 | 25 Dec 2026 | `scripts/test-web.sh` after Pages support | Linux, Node 22.24.0 | PASS: 21 tests, local build and Pages build with base `/spanish-app/` |
 | 25 Dec 2026 | Browser pass of the Pages build at `http://127.0.0.1:4180/spanish-app/` | Chrome headless | PASS: assets and vocabulary load under `/spanish-app/`, onboarding, attribution, practise and reveal |
+| 26 Dec 2026 | `scripts/check.sh` after ADR 0021 (unlimited daily practice) | Linux, Node 22.23.4 | core purity PASS; web tests (25/25) and both production builds PASS; Swift format, LearningCore tests, content validation and iOS build/tests NOT RUN (Swift and macOS not installed) |
+| 26 Dec 2026 | Browser pass of `scripts/run-web.sh` at `http://127.0.0.1:4173` | Chrome headless (Playwright) | PASS: Beginner onboarding, Session 1 (5 new items), Summary shows Practise more, Session 2 via Practise more (5 new distinct items), Done returns to Home with Introduced 10, Practise enabled, zero console/page errors |
 
 ## Not run
 - Safari, a physical phone browser, and a side-by-side comparison with a running iPhone build.

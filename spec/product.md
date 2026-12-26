@@ -1,6 +1,6 @@
 # Product specification
-Version 1.6 · 25 December 2026
-Amended from 1.5 by the owner: the web companion may be published on GitHub Pages, with CC BY-SA attribution ([ADR 0020](decisions/0020-github-pages-publication.md)). Amended from 1.4 by the owner: §2 and §3, to add a personal web companion that stays in line with the iPhone app ([ADR 0019](decisions/0019-web-companion.md)). Amended from 1.3 by the owner: §5, to add Start over, which clears stored progress and returns to the starting questions ([ADR 0018](decisions/0018-start-over-clears-progress.md)). Amended from 1.2 by the owner: §4, so the quick check ends after 12 cards and offers Don't know for a word that may never have been known ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.1 by the owner: §3, §7 and §9, to add fixed travel phrases ([ADR 0013](decisions/0013-phrases-class.md), [ADR 0014](decisions/0014-conjugated-chunks.md)). Amended from 1.0 by the owner: §1, §2, §7, §8 and §9, to focus the app on conversational Spanish for travel. See [ADR 0003](decisions/0003-content-composition-verbs-nouns.md), [ADR 0004](decisions/0004-product-focus-travel-conversation.md) and [ADR 0005](decisions/0005-frequency-source-and-selection-method.md).
+Version 1.7 · 26 December 2026
+Amended from 1.6 by the owner: §5 and §6, to remove the daily practice limit so learners can start unlimited sessions per day, with up to five new items per session ([ADR 0021](decisions/0021-unlimited-daily-practice.md)). Amended from 1.5 by the owner: the web companion may be published on GitHub Pages, with CC BY-SA attribution ([ADR 0020](decisions/0020-github-pages-publication.md)). Amended from 1.4 by the owner: §2 and §3, to add a personal web companion that stays in line with the iPhone app ([ADR 0019](decisions/0019-web-companion.md)). Amended from 1.3 by the owner: §5, to add Start over, which clears stored progress and returns to the starting questions ([ADR 0018](decisions/0018-start-over-clears-progress.md)). Amended from 1.2 by the owner: §4, so the quick check ends after 12 cards and offers Don't know for a word that may never have been known ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)). Amended from 1.1 by the owner: §3, §7 and §9, to add fixed travel phrases ([ADR 0013](decisions/0013-phrases-class.md), [ADR 0014](decisions/0014-conjugated-chunks.md)). Amended from 1.0 by the owner: §1, §2, §7, §8 and §9, to focus the app on conversational Spanish for travel. See [ADR 0003](decisions/0003-content-composition-verbs-nouns.md), [ADR 0004](decisions/0004-product-focus-travel-conversation.md) and [ADR 0005](decisions/0005-frequency-source-and-selection-method.md).
 
 ## 1. Purpose
 Help an English-speaking learner build the conversational Spanish vocabulary needed for travel, while maintaining recall of previously introduced words. The app selects what to practise next, combining due reviews with a small number of new items.
@@ -41,7 +41,7 @@ Ask once: “How much Spanish do you know?” with Beginner and Know some Spanis
 ### Home
 Show Practise, due item count, Introduced count and Established count. Established has the precise operational definition in architecture.md; do not label it “mastered”.
 Use neutral empty-state copy: “Nothing due. Come back later or learn a few new words.”
-Practise is available whenever due items or an allowed new item exist.
+Practise is available whenever due items or unseen items in unlocked bands exist.
 Start over is available from Home. It asks for confirmation, then deletes all saved progress, including any session in progress, and returns to the starting questions. Cancelling keeps progress unchanged.
 
 ### Flashcard
@@ -60,10 +60,9 @@ Normal session target is 20 rated presentations, including repeats. Sessions may
 ## 6. Learning behaviour
 - All schedules operate per vocabulary sense, not per spelling.
 - Forgotten items can return later in the session, with at least three other rated presentations between appearances. Never immediately repeat the same card.
-- New words are capped at five per local calendar day, including all sessions; calibration is exempt.
-- Adaptive restrictions can lower that cap. Rules are specified in architecture.md.
-- Reaching a daily cap does not prevent due reviews.
-- A backlog should pause new cards, without forcing a long session.
+- Each practice session introduces up to five new items; there is no daily limit on sessions or new items. Calibration is exempt ([ADR 0021](decisions/0021-unlimited-daily-practice.md)).
+- A backlog should pause new cards in that session, without forcing a long session.
+- When nothing is due and every item in unlocked bands has been introduced, wait until reviews are due; do not review items ahead of schedule.
 - Knowing a word once never removes it from future review.
 - Words introduced at easier levels continue to be reviewed after the selection band increases.
 - Within a band, select by curated usefulness rank, then stable ID.

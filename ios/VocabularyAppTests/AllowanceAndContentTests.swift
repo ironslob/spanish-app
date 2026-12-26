@@ -22,23 +22,24 @@ final class AllowanceAndContentTests: XCTestCase {
 
     // MARK: M2-T08 allowance and calendar
 
-    func testThreeSessionsInOneDayNeverExceedTheCeiling() async throws {
+    func testThreeSessionsInOneDayIntroduceFiveNewItemsPerSession() async throws {
         let harness = try await makeHarness()
         for _ in 0..<3 {
-            if case .started = try await harness.service.startPractice() {
-                try await rateAll(harness)
-            }
+            let started = try await harness.service.startPractice()
+            XCTAssertEqual(started, .started)
+            try await rateAll(harness)
             harness.clock.advance(3_600)
         }
         let snapshot = try await harness.snapshot()
         let introduced = snapshot.allowances["2027-01-04"]?.introducedEntryIDs ?? []
-        XCTAssertEqual(introduced.count, 5, "the base cap of five holds across sessions in one day")
+        XCTAssertEqual(introduced.count, 15, "three sessions in one day introduce five new items each")
         let newEvents = snapshot.events.filter { $0.context == .new }
-        XCTAssertEqual(Set(newEvents.map(\.entryID)).count, newEvents.count, "no word is introduced twice")
-        XCTAssertEqual(snapshot.states.count, 5)
+        XCTAssertEqual(newEvents.count, 15)
+        XCTAssertEqual(Set(newEvents.map(\.entryID)).count, 15, "no word is introduced twice")
+        XCTAssertEqual(snapshot.states.count, 15)
     }
 
-    func testSessionCrossingMidnightUsesTheNewDaysAllowance() async throws {
+    func testSessionCrossingMidnightStopsAtFiveAndRecordsEachLocalDay() async throws {
         let clock = TestClock(at("2027-01-04T23:57:00Z"))
         let harness = try await makeHarness(clock: clock)
         try await harness.service.startPractice()
@@ -51,10 +52,17 @@ final class AllowanceAndContentTests: XCTestCase {
         let snapshot = try await harness.snapshot()
         let dayOne = Set(snapshot.allowances["2027-01-04"]?.introducedEntryIDs ?? [])
         let dayTwo = Set(snapshot.allowances["2027-01-05"]?.introducedEntryIDs ?? [])
-        XCTAssertEqual(dayOne.count, 3, "23:57, 23:58 and 23:59 use the first day")
-        XCTAssertEqual(dayTwo.count, 3, "00:00 onwards uses the new day's own allowance")
+        XCTAssertEqual(dayOne.count, 3, "23:57, 23:58 and 23:59 record on the first day")
+        XCTAssertEqual(dayTwo.count, 2, "00:00 and 00:01 record on the new day, stopping at five per session")
         XCTAssertTrue(dayOne.isDisjoint(with: dayTwo))
-        XCTAssertEqual(snapshot.events.filter { $0.localDayKey == "2027-01-05" }.count, 3)
+        XCTAssertEqual(snapshot.events.filter { $0.localDayKey == "2027-01-05" }.count, 2)
+
+        // Starting another session right after midnight introduces another five items.
+        let started = try await harness.service.startPractice()
+        XCTAssertEqual(started, .started)
+        try await rateAll(harness)
+        let afterSecond = try await harness.snapshot()
+        XCTAssertEqual(afterSecond.states.count, 10)
     }
 
     func testChangingTheTimeZoneMovesNoDueDateAndKeepsStoredDayKeys() async throws {

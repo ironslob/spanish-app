@@ -39,15 +39,17 @@ struct ProgressCounterTests {
                 == .eligible(dueCount: 0, newAvailable: 5))
     }
 
-    @Test("Nothing due and allowance used: today's practice is complete")
-    func allowanceUsed() {
+    @Test("Nothing due with prior daily records still allows a new session while unseen items remain")
+    func priorDailyRecordsStillEligible() {
         var snapshot = LearningSnapshot(
             catalog: makeCatalog(), settings: LearnerSettings(onboardingComplete: true))
         snapshot.allowances["2027-01-04"] = DailyAllowance(
             localDayKey: "2027-01-04", timezoneIdentifier: "UTC", allowanceCeiling: 5,
             introducedEntryIDs: ["e1-01", "e1-02", "e1-03", "e1-04", "e1-05"]
         )
-        #expect(evaluateEligibility(snapshot: snapshot, now: t0, calendar: utc) == .none(.allowanceUsedToday))
+        #expect(
+            evaluateEligibility(snapshot: snapshot, now: t0, calendar: utc)
+                == .eligible(dueCount: 0, newAvailable: 5))
     }
 
     @Test("All available words introduced: accurate message, with locked content flagged")
