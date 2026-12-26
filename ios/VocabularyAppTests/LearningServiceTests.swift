@@ -202,7 +202,7 @@ final class LearningServiceTests: XCTestCase {
         XCTAssertEqual(finished?.uniqueItems, 5)
         XCTAssertEqual(finished?.newlyIntroduced, 5)
         XCTAssertEqual(finished?.ratingCounts[.knewIt], 5)
-        XCTAssertEqual(finished?.canPractiseMore, false)
+        XCTAssertEqual(finished?.canPractiseMore, true)
     }
 
     // MARK: Home states
@@ -227,16 +227,25 @@ final class LearningServiceTests: XCTestCase {
         }
         _ = try await harness.service.currentStep()
         home = try await harness.service.home()
-        XCTAssertEqual(home.phase, .ready(.none(.allowanceUsedToday)))
+        XCTAssertEqual(home.phase, .ready(.eligible(dueCount: 0, newAvailable: 5)))
         XCTAssertEqual(home.introduced, 5)
         XCTAssertEqual(home.due, 0)
 
-        let none = try await harness.service.startPractice()
-        XCTAssertEqual(none, .noEligibleWork(.allowanceUsedToday))
+        let second = try await harness.service.startPractice()
+        XCTAssertEqual(second, .started)
+        for _ in 0..<5 {
+            try await harness.rateCurrent(.knewIt)
+            harness.clock.advance(5)
+        }
+        _ = try await harness.service.currentStep()
+        home = try await harness.service.home()
+        XCTAssertEqual(home.introduced, 10)
+        XCTAssertEqual(home.phase, .ready(.eligible(dueCount: 0, newAvailable: 5)))
+
         harness.clock.advance(3 * 86_400 + 60)
         home = try await harness.service.home()
-        XCTAssertEqual(home.due, 5)
-        XCTAssertEqual(home.phase, .ready(.eligible(dueCount: 5, newAvailable: 5)))
+        XCTAssertEqual(home.due, 10)
+        XCTAssertEqual(home.phase, .ready(.eligible(dueCount: 10, newAvailable: 5)))
     }
 
     // MARK: Onboarding and calibration

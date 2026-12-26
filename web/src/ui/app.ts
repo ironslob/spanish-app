@@ -134,15 +134,6 @@ export function mountApp(root: HTMLElement, service: LearningService, excludedEn
         );
       }
       box.append(practiseButton(true));
-    } else if (eligibility.reason.kind === "allowanceUsedToday") {
-      box.append(
-        text(
-          "p",
-          "Today's practice is complete. Reviews will appear here when they are due.",
-          "home.practiceComplete",
-        ),
-      );
-      box.append(practiseButton(false));
     } else {
       box.append(
         text(

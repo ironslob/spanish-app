@@ -9,13 +9,14 @@ Pure Swift (Foundation only): contracts, scheduler v1, queue, allowance, progres
 | `Content.swift`, `ContentValidation.swift` | entry and manifest contracts, validator, loader |
 | `State.swift`, `Session.swift` | persisted value types |
 | `Scheduler.swift` | `schedule(entryID:state:rating:context:now:)` |
-| `Allowance.swift`, `Queue.swift`, `Transition.swift` | daily ceiling, session creation, `nextCard`, `proposeRating` |
+| `Allowance.swift`, `Queue.swift`, `Transition.swift` | per-session new-item allowance, session creation, `nextCard`, `proposeRating` |
 | `Progress.swift` | counters, band evidence and promotion, calibration result |
 | `ValidateContentCLI/` | the `validate-content` executable |
 
 ## Behaviour worth knowing
 - Retry presentations change no interval, due date, streak or lapse count (ADR 0007). `Already know` is accepted only in the calibration context (ADR 0001).
 - A calibration Forgot (Don't know in the app) schedules one day and does not request a retry. A calibration session ends after the 12 sample cards, and `nextCard` ignores leftover retry requests from an earlier build (ADR 0017).
+- There is no daily cap on practice sessions or new items, and no adaptive 0/2/5 daily ceiling. Each non-backlogged practice session introduces up to `LearningRules.sessionNewItemLimit = 5` distinct new items (counted from committed `new` events in that session); unlimited sessions may be started in one day (ADR 0021). `DailyAllowance` is kept for `SchemaV1` compatibility and logs per-day `introducedEntryIDs` without enforcing a cap.
 - Session completion is decided by `nextCard`, not by `proposeRating`. The app persists the completed session in a second write; a crash between the two is safe because resuming runs `nextCard` again.
 - `evaluateBandProgress` is called at session start. `bandEvidence` exposes the evidence even when promotion doesn't apply.
 - Percent thresholds use integer arithmetic.
@@ -55,3 +56,9 @@ Pure Swift (Foundation only): contracts, scheduler v1, queue, allowance, progres
 - Added scenarios: no due items still introduces new words; exhausted active band falls back without unlocking a higher band.
 - `scripts/check-core-purity.sh` PASS; `scripts/test-core.sh` PASS: 106 tests in 14 suites, three scenario runs PASS; `scripts/validate-content.sh --profile prototype` PASS on 720 entries; release profile FAIL on 720 unapproved entries, as expected.
 - iOS integration and UI tests: NOT RUN (Linux is not evidence that the app builds).
+
+## Evidence: unlimited daily practice (26 Dec 2026, Linux)
+- Removed daily new-word cap, adaptive 0/2/5 ceiling and `NoWorkReason.allowanceUsedToday`; added per-session `sessionNewItemLimit = 5` with unlimited daily sessions (ADR 0021).
+- `scripts/check-core-purity.sh`: PASS.
+- `scripts/format.sh --check`, `scripts/test-core.sh`, `scripts/validate-content.sh`: NOT RUN (`swift` and `swift-format` are not installed on this Linux host).
+- iOS build, integration and UI tests: NOT RUN (Linux host).

@@ -1,5 +1,4 @@
 import { LearningRules, SchedulerV1 } from "./constants";
-import { allowanceView } from "./allowance";
 import { SessionTransitionError } from "./errors";
 import { schedule } from "./scheduler";
 import type { LocalCalendar } from "./time";
@@ -80,14 +79,14 @@ export function proposeRating(
 
   let allowance: DailyAllowance | undefined;
   if (context === "new") {
-    const view = allowanceView(snapshot, now, calendar, false);
-    const stored = snapshot.allowances[view.dayKey];
+    const dayKey = calendar.dayKey(now);
+    const stored = snapshot.allowances[dayKey];
     const record: DailyAllowance = stored
       ? structuredClone(stored)
       : {
-          localDayKey: view.dayKey,
+          localDayKey: dayKey,
           timezoneIdentifier: calendar.timeZoneIdentifier,
-          allowanceCeiling: view.ceiling,
+          allowanceCeiling: 0,
           introducedEntryIDs: [],
         };
     if (!record.introducedEntryIDs.includes(entryID)) record.introducedEntryIDs.push(entryID);

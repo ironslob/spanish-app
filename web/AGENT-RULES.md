@@ -26,7 +26,7 @@ Match [ios/AGENT-RULES.md](../ios/AGENT-RULES.md) §4 and §5: British English, 
 
 ## 5. Testing
 - `scripts/test-web.sh` runs the web unit tests and a production build.
-- Keep the required scheduling cases, calibration rules, daily cap, backlog rule, duplicate-rating and Start over paths covered.
+- Keep the required scheduling cases, calibration rules, per-session new-item limit, unlimited daily sessions, backlog rule, duplicate-rating and Start over paths covered.
 - Linux web tests are evidence for the web companion only. They are never evidence that the iOS app builds.
 
 ## 6. Notes

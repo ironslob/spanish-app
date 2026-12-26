@@ -66,9 +66,9 @@
                     )
                 }
                 try await store.seed(states: states, allowances: [], settings: onboarded)
-            case "allowanceUsed":
-                // Nothing due and today's five new words already introduced.
-                let entries = Array(catalog.activeEntries.filter { $0.band == 1 }.prefix(5))
+            case "allIntroduced":
+                // Every active entry in band 1 already introduced and not due yet; band 2 remains locked.
+                let entries = catalog.activeEntries.filter { $0.band == 1 }
                 let states = entries.map {
                     LearningState(
                         entryID: $0.id, introducedAt: now, lastReviewedAt: now,
@@ -77,11 +77,7 @@
                         schedulerVersion: 1
                     )
                 }
-                let allowance = DailyAllowance(
-                    localDayKey: calendar.dayKey(for: now), timezoneIdentifier: calendar.timeZoneIdentifier,
-                    allowanceCeiling: 5, introducedEntryIDs: entries.map(\.id)
-                )
-                try await store.seed(states: states, allowances: [allowance], settings: onboarded)
+                try await store.seed(states: states, allowances: [], settings: onboarded)
             default:
                 throw FixtureError.unknown(name)
             }

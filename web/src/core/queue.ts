@@ -1,9 +1,8 @@
 import { LearningRules } from "./constants";
-import { allowanceView } from "./allowance";
+import { remainingSessionNewItemAllowance } from "./allowance";
 import { SessionTransitionError } from "./errors";
 import type { LocalCalendar } from "./time";
 import type {
-  DailyAllowance,
   IDGenerating,
   Instant,
   LearningSnapshot,
@@ -18,7 +17,6 @@ import type {
 import {
   cloneSession,
   instantMs,
-  isBacklogged,
   newSession,
   orderedCalibrationIDs,
 } from "./types";
@@ -71,6 +69,17 @@ export function selectNewEntry(
   return undefined;
 }
 
+function unseenCount(snapshot: LearningSnapshot): number {
+  const active = snapshot.settings.activeBand;
+  let count = 0;
+  for (const entry of snapshot.catalog.activeEntries) {
+    if (entry.band <= active && snapshot.states[entry.id] === undefined) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
 function lockedContentRemains(snapshot: LearningSnapshot): boolean {
   return snapshot.catalog.activeEntries.some(
     (entry) => entry.band > snapshot.settings.activeBand && snapshot.states[entry.id] === undefined,
@@ -80,21 +89,19 @@ function lockedContentRemains(snapshot: LearningSnapshot): boolean {
 export function evaluateEligibility(
   snapshot: LearningSnapshot,
   now: Instant,
-  calendar: LocalCalendar,
+  _calendar: LocalCalendar,
 ): SessionEligibility {
   const due = dueEntryIDs(snapshot, now);
-  const allowance = allowanceView(snapshot, now, calendar, true);
   const backlogged = due.length > LearningRules.backlogThreshold;
-  const remaining = backlogged ? 0 : allowance.remaining;
-  const hasCandidate = selectNewEntry(snapshot, new Set()) !== undefined;
-  const newAvailable = hasCandidate ? remaining : 0;
+  const unseen = unseenCount(snapshot);
+  const newAvailable = backlogged ? 0 : Math.min(LearningRules.sessionNewItemLimit, unseen);
   if (due.length > 0 || newAvailable > 0) {
     return { kind: "eligible", dueCount: due.length, newAvailable };
   }
-  if (!hasCandidate) {
-    return { kind: "none", reason: { kind: "allAvailableIntroduced", moreLocked: lockedContentRemains(snapshot) } };
-  }
-  return { kind: "none", reason: { kind: "allowanceUsedToday" } };
+  return {
+    kind: "none",
+    reason: { kind: "allAvailableIntroduced", moreLocked: lockedContentRemains(snapshot) },
+  };
 }
 
 export function makeSession(
@@ -106,13 +113,6 @@ export function makeSession(
   const eligibility = evaluateEligibility(snapshot, now, calendar);
   if (eligibility.kind === "none") return { kind: "noEligibleWork", reason: eligibility.reason };
   const due = dueEntryIDs(snapshot, now);
-  const allowance = allowanceView(snapshot, now, calendar, true);
-  const record: DailyAllowance = {
-    localDayKey: allowance.dayKey,
-    timezoneIdentifier: calendar.timeZoneIdentifier,
-    allowanceCeiling: allowance.ceiling,
-    introducedEntryIDs: snapshot.allowances[allowance.dayKey]?.introducedEntryIDs ?? [],
-  };
   const session = newSession(
     ids.newID(),
     "practice",
@@ -120,7 +120,7 @@ export function makeSession(
     LearningRules.sessionPresentationLimit,
     due,
   );
-  return { kind: "session", session, allowance: record };
+  return { kind: "session", session };
 }
 
 export function makeCalibrationSession(
@@ -189,12 +189,9 @@ export function nextCard(
   });
   if (nextDue) return present(session, nextDue, "scheduled", ids);
 
-  if (!isBacklogged(session)) {
-    const allowance = allowanceView(snapshot, now, calendar, false);
-    if (allowance.remaining > 0) {
-      const entry = selectNewEntry(snapshot, presented);
-      if (entry) return present(session, entry.id, "new", ids);
-    }
+  if (remainingSessionNewItemAllowance(session, snapshot) > 0) {
+    const entry = selectNewEntry(snapshot, presented);
+    if (entry) return present(session, entry.id, "new", ids);
   }
 
   return { kind: "sessionComplete", session: complete(session, now) };

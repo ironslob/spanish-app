@@ -13,7 +13,7 @@ App target `VocabularyApp` (SwiftUI, SwiftData, iOS 17.0 minimum), integration t
 Vocabulary JSON is bundled from `../content/vocabulary` unchanged.
 
 ## Decisions
-ADRs 0006 (XcodeGen), 0009 (persistence), 0010 (test hooks), 0011 (Home states, calibration), 0012 (simulator pin), 0017 (calibration Don't know, no retries), 0018 (Start over).
+ADRs 0006 (XcodeGen), 0009 (persistence), 0010 (test hooks), 0011 (Home states, calibration), 0012 (simulator pin), 0017 (calibration Don't know, no retries), 0018 (Start over), 0021 (unlimited daily practice, up to five new items per session).
 
 ## Behaviour worth knowing
 - `LearningService` is an actor and so is the store; duplicate submissions for one presentation produce one event.
@@ -61,3 +61,7 @@ Environment for all rows: macOS 27.2, Xcode 27.2 (27B52), Swift 6.4.2, simulator
 - Summary and exhausted-Home copy now say "items", because a card may be a phrase.
 - Content-merge tests reload a second JSON fixture. Skip-calibration rates five cards. Calibration integration tests cover starting bands 1 and 2 as well as band 3.
 - iOS build, integration tests and UI tests for these changes: NOT RUN on the Linux alignment host. Previous Mac evidence above still stands for the earlier build.
+
+## Evidence: unlimited daily practice (26 Dec 2026)
+- Retired Home's "Today's practice is complete" state (`allowanceUsedToday`), updated `LearningService.startPractice` for `MakeSessionResult.session(SessionState)`, replaced the `allowanceUsed` UI-test fixture with `allIntroduced`, and updated integration and UI tests for back-to-back sessions on the same day (ADR 0021). `SchemaV1` (`DailyAllowanceRecord`) is unchanged.
+- iOS build, integration tests and UI tests: NOT RUN (Linux host; needs macOS, XcodeGen and simulator).

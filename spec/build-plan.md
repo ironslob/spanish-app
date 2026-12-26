@@ -61,12 +61,11 @@ Settled decisions are not reopened. Each item below is either a sequencing confl
 
 ### 3.1 Contradictions and sequencing conflicts (resolved here)
 1. **Scheduler sequencing.** Milestone 1 must save a rating with a resulting interval and due date (the ReviewEvent contract requires `resultingIntervalDays` and `resultingDueAt`), but "Implement scheduler v1" is a Milestone 2 task. Resolution: M1 implements the pure `schedule()` function for the first-rated and scheduled-review contexts, as `schedulerVersion = 1` with no throwaway placeholder. It also enforces the base cap of 5 new words per local day, so that development data never violates a product rule. M2 completes scheduler v1: same-session retry handling, the 180-day interval cap, adaptive ceilings, the backlog rule, accurate counters and the full required-case table. A Forgot rating in M1 records the retry request in the session, but M1 doesn't present retries yet (noted in `packages/LearningCore/NOTES.md`). ADR planned (section 7).
-2. **Home empty state versus "today's practice is complete".** Product §5 gives the copy "Nothing due. Come back later or learn a few new words." Architecture §5 requires explaining that today's practice is complete when nothing is due and the allowance is 0, and product §3 requires accurately showing that all content is finished. Resolution: three distinct Home states.
-   - Nothing due, new word allowed: the specified copy verbatim, with Practise enabled.
-   - Nothing due and remaining new-word allowance 0 for today: a neutral message that today's practice is complete, with Practise disabled.
-   - Nothing due and no unseen, non-retired entries in any unlocked band: an accurate message that all available words have been introduced and due reviews will continue to appear, with Practise disabled until something is due.
+2. **Home empty state versus "today's practice is complete".** Product §5 gives the copy "Nothing due. Come back later or learn a few new words." Originally an intermediate state disabled Practise when a daily allowance hit zero; [ADR 0021](decisions/0021-unlimited-daily-practice.md) removed the daily cap and retired that state. Home now has two ready empty-queue states:
+   - Nothing due, unseen entries remain in unlocked bands: the specified copy verbatim, with Practise enabled.
+   - Nothing due and no unseen, non-retired entries in any unlocked band: an accurate message that all available items have been met and due reviews will continue to appear, with Practise disabled until something is due.
 
-   No streak, guilt or overdue wording. ADR planned.
+   No streak, guilt or overdue wording. ADR 0011, amended by ADR 0021.
 3. **Retries during calibration.** Product §4 describes 12 calibration cards. An earlier resolution followed architecture §4 and allowed same-session retries after a calibration Forgot. After device use, the owner replaced that rule ([ADR 0017](decisions/0017-calibration-dont-know-no-retries.md)): a calibration miss is Don't know, stored as Forgot, schedules one day, and does not retry. The session ends when all 12 sample cards have a first rating. The counter shows "n of 12".
 4. **"Already know" and reveal gating** (decided; [ADR 0001](decisions/0001-calibration-already-know.md)). "Already know" appears only on calibration cards, before reveal, as an alternative to Show answer. It is stored as its own rating value (`alreadyKnow`), schedules exactly like Knew it, and counts as Knew it for the starting-band thresholds. The rule "rating only after reveal" (M1 acceptance) applies to the three ratings shown after reveal, and is unaffected. On a calibration card those ratings are Don't know, Struggled and Knew it (ADR 0017). Selecting Already know never exposes the answer.
 
@@ -468,6 +467,10 @@ Number ADRs sequentially in `spec/decisions/` when written; the IDs below are pr
 | 0015 | Allowance across midnight and timezone changes | M2-T08 |
 | 0011 | Calibration session length, retries and counter (recorded with Home states; retries replaced by 0017) | M3-T02 |
 | 0017 | Calibration Don't know, and no same-session retries | 24 Dec 2026, after device use |
+| 0018 | Start over clears stored progress | 24 Dec 2026, owner request |
+| 0019 | Personal web companion kept in line with the Swift app | 25 Dec 2026, owner request |
+| 0020 | Publish the web companion on GitHub Pages under CC BY-SA 4.0 | 25 Dec 2026, owner request |
+| 0021 | Unlimited daily practice, up to five new items per session | 26 Dec 2026, owner decision |
 | 0016 | Band evaluation timing, baseline ordering, and content update policy | M3-T05, M3-T07 |
 | — | CI runner and toolchain pinning | M4-T05 |
 | — | Signing and release workflow | M4-T06 |

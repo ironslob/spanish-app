@@ -122,7 +122,7 @@ public struct ReviewEvent: Codable, Sendable, Equatable, Identifiable {
     }
 }
 
-/// Per local day: the performance ceiling (only ever lowered within a day) and distinct entries introduced.
+/// Per-day introduction log retained for SchemaV1 compatibility; no daily cap is enforced (ADR 0021).
 public struct DailyAllowance: Codable, Sendable, Equatable {
     public var localDayKey: String
     public var timezoneIdentifier: String

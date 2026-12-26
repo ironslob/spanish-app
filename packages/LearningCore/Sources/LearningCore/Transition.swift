@@ -79,16 +79,17 @@ public func proposeRating(
         )
     }
 
-    // Only a rated `new` presentation consumes allowance. Calibration and unrated exposures never do.
+    // Only a rated `new` presentation is logged on the day's record (SchemaV1 compatibility; no daily cap).
+    // Calibration and unrated exposures never are.
     var allowance: DailyAllowance?
     if context == .new {
-        let view = allowanceView(snapshot: snapshot, now: now, calendar: calendar, atSessionStart: false)
+        let dayKey = calendar.dayKey(for: now)
         var record =
-            snapshot.allowances[view.dayKey]
+            snapshot.allowances[dayKey]
             ?? DailyAllowance(
-                localDayKey: view.dayKey,
+                localDayKey: dayKey,
                 timezoneIdentifier: calendar.timeZoneIdentifier,
-                allowanceCeiling: view.ceiling
+                allowanceCeiling: 0
             )
         if !record.introducedEntryIDs.contains(entryID) { record.introducedEntryIDs.append(entryID) }
         allowance = record

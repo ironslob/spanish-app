@@ -51,6 +51,14 @@ func selectNewEntry(snapshot: LearningSnapshot, excluding presented: Set<String>
     return nil
 }
 
+/// Count of unseen, active entries in unlocked bands (`1...activeBand`).
+private func unseenCount(snapshot: LearningSnapshot) -> Int {
+    let active = snapshot.settings.activeBand
+    return snapshot.catalog.activeEntries.reduce(0) { count, entry in
+        count + (entry.band <= active && snapshot.states[entry.id] == nil ? 1 : 0)
+    }
+}
+
 /// True when a harder, still-locked band has unseen active content.
 private func lockedContentRemains(snapshot: LearningSnapshot) -> Bool {
     snapshot.catalog.activeEntries.contains {
@@ -67,25 +75,19 @@ public func evaluateEligibility(
     calendar: LocalCalendar
 ) -> SessionEligibility {
     let due = dueEntryIDs(snapshot: snapshot, now: now)
-    let allowance = allowanceView(snapshot: snapshot, now: now, calendar: calendar, atSessionStart: true)
     let backlogged = due.count > LearningRules.backlogThreshold
-    let remaining = backlogged ? 0 : allowance.remaining
-    let hasCandidate = selectNewEntry(snapshot: snapshot, excluding: []) != nil
-    let newAvailable = hasCandidate ? remaining : 0
+    let unseen = unseenCount(snapshot: snapshot)
+    let newAvailable = backlogged ? 0 : min(LearningRules.sessionNewItemLimit, unseen)
 
     if !due.isEmpty || newAvailable > 0 {
         return .eligible(dueCount: due.count, newAvailable: newAvailable)
     }
-    if !hasCandidate {
-        return .none(.allAvailableIntroduced(moreLocked: lockedContentRemains(snapshot: snapshot)))
-    }
-    return .none(.allowanceUsedToday)
+    return .none(.allAvailableIntroduced(moreLocked: lockedContentRemains(snapshot: snapshot)))
 }
 
 // MARK: - Session creation
 
 /// Creates a practice session from a snapshot of the due queue, or reports that there is no work.
-/// Returns the daily allowance record to persist (the stored ceiling can only fall within a day).
 public func makeSession(
     snapshot: LearningSnapshot,
     now: Date,
@@ -97,13 +99,6 @@ public func makeSession(
         return .noEligibleWork(reason)
     case .eligible:
         let due = dueEntryIDs(snapshot: snapshot, now: now)
-        let allowance = allowanceView(snapshot: snapshot, now: now, calendar: calendar, atSessionStart: true)
-        let record = DailyAllowance(
-            localDayKey: allowance.dayKey,
-            timezoneIdentifier: calendar.timeZoneIdentifier,
-            allowanceCeiling: allowance.ceiling,
-            introducedEntryIDs: snapshot.allowances[allowance.dayKey]?.introducedEntryIDs ?? []
-        )
         let session = SessionState(
             id: ids.newID(),
             kind: .practice,
@@ -111,7 +106,7 @@ public func makeSession(
             presentationLimit: LearningRules.sessionPresentationLimit,
             pendingEntryIDs: due
         )
-        return .session(session, record)
+        return .session(session)
     }
 }
 
@@ -206,14 +201,11 @@ public func nextCard(
         return present(session, entryID: next, context: .scheduled, ids: ids)
     }
 
-    // 3. An unseen item, if allowance remains. A backlog at session start means no new items this session.
-    if !session.isBacklogged {
-        let allowance = allowanceView(snapshot: snapshot, now: now, calendar: calendar, atSessionStart: false)
-        if allowance.remaining > 0,
-            let entry = selectNewEntry(snapshot: snapshot, excluding: presented)
-        {
-            return present(session, entryID: entry.id, context: .new, ids: ids)
-        }
+    // 3. An unseen item, if session new-item allowance remains. A backlog at session start pauses new items.
+    if remainingSessionNewItemAllowance(session: session, snapshot: snapshot) > 0,
+        let entry = selectNewEntry(snapshot: snapshot, excluding: presented)
+    {
+        return present(session, entryID: entry.id, context: .new, ids: ids)
     }
 
     // 4. Otherwise finish. Unresolved retries stay due on their already scheduled date.

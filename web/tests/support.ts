@@ -125,7 +125,6 @@ export class Sim {
       this.session = undefined;
       return false;
     }
-    this.snapshot.allowances[result.allowance.localDayKey] = result.allowance;
     this.session = result.session;
     return true;
   }

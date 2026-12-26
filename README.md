@@ -62,7 +62,7 @@ iPhone progress is stored on the device in `Application Support/<bundle id>/lear
 - The web companion does not share progress with the iPhone app.
 
 ## Specification pack
-Version 1.0 of the pack, with product.md now at 1.6 after the owner narrowed the app to conversational Spanish for travel, added fixed travel phrases, changed the quick check to end after 12 cards with a Don't know rating, added Start over, added a personal web companion, and allowed that companion to be published on GitHub Pages (ADRs 0003 to 0005, 0013, 0014 and 0017 to 0020). Architecture.md is at 1.4 to match.
+Version 1.0 of the pack, with product.md now at 1.7 after the owner narrowed the app to conversational Spanish for travel, added fixed travel phrases, changed the quick check to end after 12 cards with a Don't know rating, added Start over, added a personal web companion, allowed that companion to be published on GitHub Pages, and removed the daily practice limit in favour of up to five new items per session with unlimited sessions per day (ADRs 0003 to 0005, 0013, 0014 and 0017 to 0021). Architecture.md is at 1.5 to match.
 1. spec/product.md: behaviour and scope
 2. spec/architecture.md: components, contracts, data and scheduling
 3. spec/implementation.md: milestones, tests and acceptance

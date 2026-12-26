@@ -9,7 +9,7 @@ Scope: everything under `/packages/LearningCore/`, which covers the pure learnin
 - Public types are value types that are `Sendable`, `Codable` and `Equatable`. Errors are typed enums with readable descriptions (`ContentError`, `SessionTransitionError`).
 
 ## 2. Contract
-- Implement the internal API in architecture §3: `schedule`, `makeSession`, `nextCard`, the pure part of `submitRating` (`proposeRating` → `RatingTransition`), `calculateProgress` and `evaluateBandProgress`, plus `evaluateCalibration` and `dailyCeiling`. The signatures are in [build-plan §4.5](../../spec/build-plan.md#45-learningcore-contract-surface-defined-in-m1-t03).
+- Implement the internal API in architecture §3: `schedule`, `makeSession`, `nextCard`, the pure part of `submitRating` (`proposeRating` → `RatingTransition`), `calculateProgress` and `evaluateBandProgress`, plus `evaluateCalibration` and the per-session new-item allowance helpers (`newItemsIntroducedInSession`, `remainingSessionNewItemAllowance`, ADR 0021). The signatures are in [build-plan §4.5](../../spec/build-plan.md#45-learningcore-contract-surface-defined-in-m1-t03).
 - Functions return proposed changes; the app commits them atomically. Nothing here persists anything.
 - Missing `LearningState` means unseen. Established is always derived (`intervalDays >= 21 && successfulScheduledStreak >= 3`). `establishedAt` records the first time the condition held and is never cleared.
 - IDs are opaque strings or UUIDs. Never use a displayed Spanish term as an identifier.
@@ -34,11 +34,10 @@ Scope: everything under `/packages/LearningCore/`, which covers the pure learnin
   - Snapshot the due items (`dueAt <= now`) at session start, ordered by `dueAt` then `entryID`. Limit: 20 rated presentations, including repeats. A calibration session is the 12 sample cards and does not present retries.
   - Selection order: an eligible retry (oldest request first), then the next due item not yet rated this session, then an unseen item if allowance remains; otherwise finish. Never wait for retry eligibility. Never present the same card twice in a row. Calibration skips the retry step.
   - A retry becomes eligible after 3 other ratings since that item's last appearance. Re-check eligibility and retirement before presenting a queued item.
-- **Allowance:**
-  - Base ceiling of 5 per local day. The performance ceiling uses the latest 20 `new` and `scheduled` events (retries and calibration excluded): fewer than 10 → 5; below 0.60 → 0; from 0.60 up to 0.80 → 2; 0.80 and above → 5.
-  - Compare ratios with integer arithmetic. Within a day, the stored ceiling only falls.
+- **Per-session new-item limit (ADR 0021):**
+  - Up to 5 distinct unseen entries introduced per practice session, counted from committed `new`-context events in that session. There is no daily cap on sessions or new items, and no adaptive recall ceiling.
   - More than 20 due at session start → no new items this session.
-  - Remaining = `max(0, ceiling − distinct introduced today)`. Calibration and unrated exposures don't consume allowance.
+  - Remaining = `0` when backlogged, otherwise `max(0, 5 − distinct new items committed in this session)`. Calibration, same-session retries and unrated exposures do not count.
 - **New-item selection:** within a band, by usefulness rank then `entryID`. With `activeBand > 1`, every fifth new introduction (ordinal after calibration) comes from the lowest lower band that still has unseen entries. If the chosen band is exhausted, use the lowest unlocked band. Never unlock a band because content is missing, and never select retired entries.
 - **Calibration result:**
   - Band 3 if ≥ 3/4 Knew it (Already know counts) in both band 1 and band 2.

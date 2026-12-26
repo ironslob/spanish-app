@@ -22,13 +22,7 @@ public enum LearningRules {
     public static let retryMinimumInterveningRatings = 3
     public static let maxRetriesPerItem = 2
 
-    public static let baseDailyCeiling = 5
-    public static let ceilingSampleSize = 20
-    public static let ceilingMinimumEvents = 10
-    /// Integer percentages, to avoid floating-point errors at the 0.60 and 0.80 boundaries.
-    public static let ceilingZeroBelowPercent = 60
-    public static let ceilingFullFromPercent = 80
-    public static let reducedCeiling = 2
+    public static let sessionNewItemLimit = 5
 
     public static let foundationalEvery = 5
     public static let minBand = 1

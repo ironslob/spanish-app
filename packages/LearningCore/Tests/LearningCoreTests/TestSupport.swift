@@ -147,8 +147,7 @@ struct Sim {
         case .noEligibleWork:
             session = nil
             return false
-        case .session(let new, let allowance):
-            snapshot.allowances[allowance.localDayKey] = allowance
+        case .session(let new):
             session = new
             return true
         }

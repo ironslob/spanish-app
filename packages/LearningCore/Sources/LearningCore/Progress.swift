@@ -52,8 +52,8 @@ public enum BandProgressResult: Sendable, Equatable {
     case nextBand(Int, baselineEventID: UUID?)
 }
 
-/// Promotion needs every requirement (architecture.md §6). Poor recall never demotes; it throttles new
-/// content through the daily ceiling instead.
+/// Promotion needs every requirement (architecture.md §6). Poor recall never demotes; due reviews and
+/// the backlog rule take precedence over new items.
 public func evaluateBandProgress(snapshot: LearningSnapshot) -> BandProgressResult {
     let evidence = bandEvidence(snapshot: snapshot)
     guard evidence.currentBand < LearningRules.maxBand, evidence.meetsAll else { return .unchanged(evidence) }
