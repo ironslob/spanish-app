@@ -8,6 +8,14 @@
   --primary: #004db3;
   --primary-fg: #fff;
   --danger: #8a2b2b;
+  --skip-bg: #f6e5c3;
+  --skip-bg-hover: #efd7a8;
+  --skip-fg: #6b3d00;
+  --skip-border: #b5761a;
+  --end-bg: #f5dcdc;
+  --end-bg-hover: #ecc9c9;
+  --end-fg: #842323;
+  --end-border: #b84a4a;
   --shadow: 0 1px 0 rgba(28, 27, 25, 0.04);
   font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
 }
@@ -22,6 +30,14 @@
     --primary: #6ea2ff;
     --primary-fg: #0d1b33;
     --danger: #f0a3a3;
+    --skip-bg: #2e2412;
+    --skip-bg-hover: #3b2e17;
+    --skip-fg: #f5c670;
+    --skip-border: #c28e38;
+    --end-bg: #31191a;
+    --end-bg-hover: #402022;
+    --end-fg: #f5a8a8;
+    --end-border: #c46464;
   }
 }
 
@@ -42,7 +58,9 @@ body {
 #app {
   width: min(42rem, 100%);
   min-height: 100dvh;
-  padding: 1.25rem 1rem 2rem;
+  padding: 1.25rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
 }
 
 h1, h2, p { margin: 0; }
@@ -93,6 +111,26 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
   border: 1.5px solid var(--danger);
 }
 
+.skip {
+  background: var(--skip-bg);
+  color: var(--skip-fg);
+  border: 1.5px solid var(--skip-border);
+}
+
+.skip:hover:not(:disabled) {
+  background: var(--skip-bg-hover);
+}
+
+.end {
+  background: var(--end-bg);
+  color: var(--end-fg);
+  border: 1.5px solid var(--end-border);
+}
+
+.end:hover:not(:disabled) {
+  background: var(--end-bg-hover);
+}
+
 .card-face {
   background: var(--card);
   border: 1px solid var(--line);
@@ -111,6 +149,7 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 .answer { font-size: 1.35rem; font-weight: 700; margin: 0 0 0.6rem; }
 .example { font-style: italic; }
 .card-screen {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -121,6 +160,14 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
   flex-direction: column;
   gap: 0.75rem;
 }
+.session-actions {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
 .ratings {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -129,6 +176,7 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 
 @media (max-width: 420px) {
   .ratings { grid-template-columns: 1fr; }
+  .session-actions { gap: 0.5rem; }
   .card-face { padding: 1.1rem 0.9rem; }
   #app { padding-top: 1rem; }
 }

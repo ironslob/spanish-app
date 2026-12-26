@@ -202,7 +202,7 @@ export function mountApp(root: HTMLElement, service: LearningService, excludedEn
     body.append(face);
     if (card.isRevealed) body.append(back(card));
     if (state.message) body.append(text("p", state.message));
-    page.append(body, controls(card));
+    page.append(body, controls(card), sessionActions(card));
     return page;
   };
 
@@ -241,12 +241,17 @@ export function mountApp(root: HTMLElement, service: LearningService, excludedEn
         );
       }
     }
+    return box;
+  };
+
+  const sessionActions = (card: CardContent) => {
+    const box = el("div", { className: "session-actions" });
     if (card.kind === "calibration") {
       box.append(
-        button("Skip and start simple", "secondary", "card.skipCalibration", endSession, state.saving),
+        button("Skip and start simple", "skip", "card.skipCalibration", endSession, state.saving),
       );
     }
-    box.append(button("End session", "secondary", "card.endSession", endSession, state.saving));
+    box.append(button("End session", "end", "card.endSession", endSession, state.saving));
     return box;
   };
 
@@ -403,7 +408,7 @@ function stat(label: string, value: number, testId: string) {
 
 function button(
   label: string,
-  kind: "primary" | "secondary" | "danger",
+  kind: "primary" | "secondary" | "danger" | "skip" | "end",
   testId: string | undefined,
   onClick: () => void | Promise<void>,
   disabled = false,
