@@ -57,7 +57,7 @@ Numeric thresholds are versioned product defaults. Changing them is a product de
 - Keep third-party dependencies minimal and pinned, with licences recorded in README. Prefer official or generated project tooling over hand-edited project metadata (the Xcode project is generated from `ios/project.yml`).
 - Never commit secrets, certificates, API keys, provisioning profiles or real learning databases. Test fixture stores contain synthetic data only.
 - Use clearly marked placeholders (`<APP_NAME>`, `<BUNDLE_ID>`, `<APPLE_TEAM_ID>`, `<REPO_OWNER>`, `<CONTENT_REVIEWER>`) until real values are supplied. Never fabricate operational values or simulator device identifiers.
-- Write user-facing text and documentation in British English.
+- Write all user-facing text, vocabulary translations, examples and documentation in British English, avoiding US English spellings and terms.
 
 ## 8. Definition of done (implementation.md §8)
 All milestone acceptance criteria are met; the applicable tests and CI pass; there is no unresolved data-loss defect; the docs reflect the delivered implementation; any scope change is explicit; outstanding release prerequisites are reported accurately. Public App Store release is a separate, later decision.

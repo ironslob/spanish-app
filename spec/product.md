@@ -80,7 +80,7 @@ Every entry includes a stable sense ID, lemma (the infinitive for verbs), displa
 A Spanish-competent reviewer must approve the release vocabulary, including its travel relevance. AI assistance in preparation does not replace review. Do not copy commercial decks without rights.
 
 ## 8. Acceptance and product success
-An installed app supports a full session in airplane mode, remembers progress after relaunch, reintroduces a forgotten item, schedules known items further away, introduces controlled new vocabulary and moves to harder vocabulary after the defined evidence threshold.
+An installed app supports a full session in aeroplane mode, remembers progress after relaunch, reintroduces a forgotten item, schedules known items further away, introduces controlled new vocabulary and moves to harder vocabulary after the defined evidence threshold.
 
 Product evaluation: can Matt practise for roughly five minutes without choosing a deck or planning a lesson, and does the chosen mix feel useful for travel? Five minutes is an experience goal, not a timer or promised duration.
 

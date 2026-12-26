@@ -61,7 +61,7 @@ Tasks:
 - Set up CI, signing workflow, release documentation and privacy disclosures.
 - Test on a physical iPhone and distribute a signed TestFlight build when credentials are supplied.
 Acceptance:
-- Airplane-mode cold launch and complete session succeed on a real device.
+- Aeroplane-mode cold launch and complete session succeed on a real device.
 - Relaunch, interrupted save, timezone/DST changes and previous-version migration are covered.
 - A fresh engineer can run and test the app from README instructions.
 - Release vocabulary has explicit review sign-off.

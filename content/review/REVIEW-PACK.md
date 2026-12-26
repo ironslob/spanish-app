@@ -51,7 +51,7 @@ Columns: **Pre-check** is my flag. **Reviewer verdict** and **Notes** are blank 
 | es-0032 | 2 | 12 | el tren | train | El tren sale del andén dos. / The train leaves from platform two. | — | ☐ approve ☐ change ☐ retire | |
 | es-0033 | 2 | 13 | el autobús | bus | ¿Dónde puedo tomar el autobús al centro? / Where can I get the bus to the centre? | — | ☐ approve ☐ change ☐ retire | |
 | es-0034 | 2 | 14 | la calle | street (also: road) | Mi hotel está en esta calle. / My hotel is on this street. | — | ☐ approve ☐ change ☐ retire | |
-| es-0035 | 2 | 15 | la tienda | shop (also: store) | Hay una tienda en la esquina. / There is a shop on the corner. | — | ☐ approve ☐ change ☐ retire | |
+| es-0035 | 2 | 15 | la tienda | shop | Hay una tienda en la esquina. / There is a shop on the corner. | — | ☐ approve ☐ change ☐ retire | |
 | es-0036 | 2 | 16 | el restaurante | restaurant | Conozco un buen restaurante cerca. / I know a good restaurant nearby. | — | ☐ approve ☐ change ☐ retire | |
 | es-0037 | 2 | 17 | el precio | price | ¿Cuál es el precio de la habitación? / What is the price of the room? | — | ☐ approve ☐ change ☐ retire | |
 | es-0038 | 2 | 18 | la maleta | suitcase | Mi maleta es azul. / My suitcase is blue. | — | ☐ approve ☐ change ☐ retire | |
